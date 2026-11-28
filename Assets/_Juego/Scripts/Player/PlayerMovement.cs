@@ -19,6 +19,7 @@ namespace PurrTales
         public Rigidbody2D rb;
         public Collider2D bodyCollider;
         public SpriteRenderer spriteRenderer;
+        public Animator animator;
         public PlayerInputReader input;
         public PlayerDash dash;
 
@@ -87,6 +88,12 @@ namespace PurrTales
         bool isJumpRising;
         bool pendingJumpCut;
 
+        static readonly int AnimSpeedHash = Animator.StringToHash("Speed");
+        static readonly int AnimIsGroundedHash = Animator.StringToHash("IsGrounded");
+        static readonly int AnimIsDashingHash = Animator.StringToHash("IsDashing");
+        static readonly int AnimVerticalVelocityHash = Animator.StringToHash("VerticalVelocity");
+        static readonly int AnimIsWallSlidingHash = Animator.StringToHash("IsWallSliding");
+
         public float JumpVelocity
         {
             get { return Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * baseGravityScale * jumpHeight); }
@@ -97,6 +104,7 @@ namespace PurrTales
             rb = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<Collider2D>();
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            animator = GetComponentInChildren<Animator>();
             input = GetComponent<PlayerInputReader>();
             dash = GetComponent<PlayerDash>();
         }
@@ -106,6 +114,7 @@ namespace PurrTales
             if (rb == null) rb = GetComponent<Rigidbody2D>();
             if (bodyCollider == null) bodyCollider = GetComponent<Collider2D>();
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            if (animator == null) animator = GetComponentInChildren<Animator>();
             if (input == null) input = GetComponent<PlayerInputReader>();
             if (dash == null) dash = GetComponent<PlayerDash>();
             FacingDirection = 1;
@@ -114,7 +123,11 @@ namespace PurrTales
 
         void Update()
         {
-            if (input == null) return;
+            if (input == null)
+            {
+                UpdateAnimator();
+                return;
+            }
 
             if (input.JumpPressed) lastJumpPressedTime = Time.time;
             if (input.JumpReleased) pendingJumpCut = true;
@@ -131,7 +144,33 @@ namespace PurrTales
                 if (Mathf.Abs(x) > inputDeadzone) FacingDirection = x > 0f ? 1 : -1;
             }
 
-            if (spriteRenderer != null) spriteRenderer.flipX = FacingDirection < 0;
+            if (spriteRenderer != null)
+            {
+                if (IsWallSliding && WallSide != 0)
+                {
+                    // Pared a la derecha (WallSide > 0): flipX = false (patas en columna 69 hacia la pared).
+                    // Pared a la izquierda (WallSide < 0): flipX = true.
+                    spriteRenderer.flipX = WallSide < 0;
+                }
+                else
+                {
+                    spriteRenderer.flipX = FacingDirection < 0;
+                }
+            }
+            UpdateAnimator();
+        }
+
+        void UpdateAnimator()
+        {
+            if (animator == null || animator.runtimeAnimatorController == null) return;
+            float speed = rb != null ? Mathf.Abs(rb.linearVelocity.x) : 0f;
+            float verticalVelocity = rb != null ? rb.linearVelocity.y : 0f;
+            bool dashing = dash != null && dash.IsDashing;
+            animator.SetFloat(AnimSpeedHash, speed);
+            animator.SetFloat(AnimVerticalVelocityHash, verticalVelocity);
+            animator.SetBool(AnimIsGroundedHash, IsGrounded);
+            animator.SetBool(AnimIsDashingHash, dashing);
+            animator.SetBool(AnimIsWallSlidingHash, IsWallSliding);
         }
 
         void FixedUpdate()
@@ -418,11 +457,13 @@ namespace PurrTales
             pendingJumpCut = false;
             IsWallSliding = false;
             FacingDirection = 1;
+            if (spriteRenderer != null) spriteRenderer.flipX = false;
             if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
                 rb.gravityScale = baseGravityScale;
             }
+            UpdateAnimator();
         }
 
         void OnDrawGizmosSelected()
