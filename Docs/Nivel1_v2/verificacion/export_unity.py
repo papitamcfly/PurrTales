@@ -2,6 +2,7 @@
 """Exporta las salas al formato que lee el constructor del Nivel 1 en Unity."""
 import json, os
 import salas  # noqa
+from objetos import OBJETOS
 from plano import ROOMS, ZONES
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Assets", "_Juego", "Levels", "Nivel1", "Nivel1_Salas.json")
@@ -25,6 +26,7 @@ for r in ROOMS:
         "width": r.w, "height": r.h,
         "originX": x, "originTop": -y,          # mundo: esquina superior izquierda (y hacia arriba)
         "rows": r.ascii(),
+        "objects": OBJETOS.get(r.id, []),
     })
 json.dump({"level": 1, "title": "Grutas", "rooms": rooms}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", len(rooms), "salas", OUT)

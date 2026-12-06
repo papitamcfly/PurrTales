@@ -25,7 +25,7 @@ namespace PurrTales.EditorTools
     /// Reutiliza el Player, los portales y los sistemas de la escena de prueba (ya configurados con el arte).
     /// La escena queda en Assets/_Juego/Scenes/Nivel1_Grutas.unity y en Build Settings.
     /// </summary>
-    public static class PurrTalesNivel1Builder
+    public static partial class PurrTalesNivel1Builder
     {
         const string Root = "Assets/_Juego";
         public const string ScenePath = Root + "/Scenes/Nivel1_Grutas.unity";
@@ -95,6 +95,7 @@ namespace PurrTales.EditorTools
             public string id, name, zone, zoneName, kind;
             public int width, height, originX, originTop;
             public string[] rows;
+            public ObjData[] objects;     // peligros y enemigos opcionales de la sala (ver PurrTalesNivel1Objetos.cs)
         }
         [Serializable] class TileRule { public int index; public int col; public int row; public int mask; }
         [Serializable] class TileRuleList { public TileRule[] items; }
@@ -131,6 +132,7 @@ namespace PurrTales.EditorTools
             public Transform levelRoot, entities, fx, hazards, roomsRoot;
             public float minBottom = 0f;
             public LevelGoal goal;
+            public NewArt na;
         }
 
         // ------------------------------------------------------------------ menú
@@ -168,12 +170,14 @@ namespace PurrTales.EditorTools
             {
                 EditorUtility.DisplayProgressBar("Purr-tales · Nivel 1", "Importando arte...", 0.05f);
                 PurrTalesArtSetup.ConfigureTextures(Textures);
+                PurrTalesArtSetup.ConfigureTextures(NewTextures);
                 EnsureFolder(Root + "/Generated", "Nivel1");
                 EnsureFolder(GenDir, "Tiles");
 
                 var ctx = new Ctx();
                 ctx.data = LoadData();
                 ctx.art = LoadArt();
+                ctx.na = LoadNewArt(ctx.art);
 
                 EditorUtility.DisplayProgressBar("Purr-tales · Nivel 1", "Creando tiles animados...", 0.15f);
                 CreateTiles(ctx.art);
@@ -463,6 +467,7 @@ namespace PurrTales.EditorTools
                 minBottom = Mathf.Min(minBottom, r.originTop - r.height);
             }
             c.minBottom = minBottom;
+            RemoveReplacedWood(c);
             // Roca fuera de las salas (a los lados y arriba) para que nadie salga del mundo.
             // Debajo de los fosos no se rellena: ahí está el vacío que mata.
             foreach (RoomData r in c.data.rooms)
@@ -833,6 +838,7 @@ namespace PurrTales.EditorTools
                             case 'M': MakeGoal(c, roomEntities, floor); break;
                         }
                     }
+                BuildObjects(c, r, roomEntities, rect);
                 zone.entryCheckpoint = entry;
                 // Los checkpoints a mitad de sala (15, 16, 22) brillan más.
                 if (checkpointsInRoom > 1)
@@ -906,7 +912,7 @@ namespace PurrTales.EditorTools
             return cp;
         }
 
-        static void MakeBat(Ctx c, Transform parent, Vector2 center, bool practice)
+        static CaveBat MakeBat(Ctx c, Transform parent, Vector2 center, bool practice)
         {
             var go = new GameObject(practice ? "Murcielago_Practica" : "Murcielago");
             go.transform.SetParent(parent, false);
@@ -923,9 +929,10 @@ namespace PurrTales.EditorTools
             Color glowColor = practice ? new Color(0.55f, 0.95f, 1f, 1f) : new Color(0.97f, 0.53f, 0.54f, 1f);
             bat.glow = NewGlow(c, go.transform, Vector3.zero, glowColor, new Vector2(1.6f, 1.6f), 0.22f, 3f);
             bat.practice = practice;
+            return bat;
         }
 
-        static void MakeSlime(Ctx c, Transform parent, Vector2 floor)
+        static CaveSlime MakeSlime(Ctx c, Transform parent, Vector2 floor)
         {
             var go = new GameObject("Baba");
             go.transform.SetParent(parent, false);
@@ -940,6 +947,7 @@ namespace PurrTales.EditorTools
             slime.idleFrames = Pick(c.art.slime, 0, 1, 0, 1, 3, 4, 3, 0);
             slime.squashFrames = Pick(c.art.slime, 7, 8, 9, 10);
             NewGlow(c, go.transform, new Vector3(0f, 0.4f, 0f), AcidGlow, new Vector2(1.6f, 1.2f), 0.2f, 2f);
+            return slime;
         }
 
         static void MakeGem(Ctx c, Transform parent, Vector2 center, string id)

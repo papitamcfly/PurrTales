@@ -1,0 +1,465 @@
+fileFormatVersion: 2
+guid: 4a51ffae80e064d3b9ae6c59ef672439
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2280290785023559654
+    second: N1_Roca_Rodante_0
+  - first:
+      213: 2849875863317647621
+    second: N1_Roca_Rodante_1
+  - first:
+      213: -8355767774551139796
+    second: N1_Roca_Rodante_2
+  - first:
+      213: -4257311540218636439
+    second: N1_Roca_Rodante_3
+  - first:
+      213: -2909711688642430998
+    second: N1_Roca_Rodante_4
+  - first:
+      213: 1045595289031680878
+    second: N1_Roca_Rodante_5
+  - first:
+      213: -3813045867346023957
+    second: N1_Roca_Rodante_6
+  - first:
+      213: 2595259981331600426
+    second: N1_Roca_Rodante_7
+  - first:
+      213: 5043179840581827849
+    second: N1_Roca_Rodante_8
+  - first:
+      213: -5312547161854467784
+    second: N1_Roca_Rodante_9
+  - first:
+      213: -7057483906258978645
+    second: N1_Roca_Rodante_10
+  - first:
+      213: -1106867997925376940
+    second: N1_Roca_Rodante_11
+  - first:
+      213: 8001434739206201284
+    second: N1_Roca_Rodante_12
+  - first:
+      213: -6718607453422305385
+    second: N1_Roca_Rodante_13
+  - first:
+      213: 4450452639185121679
+    second: N1_Roca_Rodante_14
+  - first:
+      213: 7605780648578822486
+    second: N1_Roca_Rodante_15
+  - first:
+      213: 1758838267354940288
+    second: N1_Roca_Rodante_16
+  - first:
+      213: -4191164917554300555
+    second: N1_Roca_Rodante_17
+  - first:
+      213: -4998323229995303758
+    second: N1_Roca_Rodante_18
+  - first:
+      213: 8713804325001712171
+    second: N1_Roca_Rodante_19
+  - first:
+      213: 3023854156158634363
+    second: N1_Roca_Rodante_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18f21ecc97ca50e0800000000000000
+      internalID: -2280290785023559654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50112079ffacc8720800000000000000
+      internalID: 2849875863317647621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a1934da795a0c80800000000000000
+      internalID: -8355767774551139796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967d81bd5bdfae4c0800000000000000
+      internalID: -4257311540218636439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae77aafa2a0ae97d0800000000000000
+      internalID: -2909711688642430998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e632e852063b28e00800000000000000
+      internalID: 1045595289031680878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9a19c6cf6551bc0800000000000000
+      internalID: -3813045867346023957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a249e07e337340420800000000000000
+      internalID: 2595259981331600426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d7a485859fcf540800000000000000
+      internalID: 5043179840581827849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_9
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831a72dd08a0646b0800000000000000
+      internalID: -5312547161854467784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8b56787c7ce0e90800000000000000
+      internalID: -7057483906258978645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: N1_Roca_Rodante_11
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45cf86a9b6d93a0f0800000000000000
+      internalID: -1106867997925376940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2c3a1366cd0444fc887087565ea1ef5f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      N1_Roca_Rodante_0: -2280290785023559654
+      N1_Roca_Rodante_1: 2849875863317647621
+      N1_Roca_Rodante_10: -7057483906258978645
+      N1_Roca_Rodante_11: -1106867997925376940
+      N1_Roca_Rodante_12: 8001434739206201284
+      N1_Roca_Rodante_13: -6718607453422305385
+      N1_Roca_Rodante_14: 4450452639185121679
+      N1_Roca_Rodante_15: 7605780648578822486
+      N1_Roca_Rodante_16: 1758838267354940288
+      N1_Roca_Rodante_17: -4191164917554300555
+      N1_Roca_Rodante_18: -4998323229995303758
+      N1_Roca_Rodante_19: 8713804325001712171
+      N1_Roca_Rodante_2: -8355767774551139796
+      N1_Roca_Rodante_20: 3023854156158634363
+      N1_Roca_Rodante_3: -4257311540218636439
+      N1_Roca_Rodante_4: -2909711688642430998
+      N1_Roca_Rodante_5: 1045595289031680878
+      N1_Roca_Rodante_6: -3813045867346023957
+      N1_Roca_Rodante_7: 2595259981331600426
+      N1_Roca_Rodante_8: 5043179840581827849
+      N1_Roca_Rodante_9: -5312547161854467784
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
