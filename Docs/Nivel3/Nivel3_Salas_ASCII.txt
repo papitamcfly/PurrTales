@@ -1,0 +1,1270 @@
+LEYENDA NIVEL 3: LA FORTALEZA (1 carácter = 1 tile de 16 px = 1 unidad)
+  #  obsidiana / muro de fortaleza (Ground)      — NO se escala
+  W  muro escalable (Wall)                       — wall-slide / wall-jump / wall-bounce
+  P  superficie arcana universal (PortalSurface) — único lugar donde abre la pistola de portales
+  =  plataforma one-way (se atraviesa desde abajo; sello anti-bucle en entradas B)
+  ~  lava arcana (N3_Lava_Arcana)                — letal al contacto
+  ^ v < >  pinchos de hierro (Hazard)            — hitbox de medio tile del lado de la base
+  K  cráneo flotante (N3_Craneo_Flotante)        — tocar sin dash mata; dash lo destruye y recarga dash
+  O  orbe oscuro (N3_Orbe_Oscuro)                — proyectil móvil letal incluso durante dash
+  E  conducto de energía (N3_Conducto_Energia)   — haz letal pulsante (ciclo ON/OFF especificado por sala)
+  V  villano / Jefe Final (Sala 39, 3 fases)     — 3 golpes con portal + dash = derrota
+  H  hechicera (cautiva en Sala 39, libre en 40)
+  G  gema coleccionable (10 en total: 2 por zona A–E, todas verificadas con salida viva)
+  C  checkpoint / farol de respawn               @  inicio (Sala 01)   M  meta final (Sala 40)   .  aire
+Filas de arriba hacia abajo (fila 0 = techo). En Unity: y_unity = alto - 1 - fila.
+Entrada/salida: ('L'|'R', fila_suelo) · ('B'|'T', col_ancla) · ('M', 0).
+
+================================================================================
+SALA 01 · Portón de Obsidiana  [Zona A · Puente de Obsidiana]  Portales + Lava
+Tamaño: 26 x 16 tiles   Origen 2D: (0, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~15s
+Habilidad: Portales activos desde el inicio: saltar sobre lava arcana y cruzar el portón de obsidiana
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  .................PPP......
+  3  ..........................
+  4  ..........................
+  5  ..........................
+  6  ..........................
+  7  ..........................
+  8  ..........................
+  9  ...........^^^^...........
+ 10  .......===.####...........
+ 11  ...........####...........
+ 12  .@.........####...........
+ 13  ###PPP#....####....#######
+ 14  #######~~~~####~~~~#######
+ 15  #######~~~~####~~~~#######
+
+  · Presenta la lava arcana (`~`) bajo el puente y exige portales desde la primera sala.
+  · Sube al mirador `=`, abre naranja en la bóveda derecha y azul en el suelo izquierdo, y cae para cruzar.
+
+================================================================================
+SALA 02 · Puente en Llamas  [Zona A · Puente de Obsidiana]  Wavedash + Lava
+Tamaño: 30 x 16 tiles   Origen 2D: (26, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~14s
+Habilidad: Wavedash / Hyperdash y dash aéreo a máxima velocidad sobre fosos de lava arcana
+
+     0         1         2         
+     012345678901234567890123456789
+  0  ##############################
+  1  ##############################
+  2  ..............................
+  3  ..............................
+  4  ..............................
+  5  ..............................
+  6  ..............................
+  7  ..............................
+  8  ..............................
+  9  ..............................
+ 10  ...................===........
+ 11  ..............................
+ 12  .C............................
+ 13  ######......####........######
+ 14  ######~~~~~~####~~~~~~~~######
+ 15  ######~~~~~~####~~~~~~~~######
+
+  · Dos tramos amplios sobre lava (6 y 8 tiles) diseñados para encadenar Wavedash o salto + dash.
+  · La plataforma `=` ofrece margen visual si el jugador llega un poco bajo al segundo salto.
+
+================================================================================
+SALA 03 · Cráneos del Puente  [Zona A · Puente de Obsidiana]  Cráneos (K)
+Tamaño: 30 x 16 tiles   Origen 2D: (56, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~18s
+Habilidad: Introducción al Cráneo Flotante (K): atravesarlo con dash lo destruye y recarga el dash en el aire
+
+     0         1         2         
+     012345678901234567890123456789
+  0  ##############################
+  1  ##############################
+  2  ..............................
+  3  ..............................
+  4  ..............................
+  5  ...................G..........
+  6  ..............................
+  7  ..............................
+  8  ..............................
+  9  ...................K..........
+ 10  .........K............K.......
+ 11  ..............................
+ 12  .C...........###..............
+ 13  #####........###.........#####
+ 14  #####~~~~~~~~###~~~~~~~~~#####
+ 15  #####~~~~~~~~###~~~~~~~~~#####
+
+  · Cráneo 1 enseña la recarga de dash sobre un foso corto; Cráneos 2 y 3 piden encadenar dos dashes seguidos.
+  · Gema #1: tras destruir Cráneo 2 con dash, usa la recarga para dashear hacia arriba (↑) a la gema y cae con dash a Cráneo 3.
+
+================================================================================
+SALA 04 · Cañón de Obsidiana  [Zona A · Puente de Obsidiana]  Fling Horizontal + K
+Tamaño: 32 x 16 tiles   Origen 2D: (86, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~20s
+Habilidad: Fling horizontal por portales combinado con cadena de cráneos flotantes sobre un lago de lava
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ##..............................
+  3  ##..............................
+  4  ##..............................
+  5  #P..............................
+  6  #P..............................
+  7  #P..............................
+  8  #P..............................
+  9  #..........K....................
+ 10  .................K.....K........
+ 11  ................................
+ 12  .C..............................
+ 13  ######.PPP.................#####
+ 14  ######~###~~~~~~~~~~~~~~~~~#####
+ 15  ######~###~~~~~~~~~~~~~~~~~#####
+
+  · Abre azul en la losa del suelo (x=8) y naranja en el muro superior izquierdo (x=1, mirando a la derecha).
+  · Salta alto hacia el portal azul para salir disparado en horizontal y encadena los 3 cráneos flotantes.
+
+================================================================================
+SALA 05 · Arcos de Magma  [Zona A · Puente de Obsidiana]  Velocidad + Portal + K
+Tamaño: 32 x 16 tiles   Origen 2D: (118, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~22s
+Habilidad: Ritmo continuo: dash por cráneo, portal a través de un arco alto y salida lanzada a otro cráneo
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ......................PPP.......
+  3  ................................
+  4  ................................
+  5  ................................
+  6  ................................
+  7  ................................
+  8  ................................
+  9  ..................^^............
+ 10  .........K........##....K.......
+ 11  ..................##............
+ 12  .C...........#PPP.##............
+ 13  #####........####.##.......#####
+ 14  #####~~~~~~~~####~##~~~~~~~#####
+ 15  #####~~~~~~~~####~##~~~~~~~#####
+
+  · Atraviesa el primer cráneo con dash para aterrizar en la isla central con superficie portal `P`.
+  · Apunta a la bóveda derecha `P` por encima del dintel con pinchos, abre azul en la isla y salta al portal.
+
+================================================================================
+SALA 06 · Bastión del Puente  [Zona A · Puente de Obsidiana]  Mixta en L (L→T)
+Tamaño: 26 x 18 tiles   Origen 2D: (150, 2)   Entrada: ('L', 15)   Salida: ('T', 18)   Tiempo 1ª vez: ~24s
+Habilidad: Primera sala mixta en L: sprint horizontal sobre lava con cráneos + giro vertical con wall-jumps
+
+     0         1         2     
+     01234567890123456789012345
+  0  #################....#####
+  1  #################....#####
+  2  ...............W......W.##
+  3  ...............W......W.##
+  4  ...............W......W.##
+  5  ......G........W......W.##
+  6  ...............W..====W.##
+  7  ....=====......W......W.##
+  8  ...............W......W.##
+  9  ......................W.##
+ 10  ......................W.##
+ 11  .....======.....====..W.##
+ 12  ........K...K.........W.##
+ 13  ......................W.##
+ 14  .C....................W.##
+ 15  #####...........##########
+ 16  #####~~~~~~~~~~~##########
+ 17  #####~~~~~~~~~~~##########
+
+  · Cierra la Zona A girando el recorrido de horizontal a vertical (`L→T`) hacia los Conductos del Abismo.
+  · Gema #2: desde la plataforma intermedia (fila 11), salta y dashea a la izquierda hacia el balcón `=` (col 6, fila 5) y vuelve al pozo.
+
+================================================================================
+SALA 07 · Pozo de Energía  [Zona B · Conductos del Abismo]  Intro Conducto (E)
+Tamaño: 24 x 20 tiles   Origen 2D: (156, 22)   Entrada: ('B', 12)   Salida: ('L', 15)   Tiempo 1ª vez: ~20s
+Habilidad: Introducción al Conducto de Energía (E): leer el ciclo ON/OFF (1.20s / 1.40s) al subir y girar a la izquierda
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s), E2(on=1.20s/off=1.40s/ph=1.30s)
+
+     0         1         2   
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##....................##
+  3  ##....................##
+  4  ##....................##
+  5  ##....................##
+  6  ##....................##
+  7  ##....................##
+  8  ##....................##
+  9  ##....................##
+ 10  ##....=====...........##
+ 11  ......................##
+ 12  ......................##
+ 13  ......EEE.............##
+ 14  ..........======......##
+ 15  ######................##
+ 16  ######.....EEE........##
+ 17  ######........C.......##
+ 18  ###########....#########
+ 19  ###########====#########
+
+  · Entrada vertical `B:12` sellada con `=` anti-bucle; el jugador aterriza seguro y observa los haces de energía.
+  · Los dos conductos `E` (3 tiles de ancho c/u) pulsan en contrafase: espera la ventana OFF para saltar y cruzar a la izquierda.
+
+================================================================================
+SALA 08 · Galería de Conductos  [Zona B · Conductos del Abismo]  Velocidad + Conductos (E)
+Tamaño: 30 x 16 tiles   Origen 2D: (126, 20)   Entrada: ('R', 13)   Salida: ('L', 13)   Tiempo 1ª vez: ~20s
+Habilidad: Carrera hacia la izquierda sincronizando saltos y dashes con los ciclos de 3 conductos de energía
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s), E2(on=1.20s/off=1.40s/ph=1.30s), E3(on=1.20s/off=1.40s/ph=0.00s)
+
+     0         1         2         
+     012345678901234567890123456789
+  0  ##############################
+  1  ##############################
+  2  ..............................
+  3  ..............................
+  4  ..............................
+  5  ..............................
+  6  ..............................
+  7  ..............................
+  8  ..............................
+  9  ......EEE.....EEE....EEE......
+ 10  ..............................
+ 11  ...............K..............
+ 12  ..........###.....###.......C.
+ 13  #####.....###.....###....#####
+ 14  #####~~~~~###~~~~~###~~~~#####
+ 15  #####~~~~~###~~~~~###~~~~#####
+
+  · Tres conductos de 3 tiles alternan su fase sobre el río de lava; puedes esperar el pulso o pasar por debajo usando el cráneo `K`.
+
+================================================================================
+SALA 09 · Orbes del Abismo  [Zona B · Conductos del Abismo]  Intro Orbe Oscuro (O)
+Tamaño: 28 x 16 tiles   Origen 2D: (98, 20)   Entrada: ('R', 13)   Salida: ('L', 13)   Tiempo 1ª vez: ~22s
+Habilidad: Introducción al Orbe Oscuro (O): proyectil móvil letal incluso durante el dash; leer ventanas de paso
+Orbes: O1((20,10)<->(20,6) v=4.0), O2((9,10)<->(9,6) v=4.0), O3((13,4)<->(18,4) v=3.5)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  ############################
+  1  ############################
+  2  ............................
+  3  ............................
+  4  .............O..............
+  5  ...............G............
+  6  ............................
+  7  ..............====..........
+  8  ............................
+  9  ............................
+ 10  .........O..........O.......
+ 11  ............................
+ 12  ..............####........C.
+ 13  #####.........####.....#####
+ 14  #####~~~~~~~~~####~~~~~#####
+ 15  #####~~~~~~~~~####~~~~~#####
+
+  · Los Orbes Oscuros (`O`) NO pueden destruirse con dash: esquívalos leyendo su patrulla vertical/horizontal.
+  · Gema #3: sube a la plataforma alta `=` central (fila 7), esquiva el orbe superior y salta hacia la salida izquierda.
+
+================================================================================
+SALA 10 · Cámara de Compuertas  [Zona B · Conductos del Abismo]  Mixta en L (R→T)
+Tamaño: 26 x 22 tiles   Origen 2D: (72, 26)   Entrada: ('R', 19)   Salida: ('T', 12)   Tiempo 1ª vez: ~25s
+Habilidad: Transición R→T: sortear orbe y lava, abrir portales para subir al tiro central y cruzar el conducto superior
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+Orbes: O1((17,17)<->(17,13) v=3.5)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ###########....###########
+  1  ###########....###########
+  2  ##.......W......W.......##
+  3  ##.......W......W.......##
+  4  ##.......W......W.......##
+  5  ##W......W.EEE.........P##
+  6  ##W......W.............P##
+  7  ##W......W.............P##
+  8  ##W......W======.......P##
+  9  ##W.....................##
+ 10  ##W.....................##
+ 11  ##W.....................##
+ 12  ##W.....................##
+ 13  ##......................##
+ 14  ##........======........##
+ 15  ##........................
+ 16  ##........................
+ 17  ##...............O........
+ 18  ##......................C.
+ 19  ###PPP#...#PPP......######
+ 20  #######~~~####~~~~~~######
+ 21  #######~~~####~~~~~~######
+
+  · Combina orbe oscuro en la entrada con ascenso por portales/wall-jump y un conducto pulsante bajo el vano `T:12`.
+
+================================================================================
+SALA 11 · Chimenea Eléctrica  [Zona B · Conductos del Abismo]  Vertical + Conductos (E) + K
+Tamaño: 24 x 20 tiles   Origen 2D: (72, 46)   Entrada: ('B', 12)   Salida: ('L', 16)   Tiempo 1ª vez: ~22s
+Habilidad: Ascenso corto entre conductos alternados + caída controlada y dash por cráneo hacia la salida izquierda
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s), E2(on=1.10s/off=1.50s/ph=1.30s), E3(on=1.10s/off=1.50s/ph=0.60s)
+
+     0         1         2   
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##.......W......W.....##
+  3  ##.......W......W.....##
+  4  ##.......W......W.....##
+  5  ##.......W......W.....##
+  6  ##.......W.=====W.....##
+  7  ##.......W......W.....##
+  8  ##.......W.EEE..W.....##
+  9  ##.......W......W.....##
+ 10  ##..............W.....##
+ 11  ##..............W.....##
+ 12  .......K........W.....##
+ 13  ..........======W.....##
+ 14  .....EEE........W.....##
+ 15  ................W.....##
+ 16  #####......EEE..W.....##
+ 17  #####.........C.W.....##
+ 18  ###########....#########
+ 19  ###########====#########
+
+  · El jugador sube desde `B:12`, sortea el conducto bajo hacia la repisa central y gira a la izquierda atravesando `K`.
+
+================================================================================
+SALA 12 · Corredor del Vacío  [Zona B · Conductos del Abismo]  Velocidad + O + E + K
+Tamaño: 32 x 16 tiles   Origen 2D: (40, 43)   Entrada: ('R', 13)   Salida: ('L', 13)   Tiempo 1ª vez: ~24s
+Habilidad: Combinación de alta velocidad hacia la izquierda: cráneos flotantes, orbe oscuro vertical y conducto pulsante
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+Orbes: O1((20,11)<->(20,6) v=4.0)
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ................................
+  3  ................................
+  4  .................G..............
+  5  ................................
+  6  ................===.............
+  7  ............EEE.................
+  8  ................................
+  9  .......K...K....................
+ 10  .......................K........
+ 11  ....................O...........
+ 12  ...............####...........C.
+ 13  #####..........####........#####
+ 14  #####~~~~~~~~~~####~~~~~~~~#####
+ 15  #####~~~~~~~~~~####~~~~~~~~#####
+
+  · Combina todas las mecánicas de Zona B en un sprint fluido hacia la izquierda.
+  · Gema #4: desde la isla central, salta + dash vertical (↑) hacia el balcón `=` (fila 6) para recoger la gema.
+
+================================================================================
+SALA 13 · Compuerta del Torreón  [Zona B · Conductos del Abismo]  Mixta (R→T) + C
+Tamaño: 26 x 18 tiles   Origen 2D: (14, 45)   Entrada: ('R', 15)   Salida: ('T', 10)   Tiempo 1ª vez: ~22s
+Habilidad: Cierre de Zona B: cruzar el foso custodiado por un orbe y escalar el pórtico hacia el Torreón Interior
+Conductos: E1(on=1.20s/off=1.40s/ph=0.50s)
+Orbes: O1((17,13)<->(17,9) v=3.5)
+
+     0         1         2     
+     01234567890123456789012345
+  0  #########....#############
+  1  #########....#############
+  2  ##....W......W............
+  3  ##....W......W............
+  4  ##....W......W............
+  5  ##....W......W............
+  6  ##....W======W............
+  7  ##....W.EEE..W............
+  8  ##....W......W............
+  9  ##....W......W............
+ 10  ##....W......W............
+ 11  ##....W======W............
+ 12  ##........................
+ 13  ##...............O........
+ 14  ##..C...................C.
+ 15  #############........#####
+ 16  #############~~~~~~~~#####
+ 17  #############~~~~~~~~#####
+
+  · Marca la entrada a Zona C con un segundo checkpoint al pie del tiro vertical `T:10`.
+
+================================================================================
+SALA 14 · Base del Torreón  [Zona C · Torreón Interior]  Wall-Jump + Wall-Bounce
+Tamaño: 24 x 24 tiles   Origen 2D: (12, 69)   Entrada: ('B', 12)   Salida: ('T', 12)   Tiempo 1ª vez: ~22s
+Habilidad: Ascenso vertical técnico: combinar wall-jumps entre muros W y dashes a través de cráneos flotantes
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##......W.......W.....##
+  3  ##......W.......W.....##
+  4  ##......W.......W.....##
+  5  ##......W.......W.....##
+  6  ##......W.======W.....##
+  7  ##......W.......W.....##
+  8  ##......W...K...W.....##
+  9  ##......W.......W.....##
+ 10  ##......W.......W.....##
+ 11  ##......W======.W.....##
+ 12  ##......W.......W.....##
+ 13  ##......W...K...W.....##
+ 14  ##......W.......W.....##
+ 15  ##......W.......W.....##
+ 16  ##......W.......W.....##
+ 17  ##......W=======W.....##
+ 18  ##......W.......W.....##
+ 19  ##......W.......W.....##
+ 20  ##....................##
+ 21  ##............C.......##
+ 22  ###########....#########
+ 23  ###########====#########
+
+  · Abre el Torreón Interior (Zona C): chimenea vertical de 24 tiles con muros escalables `W` y cráneos `K` en eje vertical.
+
+================================================================================
+SALA 15 · Escalera de Cráneos  [Zona C · Torreón Interior]  Cadena de Cráneos Vertical
+Tamaño: 24 x 24 tiles   Origen 2D: (12, 93)   Entrada: ('B', 12)   Salida: ('T', 12)   Tiempo 1ª vez: ~25s
+Habilidad: Zig-zag vertical encadenando saltos y dashes diagonales a través de cráneos flotantes
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##....W...........W...##
+  3  ##....W...........W...##
+  4  ##....W...........W...##
+  5  ##....W.........G.W...##
+  6  ##....W...........W...##
+  7  ##....W=======.===W...##
+  8  ##....W...........W...##
+  9  ##....W....K......W...##
+ 10  ##....W...........W...##
+ 11  ##....W...........W...##
+ 12  ##....W.......====W...##
+ 13  ##....W...........W...##
+ 14  ##....W.....K.....W...##
+ 15  ##....W...........W...##
+ 16  ##....W...........W...##
+ 17  ##....W====.......W...##
+ 18  ##....W...........W...##
+ 19  ##....W...........W...##
+ 20  ##....W...........W...##
+ 21  ##............C.......##
+ 22  ###########....#########
+ 23  ###########====#########
+
+  · Los cráneos flotantes actúan como escalones aéreos diagonales entre repisas alternadas.
+  · Gema #5: desde la repisa media derecha (fila 12), sube por el muro derecho `W` al balcón superior `=` (col 16, fila 5) y salta a la izquierda.
+
+================================================================================
+SALA 16 · Bóveda de Portales  [Zona C · Torreón Interior]  Portales Verticales (Tab)
+Tamaño: 26 x 26 tiles   Origen 2D: (12, 119)   Entrada: ('B', 12)   Salida: ('T', 14)   Tiempo 1ª vez: ~28s
+Habilidad: Sala alta de 26 tiles (Vista Táctica Tab): usar la caída en el foso de portales para salir catapultado a la bóveda superior
+Orbes: O1((13,13)<->(19,13) v=4.0)
+
+     0         1         2     
+     01234567890123456789012345
+  0  #############....#########
+  1  #############....#########
+  2  ##......................##
+  3  ##......................##
+  4  ##......................##
+  5  ##......................##
+  6  ##.....................P##
+  7  ##.....................P##
+  8  ##.........=======.....P##
+  9  ##.....................P##
+ 10  ##......................##
+ 11  ##P.....................##
+ 12  ##P.....................##
+ 13  ##P..........O..........##
+ 14  ##P.....................##
+ 15  ##......................##
+ 16  ##.........======.......##
+ 17  ##......................##
+ 18  ##......................##
+ 19  ##......................##
+ 20  ##......................##
+ 21  ##......................##
+ 22  ##......................##
+ 23  ##............C.........##
+ 24  ####PPP####....####PPP####
+ 25  ###########====###########
+
+  · Usa Vista Táctica (`Tab`) para visualizar los dos muros `P` superiores desde la base.
+  · Abre azul en el suelo izquierdo (`x=5`) y naranja en el muro superior derecho (`x=23, y=18`); salta al portal azul para catapultarte arriba.
+
+================================================================================
+SALA 17 · Mirador del Torreón  [Zona C · Torreón Interior]  Mixta (B→R) + E + W
+Tamaño: 26 x 22 tiles   Origen 2D: (14, 141)   Entrada: ('B', 12)   Salida: ('R', 12)   Tiempo 1ª vez: ~22s
+Habilidad: Ascenso entre conductos pulsantes + giro hacia el anexo este del torreón
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s), E2(on=1.20s/off=1.40s/ph=1.30s)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ##.....W........W.......##
+  3  ##.....W........W.......##
+  4  ##.....W........W.......##
+  5  ##.....W........W.......##
+  6  ##.....W........W.......##
+  7  ##.....W........W.......##
+  8  ##.....W..................
+  9  ##.....W..................
+ 10  ##.....W========..........
+ 11  ##.....W.........EEE......
+ 12  ##.....W........W...######
+ 13  ##.....W........W...######
+ 14  ##.....W........W...######
+ 15  ##.....W========W...######
+ 16  ##.....W........W...######
+ 17  ##.....W..EEE...W...######
+ 18  ##..................######
+ 19  ##............C.....######
+ 20  ###########....###########
+ 21  ###########====###########
+
+  · Rompe la fatiga vertical abriendo un mirador hacia la derecha (`B→R`) con dos conductos `E` en contrafase.
+
+================================================================================
+SALA 18 · Anexo de los Orbes  [Zona C · Torreón Interior]  Mixta (L→T) + O + K
+Tamaño: 28 x 20 tiles   Origen 2D: (40, 141)   Entrada: ('L', 12)   Salida: ('T', 18)   Tiempo 1ª vez: ~24s
+Habilidad: Cruce horizontal sobre lava con cráneo + orbe oscuro, seguido de wall-bounce vertical hacia la aguja
+Orbes: O1((12,11)<->(12,6) v=3.8)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  #################....#######
+  1  #################....#######
+  2  ..............W.......W...##
+  3  ..............W.......W...##
+  4  ..............W.......W...##
+  5  ..............W.......W...##
+  6  .......G......W.......W...##
+  7  ..............W=======W...##
+  8  ......====....W.......W...##
+  9  .........K............W...##
+ 10  ......................W...##
+ 11  .C..........O.........W...##
+ 12  #####.........##############
+ 13  #####.........##############
+ 14  #####.........##############
+ 15  #####.........##############
+ 16  #####.........##############
+ 17  #####.........##############
+ 18  #####~~~~~~~~~~~~~~~~~~~~~##
+ 19  #####~~~~~~~~~~~~~~~~~~~~~##
+
+  · Conecta el mirador con la Aguja de la Inercia (`L→T`).
+  · Gema #6: desde el cráneo `K` o la plataforma alta `=` (fila 7), dashea a la izquierda hacia el balcón `=` (col 7, fila 5) y regresa.
+
+================================================================================
+SALA 19 · Aguja de la Inercia  [Zona C · Torreón Interior]  Vertical Avanzado (26t)
+Tamaño: 24 x 26 tiles   Origen 2D: (46, 167)   Entrada: ('B', 12)   Salida: ('T', 12)   Tiempo 1ª vez: ~28s
+Habilidad: Tiro vertical de 26 tiles: conducto inferior, cadena de cráneos diagonales y lectura del orbe en la salida superior
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((9,4)<->(15,4) v=3.5)
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##.....W.........W....##
+  3  ##.....W.........W....##
+  4  ##.....W.O.......W....##
+  5  ##.....W.........W....##
+  6  ##.....W.........W....##
+  7  ##.....W========.W....##
+  8  ##.....W.........W....##
+  9  ##.....W..K......W....##
+ 10  ##.....W.........W....##
+ 11  ##.....W.........W....##
+ 12  ##.....W.........W....##
+ 13  ##.....W...======W....##
+ 14  ##.....W.........W....##
+ 15  ##.....W......K..W....##
+ 16  ##.....W.........W....##
+ 17  ##.....W.........W....##
+ 18  ##.....W.........W....##
+ 19  ##.....W======...W....##
+ 20  ##.....W.........W....##
+ 21  ##.....W...EEE...W....##
+ 22  ##.....W.........W....##
+ 23  ##............C.......##
+ 24  ###########....#########
+ 25  ###########====#########
+
+  · Sala insignia del Torreón Interior: ascenso fluido combinando `E`, `W`, `K` y un orbe `O` custodiando el vano `T:12`.
+
+================================================================================
+SALA 20 · Corona del Torreón  [Zona C · Torreón Interior]  Cima + Transición (B→R)
+Tamaño: 26 x 22 tiles   Origen 2D: (46, 189)   Entrada: ('B', 12)   Salida: ('R', 14)   Tiempo 1ª vez: ~18s
+Habilidad: Cierre de Zona C: portal rápido hacia la galería aérea y respiro con checkpoint antes de Zona D
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ##..............###.....##
+  3  ##..............###.....##
+  4  ##..............PPP.....##
+  5  ##......................##
+  6  ##......................##
+  7  ##......................##
+  8  ##......................##
+  9  ##......................##
+ 10  ##........................
+ 11  ##........................
+ 12  ##........................
+ 13  ##....................C...
+ 14  ##................########
+ 15  ##......=========.########
+ 16  ##................########
+ 17  ##................########
+ 18  ##................########
+ 19  ##............C...########
+ 20  ####PPP####....###########
+ 21  ###########====###########
+
+  · Corona el Torreón Interior a 189 tiles sobre el puente inicial; lanza al jugador hacia la Galería de la Inercia.
+
+================================================================================
+SALA 21 · Pista de Obsidiana  [Zona D · Galería de la Inercia]  Velocidad · Hyperdash + K
+Tamaño: 34 x 16 tiles   Origen 2D: (72, 188)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~18s
+Habilidad: Velocidad pura: encadenar Hyperdash/Wavedash y dashes por cráneos flotantes sobre dos grandes fosos de lava
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ..................................
+  3  ..................................
+  4  ..................................
+  5  ..................................
+  6  ..................................
+  7  ..................................
+  8  ..................................
+  9  ..................................
+ 10  ..........K.............K.........
+ 11  ..................................
+ 12  .C................................
+ 13  ######........######.........#####
+ 14  ######~~~~~~~~######~~~~~~~~~#####
+ 15  ######~~~~~~~~######~~~~~~~~~#####
+
+  · Inaugura la Galería de la Inercia a 188 tiles de altura: pista abierta pensada para cruzar a 25 u/s sin frenar.
+
+================================================================================
+SALA 22 · Cañón Gravitatorio  [Zona D · Galería de la Inercia]  Cañón de Portales
+Tamaño: 32 x 20 tiles   Origen 2D: (106, 188)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~24s
+Habilidad: Caída profunda en portal para convertir gravedad en disparo horizontal de máxima velocidad (>22 u/s)
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ##..............................
+  3  ##..............................
+  4  ##..............................
+  5  #P............G.................
+  6  #P..............................
+  7  #P..............................
+  8  #P..............................
+  9  ................................
+ 10  ...............K.....K..........
+ 11  ................................
+ 12  .C..............................
+ 13  ######....................######
+ 14  ######....................######
+ 15  ######....................######
+ 16  ######....................######
+ 17  ######....................######
+ 18  ######~#PPP~~~~~~~~~~~~~~~######
+ 19  ######~####~~~~~~~~~~~~~~~######
+
+  · Abre azul en el pozo profundo (x=9, y=2) y naranja en el muro superior izquierdo (x=1, y=13); salta al pozo para salir como proyectil.
+  · Gema #7: tras salir disparado del portal naranja a >20 u/s, haz un dash diagonal ↗ hacia la gema (col 14, fila 5) y cae sobre `K`.
+
+================================================================================
+SALA 23 · Túnel de Rayos  [Zona D · Galería de la Inercia]  Velocidad + E + O + C
+Tamaño: 34 x 18 tiles   Origen 2D: (138, 188)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~25s
+Habilidad: Corredor de alta velocidad con conductos pulsantes, orbes verticales y checkpoint central
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s), E2(on=1.20s/off=1.40s/ph=1.30s)
+Orbes: O1((13,12)<->(13,6) v=4.0), O2((26,12)<->(26,6) v=4.0)
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ..................................
+  3  ..................................
+  4  ..................................
+  5  ..................................
+  6  ..................................
+  7  ..................................
+  8  ..................................
+  9  ..................................
+ 10  ..................................
+ 11  ........EEE..........EEE..........
+ 12  .C........K..O...C.....K..O.......
+ 13  ######.........#####........######
+ 14  ######.........#####........######
+ 15  ######.........#####........######
+ 16  ######~~~~~~~~~#####~~~~~~~~######
+ 17  ######~~~~~~~~~#####~~~~~~~~######
+
+  · Sala larga de 34 tiles dividida por un checkpoint intermedio `C` en la isla central.
+  · Coordina las ventanas OFF de los conductos con la subida de los orbes para cruzar en dos ráfagas limpias.
+
+================================================================================
+SALA 24 · Pozo Acelerador  [Zona D · Galería de la Inercia]  Descenso Rápido (L→B)
+Tamaño: 26 x 22 tiles   Origen 2D: (172, 181)   Entrada: ('L', 6)   Salida: ('B', 14)   Tiempo 1ª vez: ~18s
+Habilidad: Transición real B→T: lanzarse en picada por un pozo vertical esquivando orbe y conducto hacia la cámara inferior
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((13,14)<->(17,14) v=3.5)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ........................##
+  3  ........................##
+  4  ........................##
+  5  .C......................##
+  6  #######...........########
+  7  #######...........########
+  8  #######...........########
+  9  #######...........########
+ 10  ############......########
+ 11  ############......########
+ 12  ############......########
+ 13  ############......########
+ 14  ############.O....########
+ 15  ############......########
+ 16  ############......########
+ 17  ############......########
+ 18  ############.EEE..########
+ 19  ############......########
+ 20  #############....#########
+ 21  #############....#########
+
+  · Introduce el descenso vertical `L→B` enlazado directamente a la entrada superior `T` de la Sala 25.
+  · Observa el conducto inferior antes de dejarte caer para atravesar el pozo en caída libre hacia la Cámara de Rebote.
+
+================================================================================
+SALA 25 · Cámara de Rebote  [Zona D · Galería de la Inercia]  Entrada T→R + Portal Fling
+Tamaño: 28 x 20 tiles   Origen 2D: (172, 159)   Entrada: ('T', 14)   Salida: ('R', 16)   Tiempo 1ª vez: ~20s
+Habilidad: Recibir la caída desde Sala 24 en un portal del suelo para salir catapultado hacia la derecha sobre la lava
+Orbes: O1((19,15)<->(19,10) v=3.5)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  #############....###########
+  1  #############....###########
+  2  ##........................##
+  3  ##........................##
+  4  ##........................##
+  5  ##........................##
+  6  ##........................##
+  7  ##........................##
+  8  ##........................##
+  9  ##........................##
+ 10  ##P.......................##
+ 11  ##P.......................##
+ 12  ##P.........................
+ 13  ##P.........................
+ 14  ##........C.................
+ 15  ##....=====........O........
+ 16  ##....................######
+ 17  ##....................######
+ 18  #############PPP#~~~~~######
+ 19  #################~~~~~######
+
+  · Continúa la caída desde `B:14` de la Sala 24; la losa portal `P` bajo el vano `T:14` convierte la caída en impulso horizontal.
+  · También puedes aterrizar en la losa, abrir ambos portales con calma y saltar al azul para dispararte hacia `R:16`.
+
+================================================================================
+SALA 26 · Galería del Relámpago  [Zona D · Galería de la Inercia]  Wavedash + 3 Cráneos + C
+Tamaño: 34 x 18 tiles   Origen 2D: (200, 158)   Entrada: ('L', 15)   Salida: ('R', 15)   Tiempo 1ª vez: ~25s
+Habilidad: Cuatro cráneos flotantes encadenados a toda velocidad sobre un abismo de 24 tiles de lava
+Orbes: O1((19,13)<->(19,8) v=4.0)
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ..................................
+  3  ..................................
+  4  ..................................
+  5  ..................................
+  6  ..................................
+  7  ........................G.........
+  8  ..................................
+  9  .......................===........
+ 10  ..................................
+ 11  ..................................
+ 12  ........K...K.........K...K.......
+ 13  ...................O..............
+ 14  .C..............C.................
+ 15  #####..........####..........#####
+ 16  #####~~~~~~~~~~####~~~~~~~~~~#####
+ 17  #####~~~~~~~~~~####~~~~~~~~~~#####
+
+  · Checkpoint intermedio en la isla central divide dos cadenas de cráneos `K` de alta adrenalina.
+  · Gema #8: tras destruir Cráneo 3, usa la recarga para dashear `↗` al balcón superior `=` (col 24, fila 7) y cae a Cráneo 4.
+
+================================================================================
+SALA 27 · Estación de Impulso  [Zona D · Galería de la Inercia]  Catapulta Vertical (L→T)
+Tamaño: 30 x 20 tiles   Origen 2D: (234, 158)   Entrada: ('L', 15)   Salida: ('T', 20)   Tiempo 1ª vez: ~22s
+Habilidad: Cierre de Zona D: salto por cráneo y ascenso vertical hacia El Crisol Arcano
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+
+     0         1         2         
+     012345678901234567890123456789
+  0  ###################....#######
+  1  ###################....#######
+  2  ................W.......W...##
+  3  ................W.......W...##
+  4  ................W.......W...##
+  5  ................W.......W...##
+  6  ................W=======W...##
+  7  ................W.......W...##
+  8  ................W..EEE..W...##
+  9  ................W.......W...##
+ 10  ................W.......W...##
+ 11  .................=======W...##
+ 12  ..........K.............W...##
+ 13  ........................W...##
+ 14  .C................C.....W...##
+ 15  #######........###############
+ 16  #######........###############
+ 17  #######........###############
+ 18  #######~~~~~~~~###############
+ 19  #######~~~~~~~~###############
+
+  · Sirve como estación de transición entre la Galería de la Inercia y El Crisol Arcano (Zona E).
+
+================================================================================
+SALA 28 · Antesala del Crisol  [Zona E · El Crisol Arcano]  Vertical Mixto (W+E+K+O)
+Tamaño: 26 x 22 tiles   Origen 2D: (242, 180)   Entrada: ('B', 12)   Salida: ('T', 14)   Tiempo 1ª vez: ~24s
+Habilidad: Apertura del Crisol Arcano: conducto inferior, dash diagonal por cráneo y salto esquivando orbe hacia T:14
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((10,7)<->(16,7) v=4.0)
+
+     0         1         2     
+     01234567890123456789012345
+  0  #############....#########
+  1  #############....#########
+  2  ##.....W..........W.....##
+  3  ##.....W..........W.....##
+  4  ##.....W..........W.....##
+  5  ##.....W...=======W.....##
+  6  ##.....W..........W.....##
+  7  ##.....W..O.......W.....##
+  8  ##.....W..........W.....##
+  9  ##.....W....======W.....##
+ 10  ##.....W..........W.....##
+ 11  ##.....W..........W.....##
+ 12  ##.....W.......K..W.....##
+ 13  ##.....W..........W.....##
+ 14  ##.....W..........W.....##
+ 15  ##.....W======....W.....##
+ 16  ##.....W..........W.....##
+ 17  ##.....W...EEE....W.....##
+ 18  ##.....W..........W.....##
+ 19  ##............C.........##
+ 20  ###########....###########
+ 21  ###########====###########
+
+  · Inaugura Zona E elevando la exigencia vertical sobre el muro este de la Fortaleza.
+
+================================================================================
+SALA 29 · Forja de Portales  [Zona E · El Crisol Arcano]  Portal Aéreo + E + K
+Tamaño: 28 x 22 tiles   Origen 2D: (244, 202)   Entrada: ('B', 12)   Salida: ('R', 16)   Tiempo 1ª vez: ~24s
+Habilidad: Lanzamiento horizontal por portales sincronizado con conducto de energía y doble cráneo en el aire
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  ############################
+  1  ############################
+  2  ##........................##
+  3  ##........................##
+  4  ##........................##
+  5  ##........................##
+  6  ##........................##
+  7  ##........................##
+  8  ##P.......................##
+  9  ##P.......................##
+ 10  ##P.......................##
+ 11  ##P.......................##
+ 12  ##.........K.....K..........
+ 13  ##..........................
+ 14  ##.........EEE..............
+ 15  ##..........................
+ 16  ##....................######
+ 17  ##....................######
+ 18  ##....................######
+ 19  ##............C.......######
+ 20  #####PPP###....#~~~~~~######
+ 21  ###########====#~~~~~~######
+
+  · Abre azul en el suelo izquierdo (`x=6`) y naranja en la pared izquierda (`x=2, y=12`); dispara hacia la derecha atravesando los dos cráneos.
+
+================================================================================
+SALA 30 · Crisol de Fuego  [Zona E · El Crisol Arcano]  Maestría H + Checkpoint
+Tamaño: 34 x 18 tiles   Origen 2D: (272, 201)   Entrada: ('L', 15)   Salida: ('R', 15)   Tiempo 1ª vez: ~28s
+Habilidad: Carrera completa del Crisol: 4 cráneos, 2 conductos pulsantes y orbe vertical con checkpoint intermedio
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s), E2(on=1.20s/off=1.40s/ph=1.30s)
+Orbes: O1((19,13)<->(19,7) v=4.0)
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ..................................
+  3  ..................................
+  4  ..................................
+  5  ..................................
+  6  ..................................
+  7  ........................G.........
+  8  ..................................
+  9  .......................===........
+ 10  .........EEE...........EEE........
+ 11  ..................................
+ 12  ........K...K.........K...K.......
+ 13  ...................O..............
+ 14  .C..............C.................
+ 15  #####..........####..........#####
+ 16  #####~~~~~~~~~~####~~~~~~~~~~#####
+ 17  #####~~~~~~~~~~####~~~~~~~~~~#####
+
+  · Combina velocidad pura sobre lava con lecturas precisas de `E` y `O`; el checkpoint central evita fatiga.
+  · Gema #9: tras destruir Cráneo 3 esperando el conducto 2 OFF, dashea `↗` hacia el balcón `=` (col 24, fila 6) y baja a Cráneo 4.
+
+================================================================================
+SALA 31 · Chimenea del Caos  [Zona E · El Crisol Arcano]  Mixta en L (L→T) + P + O
+Tamaño: 28 x 24 tiles   Origen 2D: (306, 204)   Entrada: ('L', 18)   Salida: ('T', 18)   Tiempo 1ª vez: ~26s
+Habilidad: Sala en L de 24 tiles: cruzar lava y orbe con cráneo, escalar entre conducto y orbe superior hacia T:18
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((12,16)<->(12,11) v=4.0), O2((16,3)<->(21,3) v=3.8)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  #################....#######
+  1  #################....#######
+  2  ..............W.......W...##
+  3  ..............W.O.....W...##
+  4  ..............W.......W...##
+  5  ..............W.......W...##
+  6  ..............W.......W...##
+  7  ..............W=======W...##
+  8  ..............W.......W...##
+  9  ..............W.......W...##
+ 10  ..............W..EEE..W...##
+ 11  ..............W.......W...##
+ 12  ..............W.......W...##
+ 13  ..............W=======W...##
+ 14  ......................W...##
+ 15  .........K............W...##
+ 16  ............O.........W...##
+ 17  .C....................W...##
+ 18  #####.........##############
+ 19  #####.........##############
+ 20  #####.........##############
+ 21  #####.........##############
+ 22  #####~~~~~~~~~##############
+ 23  #####~~~~~~~~~##############
+
+  · Giro de alta intensidad hacia el ala alta del Crisol Arcano.
+
+================================================================================
+SALA 32 · Bóveda de Reacción  [Zona E · El Crisol Arcano]  Portal de Reacción (B→L)
+Tamaño: 26 x 24 tiles   Origen 2D: (312, 228)   Entrada: ('B', 12)   Salida: ('L', 14)   Tiempo 1ª vez: ~26s
+Habilidad: Lanzamiento por portal desde el flanco derecho hacia la izquierda encadenando dos cráneos aéreos
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ##......................##
+  3  ##......................##
+  4  ##......................##
+  5  ##......................##
+  6  ##......................##
+  7  ##.....................P##
+  8  ##.....................P##
+  9  ##.....................P##
+ 10  ...............K.......P##
+ 11  .........K..............##
+ 12  ........................##
+ 13  ........................##
+ 14  ######..................##
+ 15  ######........EEE.......##
+ 16  ######..................##
+ 17  ######..................##
+ 18  ######..................##
+ 19  ######..................##
+ 20  ######..................##
+ 21  ######........C.........##
+ 22  ###########....###PPP#####
+ 23  ###########====###########
+
+  · Abre azul en el suelo derecho (`x=19`) y naranja en el muro superior derecho (`x=23, y=15`); sal disparado hacia la izquierda encadenando ambos cráneos.
+
+================================================================================
+SALA 33 · Puente del Crisol  [Zona E · El Crisol Arcano]  Portal + E + O + K + C
+Tamaño: 34 x 18 tiles   Origen 2D: (278, 229)   Entrada: ('R', 15)   Salida: ('L', 15)   Tiempo 1ª vez: ~28s
+Habilidad: Carrera hacia la izquierda: conducto + cráneo + orbe hasta el checkpoint, luego portal sobre la barrera y remate con cráneo
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+Orbes: O1((21,13)<->(21,7) v=4.0)
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ........PPP.......................
+  3  ..................................
+  4  ..................................
+  5  ..................................
+  6  ..................................
+  7  ..................................
+  8  ..................................
+  9  ..................................
+ 10  .............^^..........EEE......
+ 11  .......K.....##...................
+ 12  .............##.........K.........
+ 13  .............##....C.O............
+ 14  .............##.PPP#............C.
+ 15  #####........##.####.........#####
+ 16  #####~~~~~~~~##~####~~~~~~~~~#####
+ 17  #####~~~~~~~~##~####~~~~~~~~~#####
+
+  · Sala larga de 34 tiles con checkpoint intermedio en la isla central.
+  · Desde la isla central, apunta sobre el dintel con pinchos hacia la bóveda izquierda `P` para teletransportarte sobre el segundo foso.
+
+================================================================================
+SALA 34 · Pasillo de la Maestría  [Zona E · El Crisol Arcano]  Todas las Mecánicas · Gema 10
+Tamaño: 32 x 20 tiles   Origen 2D: (246, 229)   Entrada: ('R', 15)   Salida: ('L', 15)   Tiempo 1ª vez: ~30s
+Habilidad: Prueba de maestría total en horizontal: todas las mecánicas de la Fortaleza y la décima gema coleccionable
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((13,13)<->(13,7) v=4.0)
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ................................
+  3  ................................
+  4  ................................
+  5  ...................W............
+  6  ...................W............
+  7  ................G..W............
+  8  ...................W............
+  9  ..............=====W............
+ 10  ...................WEEE.........
+ 11  ................................
+ 12  .......K...K...........K........
+ 13  .............O..................
+ 14  ................C.............C.
+ 15  #####..........####........#####
+ 16  #####..........####........#####
+ 17  #####..........####........#####
+ 18  #####~~~~~~~~~~####~~~~~~~~#####
+ 19  #####~~~~~~~~~~####~~~~~~~~#####
+
+  · Alberga la **Gema #10** (última coleccionable del juego) en la bóveda superior sobre el checkpoint central.
+  · Gema #10: desde la isla central, usa el muro escalable `W` (col 19) con wall-bounce/wall-jump para subir al balcón `=` (col 16, fila 6).
+
+================================================================================
+SALA 35 · Torre del Juicio  [Zona E · El Crisol Arcano]  Mixta (R→T) + W + E + K
+Tamaño: 28 x 24 tiles   Origen 2D: (218, 232)   Entrada: ('R', 18)   Salida: ('T', 12)   Tiempo 1ª vez: ~26s
+Habilidad: Giro vertical R→T: cruce sobre lava con cráneo y ascenso final entre conducto y orbe superior
+Conductos: E1(on=1.10s/off=1.50s/ph=0.00s)
+Orbes: O1((10,3)<->(15,3) v=4.0)
+
+     0         1         2       
+     0123456789012345678901234567
+  0  ###########....#############
+  1  ###########....#############
+  2  ##......W.......W...........
+  3  ##......W.O.....W...........
+  4  ##......W.......W...........
+  5  ##......W.......W...........
+  6  ##......W.......W...........
+  7  ##......W=======W...........
+  8  ##......W.......W...........
+  9  ##......W.......W...........
+ 10  ##......W..EEE..W...........
+ 11  ##......W.......W...........
+ 12  ##......W.......W...........
+ 13  ##......W=======W...........
+ 14  ##......W...................
+ 15  ##......W..........K........
+ 16  ##......W...................
+ 17  ##......W.................C.
+ 18  ################.......#####
+ 19  ################.......#####
+ 20  ################.......#####
+ 21  ################.......#####
+ 22  ################~~~~~~~#####
+ 23  ################~~~~~~~#####
+
+  · Penúltima prueba del Crisol Arcano antes de la cúspide de la Fortaleza.
+
+================================================================================
+SALA 36 · Prueba Final del Crisol  [Zona E · El Crisol Arcano]  Ascenso Portal + K (B→R)
+Tamaño: 26 x 24 tiles   Origen 2D: (218, 256)   Entrada: ('B', 12)   Salida: ('R', 15)   Tiempo 1ª vez: ~28s
+Habilidad: Gran cierre del Crisol Arcano: portal lanzador + doble cráneo sorteando un orbe hacia el Salón del Trono
+Orbes: O1((14,15)<->(14,8) v=4.0)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ##......................##
+  3  ##......................##
+  4  ##......................##
+  5  ##......................##
+  6  ##......................##
+  7  ##P.....................##
+  8  ##P.....................##
+  9  ##P.....................##
+ 10  ##P.......K.............##
+ 11  ##..............K.........
+ 12  ##........................
+ 13  ##........................
+ 14  ##........................
+ 15  ##............O.....######
+ 16  ##..................######
+ 17  ##..................######
+ 18  ##..................######
+ 19  ##..................######
+ 20  ##..................######
+ 21  ##............C.....######
+ 22  #####PPP###....~~~~~######
+ 23  ###########====~~~~~######
+
+  · Última sala de plataformas intensas antes de la Zona F (Salón del Trono y Duelo contra el Villano).
+
+================================================================================
+SALA 37 · Calzada del Trono  [Zona F · Salón del Trono y Rescate]  Aproximación Dramática
+Tamaño: 26 x 16 tiles   Origen 2D: (244, 254)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~18s
+Habilidad: Último puente de tensión antes del trono: cráneo guardián, conducto pulsante y orbe oscuro
+Conductos: E1(on=1.20s/off=1.40s/ph=0.00s)
+Orbes: O1((17,12)<->(17,7) v=3.5)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ..........................
+  3  ..........................
+  4  ..........................
+  5  ..........................
+  6  ..........................
+  7  ..........................
+  8  ..........................
+  9  ..........................
+ 10  ........K.......EEE.......
+ 11  ..........................
+ 12  .C...............O........
+ 13  ######.....####.....######
+ 14  ######~~~~~####~~~~~######
+ 15  ######~~~~~####~~~~~######
+
+  · Inicia Zona F a la cúspide de la Fortaleza: la música y el fondo parallax anuncian el Salón del Trono.
+
+================================================================================
+SALA 38 · Antesala del Villano  [Zona F · Salón del Trono y Rescate]  Último Checkpoint
+Tamaño: 22 x 16 tiles   Origen 2D: (270, 254)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~8s
+Habilidad: Pausa dramática y último punto de guardado antes de cruzar el umbral del Jefe Final
+
+     0         1         2 
+     0123456789012345678901
+  0  ######################
+  1  ######################
+  2  ......................
+  3  ......................
+  4  ......................
+  5  ......................
+  6  ......................
+  7  ......................
+  8  ......................
+  9  .......===..===.......
+ 10  ......................
+ 11  ......................
+ 12  ................C.....
+ 13  ######################
+ 14  ######################
+ 15  ######################
+
+  · Sala sin peligros letales diseñada para dar respiro emocional y asegurar respawn inmediato ante la Boss Fight (Sala 39).
+
+================================================================================
+SALA 39 · Salón del Trono (Jefe)  [Zona F · Salón del Trono y Rescate]  Boss Fight · 3 Fases
+Tamaño: 36 x 20 tiles   Origen 2D: (292, 258)   Entrada: ('L', 17)   Salida: ('R', 17)   Tiempo 1ª vez: ~90s
+Habilidad: Jefe Final (3 fases): usar las 5 superficies PortalSurface + dash aéreo para golpear al Villano 3 veces esquivando O y E
+Conductos: E1(on=1.20s/off=1.60s/ph=0.00s), E2(on=1.20s/off=1.60s/ph=1.40s)
+Orbes: O1((13,10)<->(21,10) v=4.0), O2((11,15)<->(15,15) v=3.2)
+
+     0         1         2         3     
+     012345678901234567890123456789012345
+  0  ####################################
+  1  ####################################
+  2  ##..............PPPP..............##
+  3  ##................................##
+  4  ##....................H...........##
+  5  ##................................##
+  6  #P................................P#
+  7  #P.......====..........====.......P#
+  8  #P................................P#
+  9  #P.........................V......P#
+ 10  ##...........O....................##
+ 11  ##................................##
+ 12  ##......======........======......##
+ 13  ...............======...............
+ 14  ....................................
+ 15  ...........O....EEE...EEE...........
+ 16  ......C.............................
+ 17  ###...###PPP############PPP###...###
+ 18  ###~~~########################~~~###
+ 19  ###~~~########################~~~###
+
+  · Arena de 36×20 tiles con la Hechicera cautiva (`H`) suspendida en la bóveda central, fosos de lava en los bordes y 5 superficies `P`.
+  · **Fase 1 (HP 3→2):** Villano en `(27, 9)` (flanco este). Abre portal azul en piso oeste (`x=10.5`) y naranja en muro este (`x=34`), sal disparado a la izquierda y golpea con dash `←`.
+  · **Fase 2 (HP 2→1):** Villano se teletransporta (`Casteo_Portal`) a `(17, 6)` (bóveda central). Abre naranja en techo central (`x=18, y=17`) y azul en piso este (`x=25.5`), cae desde el techo y golpea con dash `↓`.
+  · **Fase 3 (HP 1→0):** Villano huye a `(8, 9)` (flanco oeste). Abre naranja en muro oeste (`x=2`) y azul en piso este (`x=25.5`), sal catapultado a la derecha y remata con dash `→` (`Derrota`).
+  · Al conectar el 3.er golpe, el Villano cae derrotado y se desbloquea el paso hacia la Sala 40 (Rescate de la Hechicera).
+
+================================================================================
+SALA 40 · Cámara del Rescate  [Zona F · Salón del Trono y Rescate]  Rescate + Meta Final (M)
+Tamaño: 26 x 16 tiles   Origen 2D: (328, 254)   Entrada: ('L', 13)   Salida: ('M', 0)   Tiempo 1ª vez: ~12s
+Habilidad: Cierre triunfal: liberar a la Hechicera y tocar el Corazón/Altar final (M)
+
+     0         1         2     
+     01234567890123456789012345
+  0  ##########################
+  1  ##########################
+  2  ........................##
+  3  ........................##
+  4  ........................##
+  5  ........................##
+  6  ........................##
+  7  ................=====...##
+  8  ........................##
+  9  ........................##
+ 10  ................H...M...##
+ 11  ..............############
+ 12  ..........################
+ 13  ##########################
+ 14  ##########################
+ 15  ##########################
+
+  · Sala de cierre sin enemigos tras derrotar al Villano.
+  · La Hechicera (`H`) se muestra libre sobre el altar junto a la meta final (`M`), completando Purr-tales.
