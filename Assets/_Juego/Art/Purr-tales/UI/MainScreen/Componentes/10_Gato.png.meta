@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 4b860fe7628471649b8e67827f0ecdb3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -128434083346243830
+    second: 10_Gato_0
+  - first:
+      213: -7414739298837507976
+    second: 10_Gato_1
+  - first:
+      213: -3337763160805191632
+    second: 10_Gato_2
+  - first:
+      213: 1769316932432908690
+    second: 10_Gato_3
+  - first:
+      213: -4366281650375231485
+    second: 10_Gato_4
+  - first:
+      213: -1707491035123592233
+    second: 10_Gato_5
+  - first:
+      213: -8390837393087205638
+    second: 10_Gato_6
+  - first:
+      213: -8838232024591982427
+    second: 10_Gato_7
+  - first:
+      213: 7888059156463000805
+    second: 10_Gato_8
+  - first:
+      213: 7320773711539636636
+    second: 10_Gato_9
+  - first:
+      213: 6098274650415846760
+    second: 10_Gato_10
+  - first:
+      213: 1919198869149832010
+    second: 10_Gato_11
+  - first:
+      213: -7194299742380972159
+    second: 10_Gato_12
+  - first:
+      213: -4388401656467317684
+    second: 10_Gato_13
+  - first:
+      213: -4979369582965678733
+    second: 10_Gato_14
+  - first:
+      213: 2278919402969433184
+    second: 10_Gato_15
+  - first:
+      213: 8375778577347901255
+    second: 10_Gato_16
+  - first:
+      213: 4064695897293099308
+    second: 10_Gato_17
+  - first:
+      213: 6611242935629618624
+    second: 10_Gato_18
+  - first:
+      213: 494585277651358148
+    second: 10_Gato_19
+  - first:
+      213: -5250700462493271053
+    second: 10_Gato_20
+  - first:
+      213: 4360883969798277363
+    second: 10_Gato_21
+  - first:
+      213: 3986376547940865137
+    second: 10_Gato_22
+  - first:
+      213: -5669741685489569482
+    second: 10_Gato_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 10_Gato_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f1815b1e5b73ef0800000000000000
+      internalID: -128434083346243830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_1
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87059a684ed891990800000000000000
+      internalID: -7414739298837507976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_2
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03052d7e612eda1d0800000000000000
+      internalID: -3337763160805191632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_3
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2915fb43060ed8810800000000000000
+      internalID: 1769316932432908690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_4
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308f318f8f9d763c0800000000000000
+      internalID: -4366281650375231485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_5
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d35b4243f5cd48e0800000000000000
+      internalID: -1707491035123592233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_6
+      rect:
+        serializedVersion: 2
+        x: 2312
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afee8f8f8d1cd8b80800000000000000
+      internalID: -8390837393087205638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_7
+      rect:
+        serializedVersion: 2
+        x: 2696
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0a6b3fcca485580800000000000000
+      internalID: -8838232024591982427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_8
+      rect:
+        serializedVersion: 2
+        x: 3080
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9e349204087d60800000000000000
+      internalID: 7888059156463000805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_9
+      rect:
+        serializedVersion: 2
+        x: 3464
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99865d47ec989560800000000000000
+      internalID: 7320773711539636636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_10
+      rect:
+        serializedVersion: 2
+        x: 3848
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8655ec80c7c61a450800000000000000
+      internalID: 6098274650415846760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_11
+      rect:
+        serializedVersion: 2
+        x: 4232
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a43d101043d52aa10800000000000000
+      internalID: 1919198869149832010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_12
+      rect:
+        serializedVersion: 2
+        x: 4616
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187a2b75086b82c90800000000000000
+      internalID: -7194299742380972159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_13
+      rect:
+        serializedVersion: 2
+        x: 5000
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c9786b1f34913c0800000000000000
+      internalID: -4388401656467317684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_14
+      rect:
+        serializedVersion: 2
+        x: 5384
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d12f10fb9b5eab0800000000000000
+      internalID: -4979369582965678733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_15
+      rect:
+        serializedVersion: 2
+        x: 5768
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0640dbd6f1950af10800000000000000
+      internalID: 2278919402969433184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_16
+      rect:
+        serializedVersion: 2
+        x: 6152
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747f5244d3ebc3470800000000000000
+      internalID: 8375778577347901255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_17
+      rect:
+        serializedVersion: 2
+        x: 6536
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2194260263b86830800000000000000
+      internalID: 4064695897293099308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_18
+      rect:
+        serializedVersion: 2
+        x: 6920
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd930e0c6adfbb50800000000000000
+      internalID: 6611242935629618624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_19
+      rect:
+        serializedVersion: 2
+        x: 7304
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c11c8980be1dd600800000000000000
+      internalID: 494585277651358148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_20
+      rect:
+        serializedVersion: 2
+        x: 7688
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbfb1fafb3c127b0800000000000000
+      internalID: -5250700462493271053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_21
+      rect:
+        serializedVersion: 2
+        x: 8072
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f885869dd8f48c30800000000000000
+      internalID: 4360883969798277363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_22
+      rect:
+        serializedVersion: 2
+        x: 8456
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17496f08954725730800000000000000
+      internalID: 3986376547940865137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Gato_23
+      rect:
+        serializedVersion: 2
+        x: 8840
+        y: 11
+        width: 150
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6317b240af70151b0800000000000000
+      internalID: -5669741685489569482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      10_Gato_0: -128434083346243830
+      10_Gato_1: -7414739298837507976
+      10_Gato_10: 6098274650415846760
+      10_Gato_11: 1919198869149832010
+      10_Gato_12: -7194299742380972159
+      10_Gato_13: -4388401656467317684
+      10_Gato_14: -4979369582965678733
+      10_Gato_15: 2278919402969433184
+      10_Gato_16: 8375778577347901255
+      10_Gato_17: 4064695897293099308
+      10_Gato_18: 6611242935629618624
+      10_Gato_19: 494585277651358148
+      10_Gato_2: -3337763160805191632
+      10_Gato_20: -5250700462493271053
+      10_Gato_21: 4360883969798277363
+      10_Gato_22: 3986376547940865137
+      10_Gato_23: -5669741685489569482
+      10_Gato_3: 1769316932432908690
+      10_Gato_4: -4366281650375231485
+      10_Gato_5: -1707491035123592233
+      10_Gato_6: -8390837393087205638
+      10_Gato_7: -8838232024591982427
+      10_Gato_8: 7888059156463000805
+      10_Gato_9: 7320773711539636636
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

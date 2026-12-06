@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99648523953680478e07da3331df013, type: 3}
+  m_Name: PurrTalesSceneFlow
+  m_EditorClassIdentifier: 
+  closeFrames:
+  - {fileID: -8005719758085406374, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: -1886375619938241518, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: -8897589859936540743, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: 1527484076, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: 1903713674, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  closeDurations:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.12
+  openFrames:
+  - {fileID: -600302977, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: 1730344065, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: -867079574, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: 1034183659, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  - {fileID: -704877775, guid: 8bbcdb88e9828b074bfb1cdf0a6a0b0d, type: 3}
+  openDurations:
+  - 0.06
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  loadingFrames:
+  - {fileID: 7197038111216761687, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: 5375825, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: 745647179, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -1322116191, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -1133637150, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: 755138938, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: 1166251504, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -1245059618, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -997175456, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -774546427, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: 815269048, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  - {fileID: -619417313, guid: b6e8e909768f98947aa9155854d561ed, type: 3}
+  loadingFrameDuration: 0.12
+  showLoadingAfter: 0.25
+  minLoadingTime: 0.6

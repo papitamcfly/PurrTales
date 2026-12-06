@@ -1,0 +1,3 @@
+Purr-tales: escena del Nivel 1 (Grutas) generada.
+Borra este archivo (y la escena) para que se vuelva a generar al abrir el proyecto,
+o usa el menú Purr-tales / Construir Nivel 1 (Grutas).

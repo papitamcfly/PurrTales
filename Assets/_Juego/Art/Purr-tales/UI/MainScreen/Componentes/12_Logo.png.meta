@@ -1,0 +1,933 @@
+fileFormatVersion: 2
+guid: ac6cab2ee0f337648b9614b7f67f1cf9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1029354662230036576
+    second: 12_Logo_0
+  - first:
+      213: 4525699743234860289
+    second: 12_Logo_1
+  - first:
+      213: 2067124660300508823
+    second: 12_Logo_2
+  - first:
+      213: 1105618410544940196
+    second: 12_Logo_3
+  - first:
+      213: -5736974878721752485
+    second: 12_Logo_4
+  - first:
+      213: 5530536773777782210
+    second: 12_Logo_5
+  - first:
+      213: -3190863267847347913
+    second: 12_Logo_6
+  - first:
+      213: 2800068372066477078
+    second: 12_Logo_7
+  - first:
+      213: 6483639487318291559
+    second: 12_Logo_8
+  - first:
+      213: 488624715967104767
+    second: 12_Logo_9
+  - first:
+      213: 3506413491700732948
+    second: 12_Logo_10
+  - first:
+      213: 7958018758491712237
+    second: 12_Logo_11
+  - first:
+      213: -3794625730799532579
+    second: 12_Logo_12
+  - first:
+      213: 4331594651972000133
+    second: 12_Logo_13
+  - first:
+      213: 4492632801921658702
+    second: 12_Logo_14
+  - first:
+      213: 2142677451607875380
+    second: 12_Logo_15
+  - first:
+      213: 7009604827548413264
+    second: 12_Logo_16
+  - first:
+      213: -6175987898526603254
+    second: 12_Logo_17
+  - first:
+      213: -6902384063799880897
+    second: 12_Logo_18
+  - first:
+      213: -7297835261525536636
+    second: 12_Logo_19
+  - first:
+      213: 3756474773710783375
+    second: 12_Logo_20
+  - first:
+      213: -704930143760911177
+    second: 12_Logo_21
+  - first:
+      213: 371174453938425610
+    second: 12_Logo_22
+  - first:
+      213: 2356833387936540281
+    second: 12_Logo_23
+  - first:
+      213: 196239575810037975
+    second: 12_Logo_24
+  - first:
+      213: 6434135104569025835
+    second: 12_Logo_25
+  - first:
+      213: 1072451910151577653
+    second: 12_Logo_26
+  - first:
+      213: -8807264033711363642
+    second: 12_Logo_27
+  - first:
+      213: -5075067720907555757
+    second: 12_Logo_28
+  - first:
+      213: -1570263524435982454
+    second: 12_Logo_29
+  - first:
+      213: 679366444325099243
+    second: 12_Logo_30
+  - first:
+      213: -3840782358270247746
+    second: 12_Logo_31
+  - first:
+      213: 3432041516866609260
+    second: 12_Logo_32
+  - first:
+      213: 5379909059900551108
+    second: 12_Logo_33
+  - first:
+      213: -638147178713535118
+    second: 12_Logo_34
+  - first:
+      213: -5542373251704142197
+    second: 12_Logo_35
+  - first:
+      213: -1855858316503020384
+    second: 12_Logo_36
+  - first:
+      213: -435776899859888853
+    second: 12_Logo_37
+  - first:
+      213: 8054359988113777353
+    second: 12_Logo_38
+  - first:
+      213: -4666063765682667668
+    second: 12_Logo_39
+  - first:
+      213: -4911656261850712959
+    second: 12_Logo_40
+  - first:
+      213: 5915788199065094094
+    second: 12_Logo_41
+  - first:
+      213: -1845666989226140651
+    second: 12_Logo_42
+  - first:
+      213: 8761085145355652406
+    second: 12_Logo_43
+  - first:
+      213: -1433878118551897979
+    second: 12_Logo_44
+  - first:
+      213: 2640102381429561103
+    second: 12_Logo_45
+  - first:
+      213: 461383384439680920
+    second: 12_Logo_46
+  - first:
+      213: -580422980035846719
+    second: 12_Logo_47
+  - first:
+      213: -8558881163998105722
+    second: 12_Logo_48
+  - first:
+      213: 6188131239634271172
+    second: 12_Logo_49
+  - first:
+      213: 8993991693148480970
+    second: 12_Logo_50
+  - first:
+      213: 2112399622286042322
+    second: 12_Logo_51
+  - first:
+      213: 1125306271574835092
+    second: 12_Logo_52
+  - first:
+      213: -2007083676886447709
+    second: 12_Logo_53
+  - first:
+      213: -6658236492317720607
+    second: 12_Logo_54
+  - first:
+      213: -5499291179510929659
+    second: 12_Logo_55
+  - first:
+      213: -5309510388716535740
+    second: 12_Logo_56
+  - first:
+      213: 8218729675329031193
+    second: 12_Logo_57
+  - first:
+      213: 6629143245223980739
+    second: 12_Logo_58
+  - first:
+      213: 8281213636917448886
+    second: 12_Logo_59
+  - first:
+      213: 5966445736403108393
+    second: 12_Logo_60
+  - first:
+      213: 1574344032512419299
+    second: 12_Logo_61
+  - first:
+      213: -461920327974772099
+    second: 12_Logo_62
+  - first:
+      213: -6004694953686140656
+    second: 12_Logo_63
+  - first:
+      213: 6082116566845632336
+    second: 12_Logo_64
+  - first:
+      213: -9157065396015844537
+    second: 12_Logo_65
+  - first:
+      213: 8196533714472211721
+    second: 12_Logo_66
+  - first:
+      213: -7905328343348997697
+    second: 12_Logo_67
+  - first:
+      213: 8394145246681597056
+    second: 12_Logo_68
+  - first:
+      213: 7956205923845396503
+    second: 12_Logo_69
+  - first:
+      213: -1946540290520398492
+    second: 12_Logo_70
+  - first:
+      213: -5543859881191009093
+    second: 12_Logo_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 12_Logo_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0afe2e1736ff6b1f0800000000000000
+      internalID: -1029354662230036576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105279330f38ece30800000000000000
+      internalID: 4525699743234860289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_2
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e69ab2de6efac10800000000000000
+      internalID: 2067124660300508823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_3
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4c9a92612f75f00800000000000000
+      internalID: 1105618410544940196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_4
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52437c5ebb2260b0800000000000000
+      internalID: -5736974878721752485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_5
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5724ac4e960cc40800000000000000
+      internalID: 5530536773777782210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_6
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731ed1983c6c7b3d0800000000000000
+      internalID: -3190863267847347913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_7
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61424d75957dbd620800000000000000
+      internalID: 2800068372066477078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_8
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7647d4d03c38af950800000000000000
+      internalID: 6483639487318291559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_9
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff602bf1791f7c600800000000000000
+      internalID: 488624715967104767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_10
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41495703e7849a030800000000000000
+      internalID: 3506413491700732948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_11
+      rect:
+        serializedVersion: 2
+        x: 4224
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea2bcfb5ef807e60800000000000000
+      internalID: 7958018758491712237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_12
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5032ca008c65bc0800000000000000
+      internalID: -3794625730799532579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_13
+      rect:
+        serializedVersion: 2
+        x: 4992
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589d5cdd26aec1c30800000000000000
+      internalID: 4331594651972000133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_14
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4feec8fab9095e30800000000000000
+      internalID: 4492632801921658702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_15
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f93533ac15cbd10800000000000000
+      internalID: 2142677451607875380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_16
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05de2e1c37e174160800000000000000
+      internalID: 7009604827548413264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_17
+      rect:
+        serializedVersion: 2
+        x: 6528
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08e5336abb7a4aa0800000000000000
+      internalID: -6175987898526603254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_18
+      rect:
+        serializedVersion: 2
+        x: 6912
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3314eda34ec530a0800000000000000
+      internalID: -6902384063799880897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_19
+      rect:
+        serializedVersion: 2
+        x: 7296
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4805377ce71e8ba90800000000000000
+      internalID: -7297835261525536636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_20
+      rect:
+        serializedVersion: 2
+        x: 7680
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f834fbe67eda12430800000000000000
+      internalID: 3756474773710783375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_21
+      rect:
+        serializedVersion: 2
+        x: 8064
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b47aa5e4c59736f0800000000000000
+      internalID: -704930143760911177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_22
+      rect:
+        serializedVersion: 2
+        x: 8448
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f03b4033da62500800000000000000
+      internalID: 371174453938425610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Logo_23
+      rect:
+        serializedVersion: 2
+        x: 8832
+        y: 0
+        width: 384
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 976ecb2ba7725b020800000000000000
+      internalID: 2356833387936540281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 12a8d0d6426143443ab37131e17989be
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      12_Logo_0: -1029354662230036576
+      12_Logo_1: 4525699743234860289
+      12_Logo_10: 3506413491700732948
+      12_Logo_11: 7958018758491712237
+      12_Logo_12: -3794625730799532579
+      12_Logo_13: 4331594651972000133
+      12_Logo_14: 4492632801921658702
+      12_Logo_15: 2142677451607875380
+      12_Logo_16: 7009604827548413264
+      12_Logo_17: -6175987898526603254
+      12_Logo_18: -6902384063799880897
+      12_Logo_19: -7297835261525536636
+      12_Logo_2: 2067124660300508823
+      12_Logo_20: 3756474773710783375
+      12_Logo_21: -704930143760911177
+      12_Logo_22: 371174453938425610
+      12_Logo_23: 2356833387936540281
+      12_Logo_24: 196239575810037975
+      12_Logo_25: 6434135104569025835
+      12_Logo_26: 1072451910151577653
+      12_Logo_27: -8807264033711363642
+      12_Logo_28: -5075067720907555757
+      12_Logo_29: -1570263524435982454
+      12_Logo_3: 1105618410544940196
+      12_Logo_30: 679366444325099243
+      12_Logo_31: -3840782358270247746
+      12_Logo_32: 3432041516866609260
+      12_Logo_33: 5379909059900551108
+      12_Logo_34: -638147178713535118
+      12_Logo_35: -5542373251704142197
+      12_Logo_36: -1855858316503020384
+      12_Logo_37: -435776899859888853
+      12_Logo_38: 8054359988113777353
+      12_Logo_39: -4666063765682667668
+      12_Logo_4: -5736974878721752485
+      12_Logo_40: -4911656261850712959
+      12_Logo_41: 5915788199065094094
+      12_Logo_42: -1845666989226140651
+      12_Logo_43: 8761085145355652406
+      12_Logo_44: -1433878118551897979
+      12_Logo_45: 2640102381429561103
+      12_Logo_46: 461383384439680920
+      12_Logo_47: -580422980035846719
+      12_Logo_48: -8558881163998105722
+      12_Logo_49: 6188131239634271172
+      12_Logo_5: 5530536773777782210
+      12_Logo_50: 8993991693148480970
+      12_Logo_51: 2112399622286042322
+      12_Logo_52: 1125306271574835092
+      12_Logo_53: -2007083676886447709
+      12_Logo_54: -6658236492317720607
+      12_Logo_55: -5499291179510929659
+      12_Logo_56: -5309510388716535740
+      12_Logo_57: 8218729675329031193
+      12_Logo_58: 6629143245223980739
+      12_Logo_59: 8281213636917448886
+      12_Logo_6: -3190863267847347913
+      12_Logo_60: 5966445736403108393
+      12_Logo_61: 1574344032512419299
+      12_Logo_62: -461920327974772099
+      12_Logo_63: -6004694953686140656
+      12_Logo_64: 6082116566845632336
+      12_Logo_65: -9157065396015844537
+      12_Logo_66: 8196533714472211721
+      12_Logo_67: -7905328343348997697
+      12_Logo_68: 8394145246681597056
+      12_Logo_69: 7956205923845396503
+      12_Logo_7: 2800068372066477078
+      12_Logo_70: -1946540290520398492
+      12_Logo_71: -5543859881191009093
+      12_Logo_8: 6483639487318291559
+      12_Logo_9: 488624715967104767
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

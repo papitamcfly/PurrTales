@@ -33,6 +33,10 @@ namespace PurrTales
         [Tooltip("Duración del destello de color de la mira tras disparar.")]
         public float shotFlashTime = 0.12f;
 
+        [Header("Desbloqueo")]
+        [Tooltip("Falso = la pistola está guardada (sin mira ni disparos) hasta tomar el Cascabel Arcano.")]
+        public bool unlocked = true;
+
         public RaycastHit2D LastAimHit { get; private set; }
         public bool AimIsValid { get; private set; }
 
@@ -60,7 +64,7 @@ namespace PurrTales
             if (portalManager == null) portalManager = PortalManager.Instance;
 
             bool dead = deathHandler != null && deathHandler.IsDead;
-            if (input == null || dead)
+            if (input == null || dead || !unlocked)
             {
                 if (aimLine != null) aimLine.enabled = false;
                 return;

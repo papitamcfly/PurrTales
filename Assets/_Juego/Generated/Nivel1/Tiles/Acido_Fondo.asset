@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Acido_Fondo
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 6097847210826656232, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: 183265784, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: 1687283937, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: -1412262494, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: -1772932180, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: 771205745, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: 749887925, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  - {fileID: 1894695418, guid: 901cefa1a4904cd49a87e49938421ad2, type: 3}
+  m_MinSpeed: 8
+  m_MaxSpeed: 8
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

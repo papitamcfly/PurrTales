@@ -25,6 +25,7 @@ namespace PurrTales.EditorTools
     public static class PurrTalesArtSetup
     {
         const string ArtRoot = "Assets/_Juego/Art";
+        const string UiRoot = ArtRoot + "/Purr-tales/UI";
         const string NewGameplayDir = ArtRoot + "/Nuevos_Gameplay";
         const string DashSpentDir = NewGameplayDir + "/Dash_Gastado";
 
@@ -95,6 +96,7 @@ namespace PurrTales.EditorTools
             public SpriteAlignment alignment;
             public Vector2 pivot;
             public bool forceMultiple;
+            public Vector4 border;
 
             public SliceSpec(int w, int h, float ppu, SpriteAlignment alignment, Vector2 pivot, bool forceMultiple = true)
             {
@@ -104,6 +106,13 @@ namespace PurrTales.EditorTools
                 this.alignment = alignment;
                 this.pivot = pivot;
                 this.forceMultiple = forceMultiple;
+                border = Vector4.zero;
+            }
+
+            public SliceSpec(int w, int h, float ppu, SpriteAlignment alignment, Vector2 pivot, Vector4 border)
+                : this(w, h, ppu, alignment, pivot, true)
+            {
+                this.border = border;
             }
         }
 
@@ -163,6 +172,21 @@ namespace PurrTales.EditorTools
             { ArtRoot + "/Purr-tales/Nivel1_Grutas/N1_Murcielago.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel1_Grutas/Fondos/N1_Fondo_4_Particulas.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
 
+            // ---- Nivel 1: arte animado del nivel jugable (lo usa PurrTalesNivel1Builder) ----
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Pinchos_Cristal_Anim.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Pared_Humeda.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Acido_Superficie.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Acido_Fondo.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Acido_Burbujas.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Decor_Animada.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Gema.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Cascabel.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Farol_Checkpoint.png", new SliceSpec(16, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Corazon_Meta.png", new SliceSpec(32, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Altar_Meta.png", new SliceSpec(32, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Gota.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Animado/N1_Mota.png", new SliceSpec(8, 8, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+
             // ---- Nivel 2: Torre ----
             { ArtRoot + "/Purr-tales/Nivel2_Torre/N2_Tileset_Torre.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel2_Torre/N2_Plataformas_Decoracion.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
@@ -178,6 +202,40 @@ namespace PurrTales.EditorTools
             { ArtRoot + "/Purr-tales/Nivel3_Fortaleza/N3_Conducto_Energia.png", new SliceSpec(48, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel3_Fortaleza/N3_Lava_Arcana.png", new SliceSpec(16, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel3_Fortaleza/Fondos/N3_Fondo_4_Particulas.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+
+            // ---- UI: pantalla de inicio (384x216, 24 cuadros), mapa y pantallas (320x180) ----
+            // Estas reglas las usa también PurrTalesMenuBuilder; no cambiar tamaños sin regenerar las escenas.
+            { UiRoot + "/MainScreen/UI_KeyArt_Fondo.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/UI_Pantalla_Titulo.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/01_Cielo.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/02_Cordillera_Lejana.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/03_Cordillera_Media.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/04_Niebla_Lejana.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/05_Montana.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/06_Sendero_Faroles.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/07_Torre.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/08_Niebla_Cercana.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/09_Risco.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/10_Gato.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/11_Nieve.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/12_Logo.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/MainScreen/Componentes/13_Menu.png", new SliceSpec(384, 216, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/UI_Botones_9slice.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), new Vector4(4, 4, 4, 4)) },
+            { UiRoot + "/UI_Paneles_9slice.png", new SliceSpec(24, 24, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), new Vector4(6, 6, 6, 6)) },
+            { UiRoot + "/UI_Cursor_Pata.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/UI_Fuente_5x7.png", new SliceSpec(6, 10, WorldPPU, SpriteAlignment.TopLeft, new Vector2(0f, 1f)) },
+            { UiRoot + "/UI_Iconos.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/UI_Botones_Icono.png", new SliceSpec(20, 20, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Mapa/UI_Mapa_Montana.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Mapa/UI_Mapa_Nodos.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Custom, new Vector2(0.5f, 0.375f)) },
+            { UiRoot + "/Mapa/UI_Mapa_Gato.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Custom, new Vector2(0.5f, 0.0625f)) },
+            { UiRoot + "/Mapa/UI_Mapa_Puntos_Camino.png", new SliceSpec(6, 6, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Transicion_Pata.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Pantalla_Carga.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Nivel_Completado.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Pantalla_Muerte.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Selector_Nivel.png", new SliceSpec(56, 56, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { UiRoot + "/Pantallas/UI_Insignias_Niveles.png", new SliceSpec(48, 48, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
         };
 
         [MenuItem("Purr-tales/Integrar Arte (Sprites, Animaciones y Paletas)", false, 2)]
@@ -456,9 +514,29 @@ namespace PurrTales.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (!path.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) continue;
+                if (ConfigureTexture(path, factory)) count++;
+            }
 
+            Debug.Log("[PurrTalesArtSetup] Texturas configuradas: " + count);
+        }
+
+        /// <summary>
+        /// Configura y recorta solo las texturas indicadas con las mismas reglas que "Integrar Arte".
+        /// Lo usa PurrTalesMenuBuilder para la pantalla de inicio y el mapa.
+        /// </summary>
+        public static void ConfigureTextures(IList<string> assetPaths)
+        {
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            foreach (string path in assetPaths) ConfigureTexture(path, factory);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        }
+
+        static bool ConfigureTexture(string path, SpriteDataProviderFactories factory)
+        {
+            {
                 var ti = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (ti == null) continue;
+                if (ti == null) return false;
 
                 ti.GetSourceTextureWidthAndHeight(out int texW, out int texH);
 
@@ -492,10 +570,8 @@ namespace PurrTales.EditorTools
                 }
 
                 ti.SaveAndReimport();
-                count++;
+                return true;
             }
-
-            Debug.Log("[PurrTalesArtSetup] Texturas configuradas: " + count);
         }
 
         static void ApplyGridSlice(TextureImporter ti, SpriteDataProviderFactories factory, string assetPath, int texW, int texH, SliceSpec spec)
@@ -542,7 +618,7 @@ namespace PurrTales.EditorTools
                         rect = new Rect(x, y, spec.cellWidth, spec.cellHeight),
                         alignment = spec.alignment,
                         pivot = spec.pivot,
-                        border = Vector4.zero,
+                        border = spec.border,
                         spriteID = spriteId
                     });
                     index++;

@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: bc1a6b48973b7a940a5ba7f17251c40a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6339191314488102443
+    second: 07_Torre_0
+  - first:
+      213: -7207512465186518409
+    second: 07_Torre_1
+  - first:
+      213: 2245664500735581491
+    second: 07_Torre_2
+  - first:
+      213: -3725071859119147163
+    second: 07_Torre_3
+  - first:
+      213: -8972558950313445146
+    second: 07_Torre_4
+  - first:
+      213: 346651160459064695
+    second: 07_Torre_5
+  - first:
+      213: 1957915979595498331
+    second: 07_Torre_6
+  - first:
+      213: -1610711214031315437
+    second: 07_Torre_7
+  - first:
+      213: -5767922322855744928
+    second: 07_Torre_8
+  - first:
+      213: -2441906151124293080
+    second: 07_Torre_9
+  - first:
+      213: 1917777093793757747
+    second: 07_Torre_10
+  - first:
+      213: -3825253848014161059
+    second: 07_Torre_11
+  - first:
+      213: -7785195726823556758
+    second: 07_Torre_12
+  - first:
+      213: -2755579901015564233
+    second: 07_Torre_13
+  - first:
+      213: -1523998371141809056
+    second: 07_Torre_14
+  - first:
+      213: 7615621359004140038
+    second: 07_Torre_15
+  - first:
+      213: 1701076741430721159
+    second: 07_Torre_16
+  - first:
+      213: -3643409916197138180
+    second: 07_Torre_17
+  - first:
+      213: 2933972588876441632
+    second: 07_Torre_18
+  - first:
+      213: -2527393408804742240
+    second: 07_Torre_19
+  - first:
+      213: 3339989587284877551
+    second: 07_Torre_20
+  - first:
+      213: 8206405378344004433
+    second: 07_Torre_21
+  - first:
+      213: -4863198097363277385
+    second: 07_Torre_22
+  - first:
+      213: 7226477330938710291
+    second: 07_Torre_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 07_Torre_0
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 104
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e0e4ff9e459f750800000000000000
+      internalID: 6339191314488102443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_1
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a8b569995c9fb90800000000000000
+      internalID: -7207512465186518409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_2
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d9c0327f33a2f10800000000000000
+      internalID: 2245664500735581491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_3
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 104
+        width: 27
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567366261e2ed4cc0800000000000000
+      internalID: -3725071859119147163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_4
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8b0506c211b7380800000000000000
+      internalID: -8972558950313445146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_5
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775b320d46d8fc400800000000000000
+      internalID: 346651160459064695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_6
+      rect:
+        serializedVersion: 2
+        x: 2621
+        y: 104
+        width: 27
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53c9dfb53aeb2b10800000000000000
+      internalID: 1957915979595498331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_7
+      rect:
+        serializedVersion: 2
+        x: 3007
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31edceb4faa95a9e0800000000000000
+      internalID: -1610711214031315437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_8
+      rect:
+        serializedVersion: 2
+        x: 3390
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a2326053934ffa0800000000000000
+      internalID: -5767922322855744928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_9
+      rect:
+        serializedVersion: 2
+        x: 3773
+        y: 104
+        width: 27
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a25671b4b9c1ed0800000000000000
+      internalID: -2441906151124293080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_10
+      rect:
+        serializedVersion: 2
+        x: 4159
+        y: 105
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a35f12b105d9a10800000000000000
+      internalID: 1917777093793757747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_11
+      rect:
+        serializedVersion: 2
+        x: 4542
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b7b6d64e7f9eac0800000000000000
+      internalID: -3825253848014161059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_12
+      rect:
+        serializedVersion: 2
+        x: 4925
+        y: 104
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69fac3fbbd65f390800000000000000
+      internalID: -7785195726823556758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_13
+      rect:
+        serializedVersion: 2
+        x: 5311
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730e2c10ea632c9d0800000000000000
+      internalID: -2755579901015564233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_14
+      rect:
+        serializedVersion: 2
+        x: 5694
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c81d15e8ba9dae0800000000000000
+      internalID: -1523998371141809056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_15
+      rect:
+        serializedVersion: 2
+        x: 6077
+        y: 104
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602c157d64f10b960800000000000000
+      internalID: 7615621359004140038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_16
+      rect:
+        serializedVersion: 2
+        x: 6463
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a38ac98407b9710800000000000000
+      internalID: 1701076741430721159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_17
+      rect:
+        serializedVersion: 2
+        x: 6846
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf01fed1cf1007dc0800000000000000
+      internalID: -3643409916197138180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_18
+      rect:
+        serializedVersion: 2
+        x: 7229
+        y: 104
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028a6b4568097b820800000000000000
+      internalID: 2933972588876441632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_19
+      rect:
+        serializedVersion: 2
+        x: 7615
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab978cd515ececd0800000000000000
+      internalID: -2527393408804742240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_20
+      rect:
+        serializedVersion: 2
+        x: 7998
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe06e9765d60a5e20800000000000000
+      internalID: 3339989587284877551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_21
+      rect:
+        serializedVersion: 2
+        x: 8381
+        y: 104
+        width: 27
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15bac03563203e170800000000000000
+      internalID: 8206405378344004433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_22
+      rect:
+        serializedVersion: 2
+        x: 8767
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b96e46c813728cb0800000000000000
+      internalID: -4863198097363277385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Torre_23
+      rect:
+        serializedVersion: 2
+        x: 9150
+        y: 105
+        width: 24
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319c30058da994460800000000000000
+      internalID: 7226477330938710291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      07_Torre_0: 6339191314488102443
+      07_Torre_1: -7207512465186518409
+      07_Torre_10: 1917777093793757747
+      07_Torre_11: -3825253848014161059
+      07_Torre_12: -7785195726823556758
+      07_Torre_13: -2755579901015564233
+      07_Torre_14: -1523998371141809056
+      07_Torre_15: 7615621359004140038
+      07_Torre_16: 1701076741430721159
+      07_Torre_17: -3643409916197138180
+      07_Torre_18: 2933972588876441632
+      07_Torre_19: -2527393408804742240
+      07_Torre_2: 2245664500735581491
+      07_Torre_20: 3339989587284877551
+      07_Torre_21: 8206405378344004433
+      07_Torre_22: -4863198097363277385
+      07_Torre_23: 7226477330938710291
+      07_Torre_3: -3725071859119147163
+      07_Torre_4: -8972558950313445146
+      07_Torre_5: 346651160459064695
+      07_Torre_6: 1957915979595498331
+      07_Torre_7: -1610711214031315437
+      07_Torre_8: -5767922322855744928
+      07_Torre_9: -2441906151124293080
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

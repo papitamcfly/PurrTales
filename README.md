@@ -6,10 +6,24 @@ Integradora — Ingeniería en Desarrollo y Gestión de Software, UTT.
 ## Abrir el proyecto
 1. Unity Hub → **Add → Add project from disk** → selecciona esta carpeta.
 2. Versión de Unity: **6000.0.83f1** (cualquier Unity 6000.0.x debería funcionar).
-3. La **primera vez** que se abre, el proyecto genera solo la escena del juego
-   (`Assets/_Juego/Scenes/PurrTales_Prueba.unity`) y la deja abierta. Solo tienes que darle **▶ Play** y hacer clic en la ventana *Game*.
+3. Al abrirlo por primera vez se generan solas las escenas **MenuPrincipal** y **Mapa** y queda abierta la pantalla de inicio. Dale **▶ Play**.
 
-De ahí en adelante la escena es un asset normal: edítala, duplícala o úsala de base para los niveles.
+## Flujo del juego
+```
+MenuPrincipal ──JUGAR──▶ Mapa ──ENTER en un nivel──▶ Nivel ──Meta──▶ Mapa (siguiente nivel desbloqueado)
+      ▲                    │                           │
+      └──────ESC───────────┘                           └──ESC──▶ Mapa
+```
+- **MenuPrincipal**: JUGAR, OPCIONES (pantalla completa, volumen), CRÉDITOS, SALIR. Teclado, gamepad o mouse.
+- **Mapa**: el gato camina por la montaña entre Inicio → Grutas → Torre → Fortaleza. A/D (o flechas) para moverse, Enter para entrar y Esc para volver. También se puede hacer clic en un nodo.
+- Los niveles se desbloquean en orden y el progreso se guarda en PlayerPrefs (menú **Purr-tales → Borrar Progreso Guardado** para reiniciarlo).
+- Mientras no exista `Nivel1_Grutas`, el mapa abre `PurrTales_Prueba` como Nivel 1.
+- Entre escenas se usa la transición de patita (`UI_Transicion_Pata`) y, si la carga tarda, la pantalla *Cargando*.
+
+### Agregar un nivel nuevo
+1. Crea la escena (por ejemplo `Assets/_Juego/Scenes/Nivel1_Grutas.unity`) con un `LevelGoal` al final.
+2. Agrégala en **File → Build Settings**.
+3. Revisa que el nombre coincida con `LevelCatalog.cs` (ya están registrados `Nivel1_Grutas`, `Nivel2_Torre` y `Nivel3_Fortaleza`).
 
 ## Controles
 | Acción | Teclado / Mouse | Gamepad |
@@ -26,15 +40,25 @@ Assets/
     Scripts/
       Player/    PlayerInputReader, PlayerMovement, PlayerDash, PlayerDeathHandler
       Portals/   Portal, PortalManager, PortalGun, PortalTraveler
-      Systems/   CheckpointManager, Checkpoint, CameraFollow, GameHUD, LevelGoal, GameLayers
-    Editor/      PurrTalesSceneBuilder (genera la escena), PurrTalesAutoSetup (primer arranque)
-    Prefabs/     PortalAzul, PortalNaranja            (se generan al abrir)
-    Scenes/      PurrTales_Prueba                     (se genera al abrir)
-    Generated/   sprites placeholder, materiales, material físico sin fricción
-  InputSystem_Actions.inputactions   acciones del Input System
-  Settings/                          URP (Renderer 2D)
-  TextMesh Pro/                      para la UI futura
+      Systems/   CheckpointManager, Checkpoint, CameraFollow, GameHUD, LevelGoal, GameLayers,
+                 SceneFlow (+Settings), LevelCatalog, GameProgress, AutoDestroyVFX
+      UI/        MainMenuController, LevelMapController, PixelMenu, MenuButtonView, PixelText,
+                 BitmapFont, SpriteFrameAnimator, MenuInput
+    Editor/      PurrTalesMenuBuilder (menú y mapa), PurrTalesArtSetup (integración de arte),
+                 PurrTalesSceneBuilder (escena de prueba), autosetups de primer arranque
+    Scenes/      MenuPrincipal, Mapa, PurrTales_Prueba
+    Resources/   PurrTalesSceneFlow (transición y pantalla de carga)
+    UI/          Fuente_Pixel_5x7 (fuente bitmap)
+    Art/         arte del juego (UI/MainScreen = pantalla de inicio)
+Docs/
+  Nivel1/        plano del Nivel 1: imágenes por sala y capítulo, ASCII y JSON
 ```
+
+## Menú `Purr-tales`
+- **Reconstruir Menú y Mapa** / **Abrir Menú Principal**
+- **Integrar Arte (Sprites, Animaciones y Paletas)**: también aplica los recortes de la UI (pantalla de inicio, mapa, botones, fuente).
+- **Reconstruir Escena de Prueba** / **Abrir Escena de Prueba**
+- **Borrar Progreso Guardado**
 
 ## Capas
 | Layer | Uso |
@@ -56,10 +80,26 @@ Para niveles con **Tilemap**: pon cada Tilemap en la layer que corresponda, con 
    - En plena caída, mueve el naranja al **muro claro** (a media altura o más) y sales disparado sobre el foso de pinchos.
    - O muévelo al **piso claro del fondo** y sales disparado hacia arriba, hasta la repisa de la **Meta**.
 
-## Menú `Purr-tales`
-- **Abrir Escena de Prueba**: abre la escena del juego.
-- **Reconstruir Escena de Prueba**: la vuelve a generar desde cero (pide confirmación, porque se pierden los cambios hechos a mano).
+## Nivel 1: Grutas (jugable)
+La escena `Assets/_Juego/Scenes/Nivel1_Grutas.unity` se genera sola la primera vez que abres el proyecto con este parche
+(o con **Purr-tales → Construir Nivel 1 (Grutas)**) a partir de `Assets/_Juego/Levels/Nivel1/Nivel1_Salas.json`.
+Queda en Build Settings, así que el nodo **Grutas** del mapa ya la abre.
 
-## Pendientes conocidos
-- El gato es un sprite placeholder (`Generated/Gato_Placeholder.png`). Hay que reemplazarlo por el pack *Pet Cats* en `Player/Visual` y agregar su Animator.
-- La cámara es `CameraFollow`. Más adelante se puede migrar a Cinemachine (paquete no instalado todavía).
+- **24 salas** estilo Celeste: la cámara se queda dentro de cada sala y se desliza al cruzar a la siguiente; al entrar a una sala
+  el respawn pasa a su farol. Checkpoints extra a mitad de las salas 15, 16 y 22.
+- **R** (o Y/Norte en gamepad) reinicia la sala en cualquier momento. **Esc** vuelve al mapa.
+- La pistola de portales está guardada hasta tomar el **Cascabel Arcano** (sala 10).
+- **Murciélago**: tocarlo mata; atravesarlo con el dash lo derrota y recarga el dash. **Baba**: caerle encima rebota y recarga.
+- **10 gemas**; la meta (Corazón de la Gruta, sala 24) guarda gemas, tiempo y muertes y regresa al mapa.
+- Arte animado: pinchos de cristal con destello (los del techo son de amatista), ácido con burbujas y halo,
+  pared húmeda azul con gotas, superficie de portal, enredaderas, hongos y cristales que se mueven, goteras,
+  faroles de checkpoint, motas de luz con el color de cada zona y fondo parallax de 4 capas.
+- Para probar una sala suelta: en `GameSystems → LevelDirector → Start Room Id` escribe el número (por ejemplo `17`).
+- Para cambiar el diseño: edita `Docs/Nivel1_v2/verificacion/salas.py`, corre `python3 verify.py`, exporta con
+  `python3 export_unity.py` y vuelve a construir la escena desde el menú.
+
+El plano (tabla, mapas ASCII, notas y la verificación de cada sala) está en `Docs/Nivel1_v2/`.
+
+| Capa | Uso |
+|---|---|
+| `OneWay` | Andamios de madera: se pisan desde arriba y se atraviesan desde abajo; el rayo del portal pasa por ellos. |

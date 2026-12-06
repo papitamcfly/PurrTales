@@ -1,0 +1,1254 @@
+{
+ "nivel": "Nivel1_Grutas",
+ "tile_px": 16,
+ "pantalla_tiles": [
+  24,
+  13.5
+ ],
+ "leyenda": {
+  "#": "Ground",
+  "W": "Wall",
+  "P": "PortalSurface",
+  "=": "PlataformaUnSentido",
+  "^": "PinchoArriba",
+  "v": "PinchoAbajo",
+  ">": "PinchoDerecha",
+  "<": "PinchoIzquierda",
+  "~": "Acido",
+  "S": "Slime",
+  "B": "Murcielago",
+  "G": "Gema",
+  "C": "Checkpoint",
+  "@": "Inicio",
+  "M": "Meta",
+  "D": "CristalDelViento",
+  "O": "CascabelArcano",
+  "i": "Cartel",
+  ".": "Aire"
+ },
+ "salas": [
+  {
+   "id": "1-01",
+   "nombre": "Despertar",
+   "capitulo": "A",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    0,
+    0
+   ],
+   "entrada": null,
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: correr y saltar (sin peligro)"
+   ],
+   "notas": [
+    "Pantalla de calma: fondo de grutas, música suave. El gato despierta (animación Estirándose).",
+    "Nada puede matar al jugador aquí: los huecos tienen fondo."
+   ],
+   "carteles": [
+    {
+     "x": 6,
+     "y": 10,
+     "texto": "A/D: MOVER · ESPACIO: SALTAR"
+    }
+   ],
+   "tiempo_estimado_s": 15,
+   "filas": [
+    "########################",
+    "########################",
+    "##....##.......###......",
+    "##.............###......",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##...........###........",
+    "##..@.i.##...###........",
+    "##################..####",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-02",
+   "nombre": "Escalones",
+   "capitulo": "A",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    24,
+    0
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    5
+   ],
+   "mecanicas": [
+    "Introduce: salto variable (mantener = más alto)"
+   ],
+   "notas": [
+    "El escalón central mide 3 tiles: solo se sube con el salto completo (altura máx. 3.2)."
+   ],
+   "carteles": [
+    {
+     "x": 6,
+     "y": 8,
+     "texto": "MANTÉN ESPACIO PARA SALTAR MÁS ALTO"
+    }
+   ],
+   "tiempo_estimado_s": 15,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........................",
+    ".................#######",
+    "..........####...#######",
+    "..........####...#######",
+    "......i...####...#######",
+    "....####..####...#######",
+    ".C..####..####...#######",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-03",
+   "nombre": "Primer Abismo",
+   "capitulo": "A",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    48,
+    -6
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: caídas mortales y reaparición instantánea",
+    "Practica: saltos de 3, 4 y 5 tiles"
+   ],
+   "notas": [
+    "Los huecos crecen 3 → 4 → 5. Morir aquí enseña que reaparecer es inmediato (<0.25 s)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 25,
+   "filas": [
+    "########################",
+    "########################",
+    "..........##......##....",
+    "..........##............",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".C......................",
+    "#####...###....##.....##",
+    "#####...###....##.....##",
+    "#####...###....##.....##"
+   ]
+  },
+  {
+   "id": "1-04",
+   "nombre": "Cristales",
+   "capitulo": "A",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    72,
+    -6
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: pinchos de cristal (suelo y techo)",
+    "Prueba: salto corto bajo techo con pinchos"
+   ],
+   "notas": [
+    "Bajo el techo hay 3 tiles libres: el salto completo choca con los pinchos (3.2 + 0.85 > 3).",
+    "GEMA 1: subir al bloque de 3 y luego a la repisa de arriba a la derecha (dos saltos completos)."
+   ],
+   "carteles": [
+    {
+     "x": 8,
+     "y": 10,
+     "texto": "SUELTA ESPACIO PRONTO: SALTO CORTO"
+    }
+   ],
+   "tiempo_estimado_s": 30,
+   "filas": [
+    "########################",
+    "########################",
+    "..........#######......#",
+    "..........#######......#",
+    "..........#######.....G#",
+    "..........#######....###",
+    "..........#######.......",
+    "..........vvvvvvv.......",
+    "..................##....",
+    "..................##....",
+    ".C...^^.i...^^....##....",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-05",
+   "nombre": "Andamios de Madera",
+   "capitulo": "A",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    96,
+    -21
+   ],
+   "entrada": [
+    "L",
+    26
+   ],
+   "salida": [
+    "R",
+    7
+   ],
+   "mecanicas": [
+    "Introduce: plataformas de madera de un sentido",
+    "Practica: escalar en zigzag"
+   ],
+   "notas": [
+    "Separación vertical de 3 tiles entre tablas. Caer no mata: el piso está abajo.",
+    "GEMA 2: desde la tabla de la fila 13 saltar 3 tiles a la izquierda hacia la tabla opcional."
+   ],
+   "carteles": [
+    {
+     "x": 3,
+     "y": 21,
+     "texto": "LA MADERA SE CRUZA DESDE ABAJO"
+    }
+   ],
+   "tiempo_estimado_s": 30,
+   "filas": [
+    "########################",
+    "########################",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##......................",
+    "##.................#####",
+    "##.................#####",
+    "##....G...............##",
+    "##...===........====..##",
+    "##....................##",
+    "##....................##",
+    "##.........=====......##",
+    "##....................##",
+    "##....................##",
+    "##...=====............##",
+    "##....................##",
+    "##....................##",
+    "##.........=====......##",
+    "##....................##",
+    "##.i..................##",
+    ".....=====............##",
+    "......................##",
+    "......................##",
+    "...C..................##",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-06",
+   "nombre": "La Grieta",
+   "capitulo": "B",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    120,
+    -40
+   ],
+   "entrada": [
+    "L",
+    26
+   ],
+   "salida": [
+    "R",
+    5
+   ],
+   "mecanicas": [
+    "Introduce: wall jump en chimenea de 3 tiles (paredes con enredaderas)"
+   ],
+   "notas": [
+    "Chimenea de 3 de ancho y 20 de alto, con piso seguro. Cada rebote sube ~2.8 tiles.",
+    "Las paredes escalables (layer Wall) llevan enredaderas para que se distingan de la roca normal."
+   ],
+   "carteles": [
+    {
+     "x": 5,
+     "y": 25,
+     "texto": "SALTA CONTRA LA PARED CON ENREDADERAS"
+    }
+   ],
+   "tiempo_estimado_s": 30,
+   "filas": [
+    "########################",
+    "########################",
+    "##......................",
+    "##......................",
+    "##..........WW..........",
+    "##..........WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    "##.....WW...WW##########",
+    ".......WW...WW##########",
+    ".......WW...WW##########",
+    "............WW##########",
+    "...C.i......WW##########",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-07",
+   "nombre": "Descenso",
+   "capitulo": "B",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    144,
+    -41
+   ],
+   "entrada": [
+    "L",
+    6
+   ],
+   "salida": [
+    "R",
+    26
+   ],
+   "mecanicas": [
+    "Introduce: wall slide (empujar contra la pared frena la caída)",
+    "Practica: cambiar de pared a mitad de caída"
+   ],
+   "notas": [
+    "Pozo de 6 de ancho. Pinchos en la cara izquierda (filas 12-14) y luego en la derecha (17-19).",
+    "Abajo hay piso seguro y un pasillo hacia la derecha."
+   ],
+   "carteles": [
+    {
+     "x": 5,
+     "y": 5,
+     "texto": "EMPUJA HACIA LA PARED PARA BAJAR LENTO"
+    }
+   ],
+   "tiempo_estimado_s": 25,
+   "filas": [
+    "########################",
+    "########################",
+    ".................#######",
+    ".................#######",
+    ".................#######",
+    "....Ci...........#######",
+    "#######........WW#######",
+    "#######........WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW#######",
+    "#######WW>.....WW#######",
+    "#######WW>.....WW#######",
+    "#######WW>.....WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW#######",
+    "#######WW.....<WW#######",
+    "#######WW.....<WW#######",
+    "#######WW.....<WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW#######",
+    "#######WW......WW.......",
+    "#######WW......WW.......",
+    "#######.................",
+    "#######.................",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-08",
+   "nombre": "Pozo de Ácido",
+   "capitulo": "B",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    168,
+    -37
+   ],
+   "entrada": [
+    "L",
+    22
+   ],
+   "salida": [
+    "R",
+    6
+   ],
+   "mecanicas": [
+    "Prueba: chimenea de wall jump sobre ácido"
+   ],
+   "notas": [
+    "Misma chimenea que 1-06 pero sin piso seguro: ahora fallar es morir.",
+    "GEMA 3: nicho de 2x2 dentro de la pared izquierda (filas 10-11). Hay que soltarse en el rebote justo."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 40,
+   "filas": [
+    "########################",
+    "########################",
+    "......WW................",
+    "......WW................",
+    "......WW................",
+    "......WW....WW..........",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "............WW##########",
+    "......G.....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "......WW....WW##########",
+    "............WW##########",
+    "..C.........WW##########",
+    "######......WW##########",
+    "######......WW##########",
+    "######~~~~~~~~##########",
+    "######~~~~~~~~##########",
+    "######~~~~~~~~##########",
+    "######~~~~~~~~##########"
+   ]
+  },
+  {
+   "id": "1-09",
+   "nombre": "Slimes",
+   "capitulo": "B",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    192,
+    -42
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: Slime (tocarlo de lado = muerte, caerle encima = rebote)"
+   ],
+   "notas": [
+    "El rebote sobre el slime da un mini salto: se usa más adelante para alcanzar repisas."
+   ],
+   "carteles": [
+    {
+     "x": 3,
+     "y": 10,
+     "texto": "CAE SOBRE EL SLIME PARA ELIMINARLO"
+    }
+   ],
+   "tiempo_estimado_s": 25,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "............S...........",
+    "..........#####.........",
+    ".................##.....",
+    ".C.i..S..........##..S..",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-10",
+   "nombre": "Santuario del Viento",
+   "capitulo": "B",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    216,
+    -42
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Historia: el gato obtiene el Cristal del Viento (desbloquea el dash)"
+   ],
+   "notas": [
+    "Sala segura con mural de la hechicera. Al tomar el cristal: cinemática corta + pista en pantalla.",
+    "Desde aquí hasta el final del nivel el dash está disponible."
+   ],
+   "carteles": [
+    {
+     "x": 15,
+     "y": 10,
+     "texto": "SHIFT + DIRECCIÓN: DASH"
+    }
+   ],
+   "tiempo_estimado_s": 20,
+   "filas": [
+    "########################",
+    "########################",
+    ".........######.........",
+    ".........######.........",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "...........D............",
+    "..C.......####.i........",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-11",
+   "nombre": "Primer Dash",
+   "capitulo": "C",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    240,
+    -42
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: dash horizontal (hueco de 10 imposible solo saltando)"
+   ],
+   "notas": [
+    "El foso tiene fondo: si fallas, vuelves a intentar sin morir."
+   ],
+   "carteles": [
+    {
+     "x": 4,
+     "y": 10,
+     "texto": "SALTA Y DASH: UNA CARGA, SE RECARGA AL PISAR"
+    }
+   ],
+   "tiempo_estimado_s": 20,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".C..i...................",
+    "#######..........#######",
+    "#######..........#######",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-12",
+   "nombre": "Hacia Arriba",
+   "capitulo": "C",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    264,
+    -42
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    5
+   ],
+   "mecanicas": [
+    "Introduce: dash vertical (salto + dash arriba = 6 tiles)",
+    "Prueba: dash horizontal recto entre pinchos (no saltar)"
+   ],
+   "notas": [
+    "Arriba del muro: foso de 3 bajo un techo de pinchos. Saltar = morir; el dash horizontal lo cruza (ignora la gravedad).",
+    "GEMA 4: plataforma de madera a 7 tiles del piso: salto + dash arriba (atraviesa la madera)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 30,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "...G.........vvvvvvv....",
+    "..====..................",
+    ".........######...######",
+    ".........######^^^######",
+    ".........###############",
+    ".........###############",
+    ".........###############",
+    ".C.......###############",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-13",
+   "nombre": "Islas de Recarga",
+   "capitulo": "C",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    288,
+    -47
+   ],
+   "entrada": [
+    "L",
+    10
+   ],
+   "salida": [
+    "R",
+    10
+   ],
+   "mecanicas": [
+    "Practica: salto + dash sobre ácido, recargar al pisar cada isla"
+   ],
+   "notas": [
+    "Huecos de 8 tiles. El gato se pinta de azul cuando no tiene dash (feedback de carga)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 25,
+   "filas": [
+    "########################",
+    "########################",
+    ".......##........##.....",
+    ".......##........##.....",
+    ".......##...............",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".C......................",
+    "####........##........##",
+    "####........##........##",
+    "####~~~~~~~~##~~~~~~~~##",
+    "####~~~~~~~~##~~~~~~~~##"
+   ]
+  },
+  {
+   "id": "1-14",
+   "nombre": "Diagonal",
+   "capitulo": "C",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    312,
+    -48
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    5
+   ],
+   "mecanicas": [
+    "Introduce: dash diagonal entre grupos de pinchos"
+   ],
+   "notas": [
+    "Salto + dash diagonal arriba-derecha cruza entre los pinchos del techo y el pilar.",
+    "GEMA 5: repisa diminuta dentro del foso. Para salir: salto + dash arriba (el dash se recargó al pisarla)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 35,
+   "filas": [
+    "########################",
+    "########################",
+    ".........#####..........",
+    ".........vvvvv..........",
+    "........................",
+    "................########",
+    "................########",
+    "................########",
+    "................########",
+    "............^^..########",
+    ".C..........##.G########",
+    "#########...############",
+    "#########^^^##^^########",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-15",
+   "nombre": "Murciélagos",
+   "capitulo": "C",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    336,
+    -54
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Introduce: Murciélago (tocarlo = muerte; atravesarlo con dash = lo destruye y recarga el dash)",
+    "Prueba: cadena dash → murciélago → dash → murciélago → piso"
+   ],
+   "notas": [
+    "El primer murciélago está sobre tierra firme para probar sin riesgo.",
+    "La cadena sobre el ácido es la base de las rutas altas de las salas largas."
+   ],
+   "carteles": [
+    {
+     "x": 3,
+     "y": 10,
+     "texto": "EL DASH ELIMINA MURCIÉLAGOS Y TE DEVUELVE EL DASH"
+    }
+   ],
+   "tiempo_estimado_s": 35,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".....B..........B.......",
+    "...........B............",
+    "........................",
+    "........................",
+    ".C.i....................",
+    "########~~~~~~~~~~~~####",
+    "########~~~~~~~~~~~~####",
+    "########~~~~~~~~~~~~####"
+   ]
+  },
+  {
+   "id": "1-16",
+   "nombre": "Carrera del Viento",
+   "capitulo": "C",
+   "ancho": 120,
+   "alto": 14,
+   "mundo": [
+    360,
+    -54
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Prueba de velocidad (estilo Super Meat Boy): correr, saltar, dash, slimes y murciélagos sin parar"
+   ],
+   "notas": [
+    "Sala larga de 5 pantallas con la cámara siguiendo en horizontal. Checkpoint al inicio y en x=50.",
+    "Tramo 4: la ruta baja es segura; la alta (cadena de 2 murciélagos) lleva a la GEMA 6.",
+    "Diseñada para cruzarse en ~25 s sin detenerse: cada hueco cae justo al final del salto anterior."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 60,
+   "filas": [
+    "########################################################################################################################",
+    "########################################################################################################################",
+    "....................................................################....................................................",
+    "....................................................################.........................G..........................",
+    "....................................................################.......................=====........................",
+    "....................................................################..................B.................................",
+    "....................................................################............B.......................................",
+    ".......................................B............vvvvvvvvvvvvvvvv....................................................",
+    "........................................................................................................................",
+    "........................................................................######..........................................",
+    ".C..........S.......######.......##.........######C....^^....^^.........######.....................S....................",
+    "######....#####.....######.......##.........########################################......############.........#########",
+    "######....#####.....######~~~~~~~##~~~~~~~~~########################################~~~~~~############~~~~~~~~~#########",
+    "######....#####.....######~~~~~~~##~~~~~~~~~##########################################################~~~~~~~~~#########"
+   ]
+  },
+  {
+   "id": "1-17",
+   "nombre": "El Cascabel Arcano",
+   "capitulo": "D",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    480,
+    -54
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Historia: el gato obtiene el Cascabel Arcano (desbloquea los portales)",
+    "Introduce: portal azul y naranja en superficies claras"
+   ],
+   "notas": [
+    "Azul en el piso claro de este lado, naranja en el piso claro del otro lado del ácido, y caminar al portal.",
+    "Hasta tomar el cascabel la pistola de portales está desactivada."
+   ],
+   "carteles": [
+    {
+     "x": 6,
+     "y": 10,
+     "texto": "CLIC IZQ: AZUL · CLIC DER: NARANJA · SOLO EN PIEDRA CLARA"
+    }
+   ],
+   "tiempo_estimado_s": 30,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".......O................",
+    ".C....i##...............",
+    "##PPPP###~~~~~~~~~~#PPP#",
+    "#########~~~~~~~~~~#####",
+    "#########~~~~~~~~~~#####"
+   ]
+  },
+  {
+   "id": "1-18",
+   "nombre": "Techo Arcano",
+   "capitulo": "D",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    504,
+    -54
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    10
+   ],
+   "mecanicas": [
+    "Practica: portal en el techo (salir cayendo del otro lado)"
+   ],
+   "notas": [
+    "El lago mide 14 tiles: salto + dash alcanza ~10-11, no se cruza sin portales.",
+    "Azul en el piso claro, naranja en el techo claro sobre la orilla: se sale cayendo (12 u/s mínimo) sobre tierra firme."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 25,
+   "filas": [
+    "########################",
+    "####################PPPP",
+    "........##....###.......",
+    "........##..............",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    ".C..................####",
+    "##PPPP~~~~~~~~~~~~~~####",
+    "######~~~~~~~~~~~~~~####",
+    "######~~~~~~~~~~~~~~####"
+   ]
+  },
+  {
+   "id": "1-19",
+   "nombre": "Caída Veloz",
+   "capitulo": "D",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    528,
+    -49
+   ],
+   "entrada": [
+    "L",
+    5
+   ],
+   "salida": [
+    "R",
+    23
+   ],
+   "mecanicas": [
+    "Introduce: conservación de inercia (caer en un portal del piso → salir disparado de la pared)"
+   ],
+   "notas": [
+    "1) Bajar por el pozo (x6-9) hasta el piso claro. 2) Azul en el piso, naranja en la pared clara del nicho (filas 11-14).",
+    "3) Volver arriba por el hueco de abajo a la izquierda y la escalera de madera.",
+    "4) Dejarse caer por el pozo: ~19 tiles → 24 u/s → vuela ~12 tiles sobre la torre de pinchos y el ácido.",
+    "La torre (cima a 10 tiles del fondo) impide cruzar con salto + dash: hay que usar la inercia.",
+    "GEMA 7: flotando sobre la torre; dash diagonal hacia arriba en pleno vuelo (el portal recargó el dash)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 45,
+   "filas": [
+    "########################",
+    "########################",
+    "..........##############",
+    "..........##############",
+    ".C........##############",
+    "====......##############",
+    "#...##....##############",
+    "#...##....##############",
+    "#==.##....##############",
+    "#...##....##############",
+    "#...##..................",
+    "#.==P...................",
+    "#...P...................",
+    "#...P...................",
+    "#==.P...........G.......",
+    "#...##.....^^...........",
+    "#...##....<##>..........",
+    "#.==##....<##>..........",
+    "#...##....<##>..........",
+    "#...##....<##>..........",
+    "#==.##....<##>..........",
+    "#...##....<##>..........",
+    "#...##....<##>..........",
+    "#.==##....<##>.....#####",
+    "#..........##~~~~~~#####",
+    "#..........##~~~~~~#####",
+    "######PPPP###~~~~~~#####",
+    "######PPPP###~~~~~~#####"
+   ]
+  },
+  {
+   "id": "1-20",
+   "nombre": "Dash por el Portal",
+   "capitulo": "D",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    552,
+    -37
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    2
+   ],
+   "mecanicas": [
+    "Introduce: dash a través de un portal (se redirige y recarga el dash)"
+   ],
+   "notas": [
+    "La repisa está a 9 tiles: salto + dash llega a 9.15 como máximo (prácticamente imposible).",
+    "Azul en el piso izquierdo, naranja en el piso derecho, salto + dash hacia abajo dentro del azul:",
+    "sale hacia arriba a velocidad de dash conservando la inercia (~10 tiles de subida) junto a la repisa.",
+    "GEMA 8: con el dash recargado al salir del portal, dash a la izquierda en el punto más alto."
+   ],
+   "carteles": [
+    {
+     "x": 8,
+     "y": 10,
+     "texto": "HAZ DASH DENTRO DEL PORTAL: SIGUE Y SE RECARGA"
+    }
+   ],
+   "tiempo_estimado_s": 35,
+   "filas": [
+    "###################.....",
+    "........................",
+    "................G..#####",
+    "...................#####",
+    "...................#####",
+    "...................#####",
+    "...................#####",
+    "...................#####",
+    "...................#####",
+    "...................#####",
+    ".C......i..........#####",
+    "###PPPP#######PPPP######",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-21",
+   "nombre": "Ecos Encadenados",
+   "capitulo": "D",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    576,
+    -46
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    5
+   ],
+   "mecanicas": [
+    "Prueba: murciélago + portal visto desde el aire + portal en un pilar"
+   ],
+   "notas": [
+    "El piso claro del acantilado solo se ve desde arriba (el pilar con pinchos tapa la vista desde la orilla).",
+    "1) Azul en el pilar claro. 2) Salto + dash al murciélago (recarga). 3) Desde lo alto, naranja en el acantilado.",
+    "4) Caer sobre el pilar: se sale por el portal del acantilado. Sin portales no se cruza (19 tiles + 6 de altura)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 40,
+   "filas": [
+    "########################",
+    "########################",
+    "........................",
+    "........................",
+    "........B...............",
+    "...............^^..#PPP#",
+    "...............##..#####",
+    "...............##..#####",
+    "...............##..#####",
+    "..........PP...##..#####",
+    ".C........PP...##..#####",
+    "####~~~~~~PP~~~##~~#####",
+    "####~~~~~~PP~~~##~~#####",
+    "####~~~~~~PP~~~##~~#####"
+   ]
+  },
+  {
+   "id": "1-22",
+   "nombre": "Carrera Final",
+   "capitulo": "E",
+   "ancho": 144,
+   "alto": 14,
+   "mundo": [
+    600,
+    -52
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": [
+    "R",
+    11
+   ],
+   "mecanicas": [
+    "Examen final de velocidad: todo lo aprendido en una sola carrera de 6 pantallas"
+   ],
+   "notas": [
+    "Checkpoints en x=1, x=46 y x=94 (uno cada 2 pantallas).",
+    "S1: el slime da el rebote para subir al bloque de 4 (o salto + dash).",
+    "S2: cadena de 3 murciélagos; la ruta alta (madera) lleva a la GEMA 9.",
+    "S3: azul en el piso claro antes del ácido, naranja en el piso claro del otro lado, salto + dash hacia abajo dentro del azul.",
+    "S4: chimenea de 3 y, arriba, foso de 3 bajo un techo de pinchos: dash recto (lección de 1-12).",
+    "S5-S6: bajada con murciélagos y pilares: cada hueco termina donde se recarga el dash."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 90,
+   "filas": [
+    "################################################################################################################################################",
+    "################################################################################################################################################",
+    "......................................G...................######............W.......vvvvvvv.....................................................",
+    "....................................=====.................######............W...................................................................",
+    "............................................................................W.................C.................................................",
+    "............................................................................W...W#####...###########............................................",
+    "....................................B.......................................W...W#####^^^###########..........B.......................B.........",
+    ".................###...........B.........B..................................W...W###################....................####....................",
+    ".................###........................................................W...W###################.....###............####....................",
+    ".................###..........................C.................................W###################.....###.....###....####.....##.............",
+    ".C............S..###........................#######PPP..............PPP#####....W###################.....###.....###....####.....##.............",
+    "########....########..######................##########..............############.###################.....###.....###....####.....##.......######",
+    "########....########..######~~~~~~~~~~~~~~~~##########~~~~~~~~~~~~~~############.###################~~~~~###~~~~~###~~~~####~~~~~##~~~~~~~######",
+    "########....########..######~~~~~~~~~~~~~~~~##########~~~~~~~~~~~~~~############.###################~~~~~###~~~~~###~~~~####~~~~~##~~~~~~~######"
+   ]
+  },
+  {
+   "id": "1-23",
+   "nombre": "Ascenso Final",
+   "capitulo": "E",
+   "ancho": 24,
+   "alto": 28,
+   "mundo": [
+    744,
+    -65
+   ],
+   "entrada": [
+    "L",
+    24
+   ],
+   "salida": [
+    "R",
+    6
+   ],
+   "mecanicas": [
+    "Prueba final: chimenea sobre ácido + dash por portal + segundo dash recargado"
+   ],
+   "notas": [
+    "1) Chimenea de 3 sobre ácido hasta la repisa media. 2) Azul en la repisa media, naranja en el pilar claro.",
+    "3) Salto + dash hacia abajo dentro del azul → sale disparado hacia arriba desde el pilar (~10 tiles).",
+    "4) El portal recargó el dash: segundo dash arriba-derecha hasta la repisa de salida (12 tiles sobre el pilar).",
+    "Desde el pilar, salto + dash solo llega a 9: sin portal no se puede. El murciélago da una recarga extra.",
+    "GEMA 10 (ruta de máxima altura): flotando sobre la salida; hay que hacer el segundo dash recto hacia arriba",
+    "y luego Wall Bounce en la pared derecha (técnica avanzada opcional)."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 60,
+   "filas": [
+    "########################",
+    "########################",
+    "##......................",
+    "##..............G.......",
+    "##......................",
+    "##......................",
+    "##...............#######",
+    "##PPP##..........#######",
+    "#######...............##",
+    "##...WW...............##",
+    "##...WW...............##",
+    "##...WW...............##",
+    "##...WW...WW......B...##",
+    "##...WW...WW..........##",
+    "##...WW...WW..........##",
+    "##...WW...WW..........##",
+    "##...WW...WW..........##",
+    "##...WW...WW..........##",
+    "##...WW...WW...PP.....##",
+    "##...WW...WW...##.....##",
+    ".....WW...WW...##.....##",
+    ".....WW...WW...##.....##",
+    "..........WW...##.....##",
+    "...C......WW...##.....##",
+    "#####~~~~~~~~~~##~~~~~##",
+    "#####~~~~~~~~~~##~~~~~##",
+    "########################",
+    "########################"
+   ]
+  },
+  {
+   "id": "1-24",
+   "nombre": "Corazón de la Gruta",
+   "capitulo": "E",
+   "ancho": 24,
+   "alto": 14,
+   "mundo": [
+    768,
+    -70
+   ],
+   "entrada": [
+    "L",
+    11
+   ],
+   "salida": null,
+   "mecanicas": [
+    "Meta del nivel: pantalla de Nivel Completado (muertes, gemas, tiempo)"
+   ],
+   "notas": [
+    "Al fondo se ve la torre del Nivel 2 por una grieta del techo.",
+    "Cinemática corta: sombra del villano llevándose a la hechicera hacia la torre."
+   ],
+   "carteles": [],
+   "tiempo_estimado_s": 20,
+   "filas": [
+    "########################",
+    "########################",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    ".......................#",
+    "...................M...#",
+    "................######.#",
+    "..C.............######.#",
+    "########################",
+    "########################",
+    "########################"
+   ]
+  }
+ ]
+}

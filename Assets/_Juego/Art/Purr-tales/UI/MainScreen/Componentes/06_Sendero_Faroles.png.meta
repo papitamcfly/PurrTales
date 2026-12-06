@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 870ff39b195a8c1438c72a33c60f76a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7999484711273793176
+    second: 06_Sendero_Faroles_0
+  - first:
+      213: 8051976458573658110
+    second: 06_Sendero_Faroles_1
+  - first:
+      213: 6169594173509799175
+    second: 06_Sendero_Faroles_2
+  - first:
+      213: -5161899564166884254
+    second: 06_Sendero_Faroles_3
+  - first:
+      213: -4887967834969978376
+    second: 06_Sendero_Faroles_4
+  - first:
+      213: 831243694046801044
+    second: 06_Sendero_Faroles_5
+  - first:
+      213: -2451046111754669197
+    second: 06_Sendero_Faroles_6
+  - first:
+      213: -4156693093805362526
+    second: 06_Sendero_Faroles_7
+  - first:
+      213: 4712823080952162000
+    second: 06_Sendero_Faroles_8
+  - first:
+      213: -8102160899428565471
+    second: 06_Sendero_Faroles_9
+  - first:
+      213: 1880934084978391664
+    second: 06_Sendero_Faroles_10
+  - first:
+      213: -3786296406120661674
+    second: 06_Sendero_Faroles_11
+  - first:
+      213: 2958067644695993828
+    second: 06_Sendero_Faroles_12
+  - first:
+      213: -8015458923591759252
+    second: 06_Sendero_Faroles_13
+  - first:
+      213: -5818036054349170460
+    second: 06_Sendero_Faroles_14
+  - first:
+      213: -7442678319705807283
+    second: 06_Sendero_Faroles_15
+  - first:
+      213: 7331386223075121603
+    second: 06_Sendero_Faroles_16
+  - first:
+      213: 5371483569878374193
+    second: 06_Sendero_Faroles_17
+  - first:
+      213: 3123455095281812957
+    second: 06_Sendero_Faroles_18
+  - first:
+      213: -3079102839188663900
+    second: 06_Sendero_Faroles_19
+  - first:
+      213: -4632993200657711850
+    second: 06_Sendero_Faroles_20
+  - first:
+      213: -7823545641369153177
+    second: 06_Sendero_Faroles_21
+  - first:
+      213: 6141181992629336523
+    second: 06_Sendero_Faroles_22
+  - first:
+      213: -4186890033591003788
+    second: 06_Sendero_Faroles_23
+  - first:
+      213: 5226611609886223134
+    second: 06_Sendero_Faroles_24
+  - first:
+      213: -2752614244203442764
+    second: 06_Sendero_Faroles_25
+  - first:
+      213: 765768488908953864
+    second: 06_Sendero_Faroles_26
+  - first:
+      213: -2432278368376585459
+    second: 06_Sendero_Faroles_27
+  - first:
+      213: 2652746392778160433
+    second: 06_Sendero_Faroles_28
+  - first:
+      213: -1404394332465914600
+    second: 06_Sendero_Faroles_29
+  - first:
+      213: -8714521103342814277
+    second: 06_Sendero_Faroles_30
+  - first:
+      213: -326795877562592521
+    second: 06_Sendero_Faroles_31
+  - first:
+      213: -7886195540124449276
+    second: 06_Sendero_Faroles_32
+  - first:
+      213: -1362166165345254153
+    second: 06_Sendero_Faroles_33
+  - first:
+      213: -5820883576248775579
+    second: 06_Sendero_Faroles_34
+  - first:
+      213: 5033160806693585693
+    second: 06_Sendero_Faroles_35
+  - first:
+      213: -4150061135593675884
+    second: 06_Sendero_Faroles_36
+  - first:
+      213: 5189459318140917175
+    second: 06_Sendero_Faroles_37
+  - first:
+      213: -8481931890544044796
+    second: 06_Sendero_Faroles_38
+  - first:
+      213: -6622354092222372402
+    second: 06_Sendero_Faroles_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_0
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8697b56c90f1cf090800000000000000
+      internalID: -7999484711273793176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_1
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef737198ded5ebf60800000000000000
+      internalID: 8051976458573658110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_2
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d0f50863dce9550800000000000000
+      internalID: 6169594173509799175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_3
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264d69ff1bf3d58b0800000000000000
+      internalID: -5161899564166884254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_4
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f94413d6237a2cb0800000000000000
+      internalID: -4887967834969978376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_5
+      rect:
+        serializedVersion: 2
+        x: 2115
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c61715cbb298b00800000000000000
+      internalID: 831243694046801044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_6
+      rect:
+        serializedVersion: 2
+        x: 2621
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373b2cc2c822cfdd0800000000000000
+      internalID: -2451046111754669197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_7
+      rect:
+        serializedVersion: 2
+        x: 3005
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2796f77a57056c0800000000000000
+      internalID: -4156693093805362526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_8
+      rect:
+        serializedVersion: 2
+        x: 3267
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d66a6d5f9f476140800000000000000
+      internalID: 4712823080952162000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_9
+      rect:
+        serializedVersion: 2
+        x: 3773
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e308cc6975f8f80800000000000000
+      internalID: -8102160899428565471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_10
+      rect:
+        serializedVersion: 2
+        x: 4157
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07abf0da59b6a1a10800000000000000
+      internalID: 1880934084978391664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_11
+      rect:
+        serializedVersion: 2
+        x: 4419
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65df6d2ba7f547bc0800000000000000
+      internalID: -3786296406120661674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_12
+      rect:
+        serializedVersion: 2
+        x: 4925
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed5eafa9da2d0920800000000000000
+      internalID: 2958067644695993828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_13
+      rect:
+        serializedVersion: 2
+        x: 5309
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a0493a39e53c090800000000000000
+      internalID: -8015458923591759252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_14
+      rect:
+        serializedVersion: 2
+        x: 5571
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e83a1aa80f224fa0800000000000000
+      internalID: -5818036054349170460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_15
+      rect:
+        serializedVersion: 2
+        x: 6077
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d462f60508b46b890800000000000000
+      internalID: -7442678319705807283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_16
+      rect:
+        serializedVersion: 2
+        x: 6461
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9d5913de05eb560800000000000000
+      internalID: 7331386223075121603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_17
+      rect:
+        serializedVersion: 2
+        x: 6723
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1379273f8d75b8a40800000000000000
+      internalID: 5371483569878374193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_18
+      rect:
+        serializedVersion: 2
+        x: 7229
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd508224cddb85b20800000000000000
+      internalID: 3123455095281812957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_19
+      rect:
+        serializedVersion: 2
+        x: 7613
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a153431844d445d0800000000000000
+      internalID: -3079102839188663900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_20
+      rect:
+        serializedVersion: 2
+        x: 7875
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d3ffb0b3d44bfb0800000000000000
+      internalID: -4632993200657711850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_21
+      rect:
+        serializedVersion: 2
+        x: 8381
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761d22aa0be2d6390800000000000000
+      internalID: -7823545641369153177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_22
+      rect:
+        serializedVersion: 2
+        x: 8765
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc972b32c7cd93550800000000000000
+      internalID: 6141181992629336523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_23
+      rect:
+        serializedVersion: 2
+        x: 9027
+        y: 27
+        width: 132
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4755f2292bd25e5c0800000000000000
+      internalID: -4186890033591003788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_24
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b63324197a88840800000000000000
+      internalID: 5226611609886223134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_25
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bdc29acdefbcc9d0800000000000000
+      internalID: -2752614244203442764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_26
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8091b99226e80aa00800000000000000
+      internalID: 765768488908953864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_27
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d030c02f5bfce3ed0800000000000000
+      internalID: -2432278368376585459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_28
+      rect:
+        serializedVersion: 2
+        x: 2499
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139bdb41ac270d420800000000000000
+      internalID: 2652746392778160433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_29
+      rect:
+        serializedVersion: 2
+        x: 2883
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d1cc0abc6928ce0800000000000000
+      internalID: -1404394332465914600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_30
+      rect:
+        serializedVersion: 2
+        x: 3651
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb3b9f5a3dcf0780800000000000000
+      internalID: -8714521103342814277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_31
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2d1db71ecf67bf0800000000000000
+      internalID: -326795877562592521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_32
+      rect:
+        serializedVersion: 2
+        x: 4803
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406cc9960fa9e8290800000000000000
+      internalID: -7886195540124449276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_33
+      rect:
+        serializedVersion: 2
+        x: 5187
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f44a85f61d981de0800000000000000
+      internalID: -1362166165345254153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_34
+      rect:
+        serializedVersion: 2
+        x: 5955
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c49ce4a31183fa0800000000000000
+      internalID: -5820883576248775579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_35
+      rect:
+        serializedVersion: 2
+        x: 6339
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13c36c361169d540800000000000000
+      internalID: 5033160806693585693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_36
+      rect:
+        serializedVersion: 2
+        x: 7107
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493e8c892650866c0800000000000000
+      internalID: -4150061135593675884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_37
+      rect:
+        serializedVersion: 2
+        x: 7491
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5512241c9a40840800000000000000
+      internalID: 5189459318140917175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_38
+      rect:
+        serializedVersion: 2
+        x: 8259
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405901f72ef1a4a80800000000000000
+      internalID: -8481931890544044796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Sendero_Faroles_39
+      rect:
+        serializedVersion: 2
+        x: 8643
+        y: 27
+        width: 75
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec52b343a0ca814a0800000000000000
+      internalID: -6622354092222372402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      06_Sendero_Faroles_0: -7999484711273793176
+      06_Sendero_Faroles_1: 8051976458573658110
+      06_Sendero_Faroles_10: 1880934084978391664
+      06_Sendero_Faroles_11: -3786296406120661674
+      06_Sendero_Faroles_12: 2958067644695993828
+      06_Sendero_Faroles_13: -8015458923591759252
+      06_Sendero_Faroles_14: -5818036054349170460
+      06_Sendero_Faroles_15: -7442678319705807283
+      06_Sendero_Faroles_16: 7331386223075121603
+      06_Sendero_Faroles_17: 5371483569878374193
+      06_Sendero_Faroles_18: 3123455095281812957
+      06_Sendero_Faroles_19: -3079102839188663900
+      06_Sendero_Faroles_2: 6169594173509799175
+      06_Sendero_Faroles_20: -4632993200657711850
+      06_Sendero_Faroles_21: -7823545641369153177
+      06_Sendero_Faroles_22: 6141181992629336523
+      06_Sendero_Faroles_23: -4186890033591003788
+      06_Sendero_Faroles_24: 5226611609886223134
+      06_Sendero_Faroles_25: -2752614244203442764
+      06_Sendero_Faroles_26: 765768488908953864
+      06_Sendero_Faroles_27: -2432278368376585459
+      06_Sendero_Faroles_28: 2652746392778160433
+      06_Sendero_Faroles_29: -1404394332465914600
+      06_Sendero_Faroles_3: -5161899564166884254
+      06_Sendero_Faroles_30: -8714521103342814277
+      06_Sendero_Faroles_31: -326795877562592521
+      06_Sendero_Faroles_32: -7886195540124449276
+      06_Sendero_Faroles_33: -1362166165345254153
+      06_Sendero_Faroles_34: -5820883576248775579
+      06_Sendero_Faroles_35: 5033160806693585693
+      06_Sendero_Faroles_36: -4150061135593675884
+      06_Sendero_Faroles_37: 5189459318140917175
+      06_Sendero_Faroles_38: -8481931890544044796
+      06_Sendero_Faroles_39: -6622354092222372402
+      06_Sendero_Faroles_4: -4887967834969978376
+      06_Sendero_Faroles_5: 831243694046801044
+      06_Sendero_Faroles_6: -2451046111754669197
+      06_Sendero_Faroles_7: -4156693093805362526
+      06_Sendero_Faroles_8: 4712823080952162000
+      06_Sendero_Faroles_9: -8102160899428565471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

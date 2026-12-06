@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: b37cf12878bdfc34399e67a5b6dadcff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7358963443360052693
+    second: 09_Risco_0
+  - first:
+      213: 3905713563698429984
+    second: 09_Risco_1
+  - first:
+      213: -5742629871748357718
+    second: 09_Risco_2
+  - first:
+      213: -731477033501393448
+    second: 09_Risco_3
+  - first:
+      213: 5937571827062704515
+    second: 09_Risco_4
+  - first:
+      213: -8111547598650248454
+    second: 09_Risco_5
+  - first:
+      213: -6323987796616018374
+    second: 09_Risco_6
+  - first:
+      213: 323556986442986974
+    second: 09_Risco_7
+  - first:
+      213: -332555072404381263
+    second: 09_Risco_8
+  - first:
+      213: -3915421385936033593
+    second: 09_Risco_9
+  - first:
+      213: 7813530375257304199
+    second: 09_Risco_10
+  - first:
+      213: -4945884417673653465
+    second: 09_Risco_11
+  - first:
+      213: -6492629735570994895
+    second: 09_Risco_12
+  - first:
+      213: 6798007915246716462
+    second: 09_Risco_13
+  - first:
+      213: -1655300757684533013
+    second: 09_Risco_14
+  - first:
+      213: -3331476642221823124
+    second: 09_Risco_15
+  - first:
+      213: -1788730116655634803
+    second: 09_Risco_16
+  - first:
+      213: -2658903618768318829
+    second: 09_Risco_17
+  - first:
+      213: 9155668413955368075
+    second: 09_Risco_18
+  - first:
+      213: -552915173624323816
+    second: 09_Risco_19
+  - first:
+      213: -7669660901124577559
+    second: 09_Risco_20
+  - first:
+      213: -7562265810439261293
+    second: 09_Risco_21
+  - first:
+      213: -5476402157536048051
+    second: 09_Risco_22
+  - first:
+      213: -6896055322214997445
+    second: 09_Risco_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 09_Risco_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 188
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a407bdcb5bfd990800000000000000
+      internalID: -7358963443360052693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0208ba6fac1e33630800000000000000
+      internalID: 3905713563698429984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_2
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa164e1be841e40b0800000000000000
+      internalID: -5742629871748357718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_3
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddfac8738549d5f0800000000000000
+      internalID: -731477033501393448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_4
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389807c3e1e766250800000000000000
+      internalID: 5937571827062704515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_5
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af277c39f6efd6f80800000000000000
+      internalID: -8111547598650248454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_6
+      rect:
+        serializedVersion: 2
+        x: 2303
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a360ccada9eac38a0800000000000000
+      internalID: -6323987796616018374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_7
+      rect:
+        serializedVersion: 2
+        x: 2687
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5b7896d518d7400800000000000000
+      internalID: 323556986442986974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_8
+      rect:
+        serializedVersion: 2
+        x: 3071
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b125117ce6826bf0800000000000000
+      internalID: -332555072404381263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_9
+      rect:
+        serializedVersion: 2
+        x: 3455
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8a0598ef0a9a9c0800000000000000
+      internalID: -3915421385936033593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_10
+      rect:
+        serializedVersion: 2
+        x: 3839
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cafea7a7c3f6c60800000000000000
+      internalID: 7813530375257304199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_11
+      rect:
+        serializedVersion: 2
+        x: 4223
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7231c689350bc5bb0800000000000000
+      internalID: -4945884417673653465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_12
+      rect:
+        serializedVersion: 2
+        x: 4607
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1390729a7ab85e5a0800000000000000
+      internalID: -6492629735570994895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_13
+      rect:
+        serializedVersion: 2
+        x: 4991
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2603987e20675e50800000000000000
+      internalID: 6798007915246716462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_14
+      rect:
+        serializedVersion: 2
+        x: 5375
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be847c52bb03709e0800000000000000
+      internalID: -1655300757684533013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_15
+      rect:
+        serializedVersion: 2
+        x: 5759
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b6bd215a734c1d0800000000000000
+      internalID: -3331476642221823124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_16
+      rect:
+        serializedVersion: 2
+        x: 6143
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86a2bd9f672d27e0800000000000000
+      internalID: -1788730116655634803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_17
+      rect:
+        serializedVersion: 2
+        x: 6527
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e40570f3da91bd0800000000000000
+      internalID: -2658903618768318829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_18
+      rect:
+        serializedVersion: 2
+        x: 6911
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84e217e9e77f0f70800000000000000
+      internalID: 9155668413955368075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_19
+      rect:
+        serializedVersion: 2
+        x: 7295
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811e23d3496a358f0800000000000000
+      internalID: -552915173624323816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_20
+      rect:
+        serializedVersion: 2
+        x: 7679
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e664c8cb04ef8590800000000000000
+      internalID: -7669660901124577559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_21
+      rect:
+        serializedVersion: 2
+        x: 8063
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393bfafdf4f6d0790800000000000000
+      internalID: -7562265810439261293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_22
+      rect:
+        serializedVersion: 2
+        x: 8447
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c81e0c049eff3b0800000000000000
+      internalID: -5476402157536048051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Risco_23
+      rect:
+        serializedVersion: 2
+        x: 8831
+        y: 0
+        width: 189
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32eee7a83a4c40a0800000000000000
+      internalID: -6896055322214997445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      09_Risco_0: -7358963443360052693
+      09_Risco_1: 3905713563698429984
+      09_Risco_10: 7813530375257304199
+      09_Risco_11: -4945884417673653465
+      09_Risco_12: -6492629735570994895
+      09_Risco_13: 6798007915246716462
+      09_Risco_14: -1655300757684533013
+      09_Risco_15: -3331476642221823124
+      09_Risco_16: -1788730116655634803
+      09_Risco_17: -2658903618768318829
+      09_Risco_18: 9155668413955368075
+      09_Risco_19: -552915173624323816
+      09_Risco_2: -5742629871748357718
+      09_Risco_20: -7669660901124577559
+      09_Risco_21: -7562265810439261293
+      09_Risco_22: -5476402157536048051
+      09_Risco_23: -6896055322214997445
+      09_Risco_3: -731477033501393448
+      09_Risco_4: 5937571827062704515
+      09_Risco_5: -8111547598650248454
+      09_Risco_6: -6323987796616018374
+      09_Risco_7: 323556986442986974
+      09_Risco_8: -332555072404381263
+      09_Risco_9: -3915421385936033593
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

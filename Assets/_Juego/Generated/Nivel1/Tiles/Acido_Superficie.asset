@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Acido_Superficie
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 369347234068647842, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: -1261867811, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: -1238491134, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: 1214783314, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: -1578235127, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: 1826631171, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: 1387902194, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  - {fileID: 536927652, guid: 44c82c75c08f8d745a00a603b986fbb9, type: 3}
+  m_MinSpeed: 8
+  m_MaxSpeed: 8
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

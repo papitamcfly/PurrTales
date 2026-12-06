@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Juego/Scenes/MenuPrincipal.unity
+    guid: 284fb06e50b6deb46aece91d1af0cee6
+  - enabled: 1
+    path: Assets/_Juego/Scenes/Mapa.unity
+    guid: 8e2ee709e57a74c409710ff6a9d9646b
+  - enabled: 1
     path: Assets/_Juego/Scenes/PurrTales_Prueba.unity
     guid: 1ec0a881cb1290a4381c9ac25c9bf925
+  - enabled: 1
+    path: Assets/_Juego/Scenes/Nivel1_Grutas.unity
+    guid: 8a485ebb19359fb4a9565f5514668cd7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,2 @@
+Purr-tales: menú principal y mapa generados.
+Borra este archivo para que se vuelvan a generar al abrir el proyecto.

@@ -9,8 +9,10 @@ namespace PurrTales
         public const string Wall = "Wall";
         public const string PortalSurface = "PortalSurface";
         public const string Hazard = "Hazard";
+        /// <summary>Plataformas de madera de un solo sentido (se pisan, pero el rayo del portal las atraviesa).</summary>
+        public const string OneWay = "OneWay";
 
-        public static readonly string[] All = { Ground, Wall, PortalSurface, Hazard };
+        public static readonly string[] All = { Ground, Wall, PortalSurface, Hazard, OneWay };
 
         public static bool InMask(int layer, LayerMask mask)
         {

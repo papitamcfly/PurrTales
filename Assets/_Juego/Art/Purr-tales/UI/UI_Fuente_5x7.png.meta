@@ -178,7 +178,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -238,9 +238,9 @@ TextureImporter:
         x: 0
         y: 30
         width: 6
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,12 +257,12 @@ TextureImporter:
       name: UI_Fuente_5x7_1
       rect:
         serializedVersion: 2
-        x: 5
+        x: 6
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -279,12 +279,12 @@ TextureImporter:
       name: UI_Fuente_5x7_2
       rect:
         serializedVersion: 2
-        x: 11
+        x: 12
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -301,12 +301,12 @@ TextureImporter:
       name: UI_Fuente_5x7_3
       rect:
         serializedVersion: 2
-        x: 17
+        x: 18
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,12 +323,12 @@ TextureImporter:
       name: UI_Fuente_5x7_4
       rect:
         serializedVersion: 2
-        x: 23
+        x: 24
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -345,12 +345,12 @@ TextureImporter:
       name: UI_Fuente_5x7_5
       rect:
         serializedVersion: 2
-        x: 29
+        x: 30
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -367,12 +367,12 @@ TextureImporter:
       name: UI_Fuente_5x7_6
       rect:
         serializedVersion: 2
-        x: 35
+        x: 36
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -389,12 +389,12 @@ TextureImporter:
       name: UI_Fuente_5x7_7
       rect:
         serializedVersion: 2
-        x: 41
+        x: 42
         y: 30
-        width: 12
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -411,12 +411,12 @@ TextureImporter:
       name: UI_Fuente_5x7_8
       rect:
         serializedVersion: 2
-        x: 53
+        x: 48
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -433,12 +433,12 @@ TextureImporter:
       name: UI_Fuente_5x7_9
       rect:
         serializedVersion: 2
-        x: 59
+        x: 54
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -455,12 +455,12 @@ TextureImporter:
       name: UI_Fuente_5x7_10
       rect:
         serializedVersion: 2
-        x: 65
+        x: 60
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -477,12 +477,12 @@ TextureImporter:
       name: UI_Fuente_5x7_11
       rect:
         serializedVersion: 2
-        x: 65
-        y: 20
-        width: 7
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 66
+        y: 30
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -499,12 +499,12 @@ TextureImporter:
       name: UI_Fuente_5x7_12
       rect:
         serializedVersion: 2
-        x: 66
-        y: 10
-        width: 16
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 72
+        y: 30
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -521,12 +521,12 @@ TextureImporter:
       name: UI_Fuente_5x7_13
       rect:
         serializedVersion: 2
-        x: 71
+        x: 78
         y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -543,12 +543,12 @@ TextureImporter:
       name: UI_Fuente_5x7_14
       rect:
         serializedVersion: 2
-        x: 77
-        y: 20
-        width: 7
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 84
+        y: 30
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -565,12 +565,12 @@ TextureImporter:
       name: UI_Fuente_5x7_15
       rect:
         serializedVersion: 2
-        x: 83
+        x: 90
         y: 30
-        width: 7
+        width: 6
         height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -587,12 +587,12 @@ TextureImporter:
       name: UI_Fuente_5x7_16
       rect:
         serializedVersion: 2
-        x: 83
+        x: 0
         y: 20
-        width: 7
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -609,12 +609,12 @@ TextureImporter:
       name: UI_Fuente_5x7_17
       rect:
         serializedVersion: 2
-        x: 89
-        y: 30
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 6
+        y: 20
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -631,12 +631,12 @@ TextureImporter:
       name: UI_Fuente_5x7_18
       rect:
         serializedVersion: 2
-        x: 89
+        x: 12
         y: 20
-        width: 7
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -653,12 +653,12 @@ TextureImporter:
       name: UI_Fuente_5x7_19
       rect:
         serializedVersion: 2
-        x: 0
+        x: 18
         y: 20
         width: 6
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -675,12 +675,12 @@ TextureImporter:
       name: UI_Fuente_5x7_20
       rect:
         serializedVersion: 2
-        x: 5
+        x: 24
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -697,12 +697,12 @@ TextureImporter:
       name: UI_Fuente_5x7_21
       rect:
         serializedVersion: 2
-        x: 11
+        x: 30
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -719,12 +719,12 @@ TextureImporter:
       name: UI_Fuente_5x7_22
       rect:
         serializedVersion: 2
-        x: 17
+        x: 36
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -741,12 +741,12 @@ TextureImporter:
       name: UI_Fuente_5x7_23
       rect:
         serializedVersion: 2
-        x: 23
+        x: 42
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -763,12 +763,12 @@ TextureImporter:
       name: UI_Fuente_5x7_24
       rect:
         serializedVersion: 2
-        x: 29
+        x: 48
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -785,12 +785,12 @@ TextureImporter:
       name: UI_Fuente_5x7_25
       rect:
         serializedVersion: 2
-        x: 35
+        x: 54
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -807,12 +807,12 @@ TextureImporter:
       name: UI_Fuente_5x7_26
       rect:
         serializedVersion: 2
-        x: 41
+        x: 60
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -829,12 +829,12 @@ TextureImporter:
       name: UI_Fuente_5x7_27
       rect:
         serializedVersion: 2
-        x: 47
+        x: 66
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -851,12 +851,12 @@ TextureImporter:
       name: UI_Fuente_5x7_28
       rect:
         serializedVersion: 2
-        x: 53
+        x: 72
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -873,12 +873,12 @@ TextureImporter:
       name: UI_Fuente_5x7_29
       rect:
         serializedVersion: 2
-        x: 59
+        x: 78
         y: 20
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -895,12 +895,12 @@ TextureImporter:
       name: UI_Fuente_5x7_30
       rect:
         serializedVersion: 2
-        x: 0
-        y: 10
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 84
+        y: 20
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -917,12 +917,12 @@ TextureImporter:
       name: UI_Fuente_5x7_31
       rect:
         serializedVersion: 2
-        x: 11
-        y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 90
+        y: 20
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -939,12 +939,12 @@ TextureImporter:
       name: UI_Fuente_5x7_32
       rect:
         serializedVersion: 2
-        x: 17
+        x: 0
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -961,12 +961,12 @@ TextureImporter:
       name: UI_Fuente_5x7_33
       rect:
         serializedVersion: 2
-        x: 23
+        x: 6
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -983,12 +983,12 @@ TextureImporter:
       name: UI_Fuente_5x7_34
       rect:
         serializedVersion: 2
-        x: 29
+        x: 12
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1005,12 +1005,12 @@ TextureImporter:
       name: UI_Fuente_5x7_35
       rect:
         serializedVersion: 2
-        x: 35
+        x: 18
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1027,12 +1027,12 @@ TextureImporter:
       name: UI_Fuente_5x7_36
       rect:
         serializedVersion: 2
-        x: 41
+        x: 24
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1049,12 +1049,12 @@ TextureImporter:
       name: UI_Fuente_5x7_37
       rect:
         serializedVersion: 2
-        x: 47
+        x: 30
         y: 10
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1071,12 +1071,12 @@ TextureImporter:
       name: UI_Fuente_5x7_38
       rect:
         serializedVersion: 2
-        x: 53
+        x: 36
         y: 10
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1093,12 +1093,12 @@ TextureImporter:
       name: UI_Fuente_5x7_39
       rect:
         serializedVersion: 2
-        x: 85
+        x: 42
         y: 10
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1115,12 +1115,12 @@ TextureImporter:
       name: UI_Fuente_5x7_40
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 48
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1137,12 +1137,12 @@ TextureImporter:
       name: UI_Fuente_5x7_41
       rect:
         serializedVersion: 2
-        x: 11
-        y: 1
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 54
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1159,12 +1159,12 @@ TextureImporter:
       name: UI_Fuente_5x7_42
       rect:
         serializedVersion: 2
-        x: 17
-        y: 0
-        width: 12
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 60
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1181,12 +1181,12 @@ TextureImporter:
       name: UI_Fuente_5x7_43
       rect:
         serializedVersion: 2
-        x: 30
-        y: 0
-        width: 16
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 66
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1203,12 +1203,12 @@ TextureImporter:
       name: UI_Fuente_5x7_44
       rect:
         serializedVersion: 2
-        x: 47
-        y: 0
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 72
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1217,6 +1217,424 @@ TextureImporter:
       bones: []
       spriteID: 9858cd87c9491b370800000000000000
       internalID: 8336607785003025801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_45
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1879804717382e249a75f555a48e7e50
+      internalID: -2123549077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_46
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9bfe6f916090b43bb7df4d69efbfaa
+      internalID: 667995894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_47
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 10
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e064055a3113c48a5814b4d508c5b4
+      internalID: 1394783920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b5e52f99e848514898be23bbc3503d3
+      internalID: -664193747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_49
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc299e8e55212384c8b99c35f0883170
+      internalID: -411839287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_50
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 675a2e8eaf195d24c90beff725f6b8a4
+      internalID: -1404569638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_51
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7041d346c6e0bf4ca6602e6227c619e
+      internalID: 1135558900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_52
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 109b2e56c3f772546afb430e9c102d67
+      internalID: 354949718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_53
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21105fda2ec0abf42975aa2c5d03e4d6
+      internalID: -960692633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_54
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf50da31559c46941bf322610de85464
+      internalID: -513134105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_55
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141561fdeebe5bd429ac9b07387031cb
+      internalID: -919014446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_56
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0432d600a3a4744db3874ea1b74a129
+      internalID: -501392180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_57
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c8333b1a43143e41ba202f5957d1d31
+      internalID: -1471459007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_58
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a22ff640f2592e041acbcb175ac2fc54
+      internalID: -467473331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_59
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9fe755f305460f459f1177027c2fade
+      internalID: -1206627942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_60
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 698b54d0b99efaa498ba58cd3283db19
+      internalID: 449708683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_61
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe73346ac97f510438f87539c8f99384
+      internalID: -2139186692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_62
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a187593b45042c84c835692008ac2564
+      internalID: 155284570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Fuente_5x7_63
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 6
+        height: 10
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2442da04feb3ab148a418aac4c3273cd
+      internalID: -359628799
       vertices: []
       indices: 
       edges: []
@@ -1275,8 +1693,27 @@ TextureImporter:
       UI_Fuente_5x7_42: -7778255466622319308
       UI_Fuente_5x7_43: -4876105135802357659
       UI_Fuente_5x7_44: 8336607785003025801
+      UI_Fuente_5x7_45: -2123549077
+      UI_Fuente_5x7_46: 667995894
+      UI_Fuente_5x7_47: 1394783920
+      UI_Fuente_5x7_48: -664193747
+      UI_Fuente_5x7_49: -411839287
       UI_Fuente_5x7_5: -4159724505289358214
+      UI_Fuente_5x7_50: -1404569638
+      UI_Fuente_5x7_51: 1135558900
+      UI_Fuente_5x7_52: 354949718
+      UI_Fuente_5x7_53: -960692633
+      UI_Fuente_5x7_54: -513134105
+      UI_Fuente_5x7_55: -919014446
+      UI_Fuente_5x7_56: -501392180
+      UI_Fuente_5x7_57: -1471459007
+      UI_Fuente_5x7_58: -467473331
+      UI_Fuente_5x7_59: -1206627942
       UI_Fuente_5x7_6: 5974630310515570528
+      UI_Fuente_5x7_60: 449708683
+      UI_Fuente_5x7_61: -2139186692
+      UI_Fuente_5x7_62: 155284570
+      UI_Fuente_5x7_63: -359628799
       UI_Fuente_5x7_7: 8097054461193790545
       UI_Fuente_5x7_8: -2702699519999204890
       UI_Fuente_5x7_9: 7868761596233894367

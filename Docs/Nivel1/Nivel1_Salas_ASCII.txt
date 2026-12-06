@@ -1,0 +1,686 @@
+Purr-tales · Nivel 1 "Grutas" — diseño de salas como datos.
+
+Convenciones
+  1 tile = 16 px = 1 unidad de Unity. Pantalla de juego = 384x216 px = 24 x 13.5 tiles.
+  Sala estándar = 24 x 14 tiles (1 pantalla). Salas altas = 24 x 28. Salas largas = N x 14.
+  Coordenadas locales: x a la derecha, y hacia ABAJO (fila 0 = techo), igual que el texto ASCII.
+
+Leyenda
+  #  Suelo / roca (layer Ground)            W  Pared escalable (layer Wall, roca con enredaderas)
+  P  Superficie de portal (layer PortalSurface)
+  =  Plataforma de madera de un sentido (PlatformEffector2D)
+  ^ v > <  Pinchos de cristal (apuntan arriba / abajo / derecha / izquierda) (layer Hazard)
+  ~  Ácido (layer Hazard)
+  S  Slime (patrulla)          B  Murciélago (vuelo)
+  G  Gema (10 en el nivel)     C  Checkpoint
+  @  Inicio del nivel          M  Meta
+  D  Cristal del Viento (desbloquea el dash)
+  O  Cascabel Arcano (desbloquea los portales)
+  i  Cartel con pista
+  .  Aire
+
+========================================================================
+1-01  Despertar  (capítulo A, 24x14 tiles)
+Entrada: None   Salida: ('R', 11)   Posición en el mundo (tiles): (0, 0)
+  * Introduce: correr y saltar (sin peligro)
+  - Pantalla de calma: fondo de grutas, música suave. El gato despierta (animación Estirándose).
+  - Nada puede matar al jugador aquí: los huecos tienen fondo.
+  [cartel en 6,10] A/D: MOVER · ESPACIO: SALTAR
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##....##.......###......
+  3  ##.............###......
+  4  ##......................
+  5  ##......................
+  6  ##......................
+  7  ##......................
+  8  ##......................
+  9  ##...........###........
+ 10  ##..@.i.##...###........
+ 11  ##################..####
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-02  Escalones  (capítulo A, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 5)   Posición en el mundo (tiles): (24, 0)
+  * Introduce: salto variable (mantener = más alto)
+  - El escalón central mide 3 tiles: solo se sube con el salto completo (altura máx. 3.2).
+  [cartel en 6,8] MANTÉN ESPACIO PARA SALTAR MÁS ALTO
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........................
+  5  .................#######
+  6  ..........####...#######
+  7  ..........####...#######
+  8  ......i...####...#######
+  9  ....####..####...#######
+ 10  .C..####..####...#######
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-03  Primer Abismo  (capítulo A, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (48, -6)
+  * Introduce: caídas mortales y reaparición instantánea
+  * Practica: saltos de 3, 4 y 5 tiles
+  - Los huecos crecen 3 → 4 → 5. Morir aquí enseña que reaparecer es inmediato (<0.25 s).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ..........##......##....
+  3  ..........##............
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  ........................
+ 10  .C......................
+ 11  #####...###....##.....##
+ 12  #####...###....##.....##
+ 13  #####...###....##.....##
+
+========================================================================
+1-04  Cristales  (capítulo A, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (72, -6)
+  * Introduce: pinchos de cristal (suelo y techo)
+  * Prueba: salto corto bajo techo con pinchos
+  - Bajo el techo hay 3 tiles libres: el salto completo choca con los pinchos (3.2 + 0.85 > 3).
+  - GEMA 1: subir al bloque de 3 y luego a la repisa de arriba a la derecha (dos saltos completos).
+  [cartel en 8,10] SUELTA ESPACIO PRONTO: SALTO CORTO
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ..........#######......#
+  3  ..........#######......#
+  4  ..........#######.....G#
+  5  ..........#######....###
+  6  ..........#######.......
+  7  ..........vvvvvvv.......
+  8  ..................##....
+  9  ..................##....
+ 10  .C...^^.i...^^....##....
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-05  Andamios de Madera  (capítulo A, 24x28 tiles)
+Entrada: ('L', 26)   Salida: ('R', 7)   Posición en el mundo (tiles): (96, -21)
+  * Introduce: plataformas de madera de un sentido
+  * Practica: escalar en zigzag
+  - Separación vertical de 3 tiles entre tablas. Caer no mata: el piso está abajo.
+  - GEMA 2: desde la tabla de la fila 13 saltar 3 tiles a la izquierda hacia la tabla opcional.
+  [cartel en 3,21] LA MADERA SE CRUZA DESDE ABAJO
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##......................
+  3  ##......................
+  4  ##......................
+  5  ##......................
+  6  ##......................
+  7  ##.................#####
+  8  ##.................#####
+  9  ##....G...............##
+ 10  ##...===........====..##
+ 11  ##....................##
+ 12  ##....................##
+ 13  ##.........=====......##
+ 14  ##....................##
+ 15  ##....................##
+ 16  ##...=====............##
+ 17  ##....................##
+ 18  ##....................##
+ 19  ##.........=====......##
+ 20  ##....................##
+ 21  ##.i..................##
+ 22  .....=====............##
+ 23  ......................##
+ 24  ......................##
+ 25  ...C..................##
+ 26  ########################
+ 27  ########################
+
+========================================================================
+1-06  La Grieta  (capítulo B, 24x28 tiles)
+Entrada: ('L', 26)   Salida: ('R', 5)   Posición en el mundo (tiles): (120, -40)
+  * Introduce: wall jump en chimenea de 3 tiles (paredes con enredaderas)
+  - Chimenea de 3 de ancho y 20 de alto, con piso seguro. Cada rebote sube ~2.8 tiles.
+  - Las paredes escalables (layer Wall) llevan enredaderas para que se distingan de la roca normal.
+  [cartel en 5,25] SALTA CONTRA LA PARED CON ENREDADERAS
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##......................
+  3  ##......................
+  4  ##..........WW..........
+  5  ##..........WW##########
+  6  ##.....WW...WW##########
+  7  ##.....WW...WW##########
+  8  ##.....WW...WW##########
+  9  ##.....WW...WW##########
+ 10  ##.....WW...WW##########
+ 11  ##.....WW...WW##########
+ 12  ##.....WW...WW##########
+ 13  ##.....WW...WW##########
+ 14  ##.....WW...WW##########
+ 15  ##.....WW...WW##########
+ 16  ##.....WW...WW##########
+ 17  ##.....WW...WW##########
+ 18  ##.....WW...WW##########
+ 19  ##.....WW...WW##########
+ 20  ##.....WW...WW##########
+ 21  ##.....WW...WW##########
+ 22  .......WW...WW##########
+ 23  .......WW...WW##########
+ 24  ............WW##########
+ 25  ...C.i......WW##########
+ 26  ########################
+ 27  ########################
+
+========================================================================
+1-07  Descenso  (capítulo B, 24x28 tiles)
+Entrada: ('L', 6)   Salida: ('R', 26)   Posición en el mundo (tiles): (144, -41)
+  * Introduce: wall slide (empujar contra la pared frena la caída)
+  * Practica: cambiar de pared a mitad de caída
+  - Pozo de 6 de ancho. Pinchos en la cara izquierda (filas 12-14) y luego en la derecha (17-19).
+  - Abajo hay piso seguro y un pasillo hacia la derecha.
+  [cartel en 5,5] EMPUJA HACIA LA PARED PARA BAJAR LENTO
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  .................#######
+  3  .................#######
+  4  .................#######
+  5  ....Ci...........#######
+  6  #######........WW#######
+  7  #######........WW#######
+  8  #######WW......WW#######
+  9  #######WW......WW#######
+ 10  #######WW......WW#######
+ 11  #######WW......WW#######
+ 12  #######WW>.....WW#######
+ 13  #######WW>.....WW#######
+ 14  #######WW>.....WW#######
+ 15  #######WW......WW#######
+ 16  #######WW......WW#######
+ 17  #######WW.....<WW#######
+ 18  #######WW.....<WW#######
+ 19  #######WW.....<WW#######
+ 20  #######WW......WW#######
+ 21  #######WW......WW#######
+ 22  #######WW......WW.......
+ 23  #######WW......WW.......
+ 24  #######.................
+ 25  #######.................
+ 26  ########################
+ 27  ########################
+
+========================================================================
+1-08  Pozo de Ácido  (capítulo B, 24x28 tiles)
+Entrada: ('L', 22)   Salida: ('R', 6)   Posición en el mundo (tiles): (168, -37)
+  * Prueba: chimenea de wall jump sobre ácido
+  - Misma chimenea que 1-06 pero sin piso seguro: ahora fallar es morir.
+  - GEMA 3: nicho de 2x2 dentro de la pared izquierda (filas 10-11). Hay que soltarse en el rebote justo.
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ......WW................
+  3  ......WW................
+  4  ......WW................
+  5  ......WW....WW..........
+  6  ......WW....WW##########
+  7  ......WW....WW##########
+  8  ......WW....WW##########
+  9  ......WW....WW##########
+ 10  ............WW##########
+ 11  ......G.....WW##########
+ 12  ......WW....WW##########
+ 13  ......WW....WW##########
+ 14  ......WW....WW##########
+ 15  ......WW....WW##########
+ 16  ......WW....WW##########
+ 17  ......WW....WW##########
+ 18  ......WW....WW##########
+ 19  ......WW....WW##########
+ 20  ............WW##########
+ 21  ..C.........WW##########
+ 22  ######......WW##########
+ 23  ######......WW##########
+ 24  ######~~~~~~~~##########
+ 25  ######~~~~~~~~##########
+ 26  ######~~~~~~~~##########
+ 27  ######~~~~~~~~##########
+
+========================================================================
+1-09  Slimes  (capítulo B, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (192, -42)
+  * Introduce: Slime (tocarlo de lado = muerte, caerle encima = rebote)
+  - El rebote sobre el slime da un mini salto: se usa más adelante para alcanzar repisas.
+  [cartel en 3,10] CAE SOBRE EL SLIME PARA ELIMINARLO
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ............S...........
+  8  ..........#####.........
+  9  .................##.....
+ 10  .C.i..S..........##..S..
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-10  Santuario del Viento  (capítulo B, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (216, -42)
+  * Historia: el gato obtiene el Cristal del Viento (desbloquea el dash)
+  - Sala segura con mural de la hechicera. Al tomar el cristal: cinemática corta + pista en pantalla.
+  - Desde aquí hasta el final del nivel el dash está disponible.
+  [cartel en 15,10] SHIFT + DIRECCIÓN: DASH
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  .........######.........
+  3  .........######.........
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  ...........D............
+ 10  ..C.......####.i........
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-11  Primer Dash  (capítulo C, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (240, -42)
+  * Introduce: dash horizontal (hueco de 10 imposible solo saltando)
+  - El foso tiene fondo: si fallas, vuelves a intentar sin morir.
+  [cartel en 4,10] SALTA Y DASH: UNA CARGA, SE RECARGA AL PISAR
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  ........................
+ 10  .C..i...................
+ 11  #######..........#######
+ 12  #######..........#######
+ 13  ########################
+
+========================================================================
+1-12  Hacia Arriba  (capítulo C, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 5)   Posición en el mundo (tiles): (264, -42)
+  * Introduce: dash vertical (salto + dash arriba = 6 tiles)
+  * Prueba: dash horizontal recto entre pinchos (no saltar)
+  - Arriba del muro: foso de 3 bajo un techo de pinchos. Saltar = morir; el dash horizontal lo cruza (ignora la gravedad).
+  - GEMA 4: plataforma de madera a 7 tiles del piso: salto + dash arriba (atraviesa la madera).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ...G.........vvvvvvv....
+  4  ..====..................
+  5  .........######...######
+  6  .........######^^^######
+  7  .........###############
+  8  .........###############
+  9  .........###############
+ 10  .C.......###############
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-13  Islas de Recarga  (capítulo C, 24x14 tiles)
+Entrada: ('L', 10)   Salida: ('R', 10)   Posición en el mundo (tiles): (288, -47)
+  * Practica: salto + dash sobre ácido, recargar al pisar cada isla
+  - Huecos de 8 tiles. El gato se pinta de azul cuando no tiene dash (feedback de carga).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  .......##........##.....
+  3  .......##........##.....
+  4  .......##...............
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  .C......................
+ 10  ####........##........##
+ 11  ####........##........##
+ 12  ####~~~~~~~~##~~~~~~~~##
+ 13  ####~~~~~~~~##~~~~~~~~##
+
+========================================================================
+1-14  Diagonal  (capítulo C, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 5)   Posición en el mundo (tiles): (312, -48)
+  * Introduce: dash diagonal entre grupos de pinchos
+  - Salto + dash diagonal arriba-derecha cruza entre los pinchos del techo y el pilar.
+  - GEMA 5: repisa diminuta dentro del foso. Para salir: salto + dash arriba (el dash se recargó al pisarla).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  .........#####..........
+  3  .........vvvvv..........
+  4  ........................
+  5  ................########
+  6  ................########
+  7  ................########
+  8  ................########
+  9  ............^^..########
+ 10  .C..........##.G########
+ 11  #########...############
+ 12  #########^^^##^^########
+ 13  ########################
+
+========================================================================
+1-15  Murciélagos  (capítulo C, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (336, -54)
+  * Introduce: Murciélago (tocarlo = muerte; atravesarlo con dash = lo destruye y recarga el dash)
+  * Prueba: cadena dash → murciélago → dash → murciélago → piso
+  - El primer murciélago está sobre tierra firme para probar sin riesgo.
+  - La cadena sobre el ácido es la base de las rutas altas de las salas largas.
+  [cartel en 3,10] EL DASH ELIMINA MURCIÉLAGOS Y TE DEVUELVE EL DASH
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........................
+  5  ........................
+  6  .....B..........B.......
+  7  ...........B............
+  8  ........................
+  9  ........................
+ 10  .C.i....................
+ 11  ########~~~~~~~~~~~~####
+ 12  ########~~~~~~~~~~~~####
+ 13  ########~~~~~~~~~~~~####
+
+========================================================================
+1-16  Carrera del Viento  (capítulo C, 120x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (360, -54)
+  * Prueba de velocidad (estilo Super Meat Boy): correr, saltar, dash, slimes y murciélagos sin parar
+  - Sala larga de 5 pantallas con la cámara siguiendo en horizontal. Checkpoint al inicio y en x=50.
+  - Tramo 4: la ruta baja es segura; la alta (cadena de 2 murciélagos) lleva a la GEMA 6.
+  - Diseñada para cruzarse en ~25 s sin detenerse: cada hueco cae justo al final del salto anterior.
+
+     012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+  0  ########################################################################################################################
+  1  ########################################################################################################################
+  2  ....................................................################....................................................
+  3  ....................................................################.........................G..........................
+  4  ....................................................################.......................=====........................
+  5  ....................................................################..................B.................................
+  6  ....................................................################............B.......................................
+  7  .......................................B............vvvvvvvvvvvvvvvv....................................................
+  8  ........................................................................................................................
+  9  ........................................................................######..........................................
+ 10  .C..........S.......######.......##.........######C....^^....^^.........######.....................S....................
+ 11  ######....#####.....######.......##.........########################################......############.........#########
+ 12  ######....#####.....######~~~~~~~##~~~~~~~~~########################################~~~~~~############~~~~~~~~~#########
+ 13  ######....#####.....######~~~~~~~##~~~~~~~~~##########################################################~~~~~~~~~#########
+
+========================================================================
+1-17  El Cascabel Arcano  (capítulo D, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (480, -54)
+  * Historia: el gato obtiene el Cascabel Arcano (desbloquea los portales)
+  * Introduce: portal azul y naranja en superficies claras
+  - Azul en el piso claro de este lado, naranja en el piso claro del otro lado del ácido, y caminar al portal.
+  - Hasta tomar el cascabel la pistola de portales está desactivada.
+  [cartel en 6,10] CLIC IZQ: AZUL · CLIC DER: NARANJA · SOLO EN PIEDRA CLARA
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  .......O................
+ 10  .C....i##...............
+ 11  ##PPPP###~~~~~~~~~~#PPP#
+ 12  #########~~~~~~~~~~#####
+ 13  #########~~~~~~~~~~#####
+
+========================================================================
+1-18  Techo Arcano  (capítulo D, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 10)   Posición en el mundo (tiles): (504, -54)
+  * Practica: portal en el techo (salir cayendo del otro lado)
+  - El lago mide 14 tiles: salto + dash alcanza ~10-11, no se cruza sin portales.
+  - Azul en el piso claro, naranja en el techo claro sobre la orilla: se sale cayendo (12 u/s mínimo) sobre tierra firme.
+
+     012345678901234567890123
+  0  ########################
+  1  ####################PPPP
+  2  ........##....###.......
+  3  ........##..............
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ........................
+  9  ........................
+ 10  .C..................####
+ 11  ##PPPP~~~~~~~~~~~~~~####
+ 12  ######~~~~~~~~~~~~~~####
+ 13  ######~~~~~~~~~~~~~~####
+
+========================================================================
+1-19  Caída Veloz  (capítulo D, 24x28 tiles)
+Entrada: ('L', 5)   Salida: ('R', 23)   Posición en el mundo (tiles): (528, -49)
+  * Introduce: conservación de inercia (caer en un portal del piso → salir disparado de la pared)
+  - 1) Bajar por el pozo (x6-9) hasta el piso claro. 2) Azul en el piso, naranja en la pared clara del nicho (filas 11-14).
+  - 3) Volver arriba por el hueco de abajo a la izquierda y la escalera de madera.
+  - 4) Dejarse caer por el pozo: ~19 tiles → 24 u/s → vuela ~12 tiles sobre la torre de pinchos y el ácido.
+  - La torre (cima a 10 tiles del fondo) impide cruzar con salto + dash: hay que usar la inercia.
+  - GEMA 7: flotando sobre la torre; dash diagonal hacia arriba en pleno vuelo (el portal recargó el dash).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ..........##############
+  3  ..........##############
+  4  .C........##############
+  5  ====......##############
+  6  #...##....##############
+  7  #...##....##############
+  8  #==.##....##############
+  9  #...##....##############
+ 10  #...##..................
+ 11  #.==P...................
+ 12  #...P...................
+ 13  #...P...................
+ 14  #==.P...........G.......
+ 15  #...##.....^^...........
+ 16  #...##....<##>..........
+ 17  #.==##....<##>..........
+ 18  #...##....<##>..........
+ 19  #...##....<##>..........
+ 20  #==.##....<##>..........
+ 21  #...##....<##>..........
+ 22  #...##....<##>..........
+ 23  #.==##....<##>.....#####
+ 24  #..........##~~~~~~#####
+ 25  #..........##~~~~~~#####
+ 26  ######PPPP###~~~~~~#####
+ 27  ######PPPP###~~~~~~#####
+
+========================================================================
+1-20  Dash por el Portal  (capítulo D, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 2)   Posición en el mundo (tiles): (552, -37)
+  * Introduce: dash a través de un portal (se redirige y recarga el dash)
+  - La repisa está a 9 tiles: salto + dash llega a 9.15 como máximo (prácticamente imposible).
+  - Azul en el piso izquierdo, naranja en el piso derecho, salto + dash hacia abajo dentro del azul:
+  - sale hacia arriba a velocidad de dash conservando la inercia (~10 tiles de subida) junto a la repisa.
+  - GEMA 8: con el dash recargado al salir del portal, dash a la izquierda en el punto más alto.
+  [cartel en 8,10] HAZ DASH DENTRO DEL PORTAL: SIGUE Y SE RECARGA
+
+     012345678901234567890123
+  0  ###################.....
+  1  ........................
+  2  ................G..#####
+  3  ...................#####
+  4  ...................#####
+  5  ...................#####
+  6  ...................#####
+  7  ...................#####
+  8  ...................#####
+  9  ...................#####
+ 10  .C......i..........#####
+ 11  ###PPPP#######PPPP######
+ 12  ########################
+ 13  ########################
+
+========================================================================
+1-21  Ecos Encadenados  (capítulo D, 24x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 5)   Posición en el mundo (tiles): (576, -46)
+  * Prueba: murciélago + portal visto desde el aire + portal en un pilar
+  - El piso claro del acantilado solo se ve desde arriba (el pilar con pinchos tapa la vista desde la orilla).
+  - 1) Azul en el pilar claro. 2) Salto + dash al murciélago (recarga). 3) Desde lo alto, naranja en el acantilado.
+  - 4) Caer sobre el pilar: se sale por el portal del acantilado. Sin portales no se cruza (19 tiles + 6 de altura).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ........................
+  3  ........................
+  4  ........B...............
+  5  ...............^^..#PPP#
+  6  ...............##..#####
+  7  ...............##..#####
+  8  ...............##..#####
+  9  ..........PP...##..#####
+ 10  .C........PP...##..#####
+ 11  ####~~~~~~PP~~~##~~#####
+ 12  ####~~~~~~PP~~~##~~#####
+ 13  ####~~~~~~PP~~~##~~#####
+
+========================================================================
+1-22  Carrera Final  (capítulo E, 144x14 tiles)
+Entrada: ('L', 11)   Salida: ('R', 11)   Posición en el mundo (tiles): (600, -52)
+  * Examen final de velocidad: todo lo aprendido en una sola carrera de 6 pantallas
+  - Checkpoints en x=1, x=46 y x=94 (uno cada 2 pantallas).
+  - S1: el slime da el rebote para subir al bloque de 4 (o salto + dash).
+  - S2: cadena de 3 murciélagos; la ruta alta (madera) lleva a la GEMA 9.
+  - S3: azul en el piso claro antes del ácido, naranja en el piso claro del otro lado, salto + dash hacia abajo dentro del azul.
+  - S4: chimenea de 3 y, arriba, foso de 3 bajo un techo de pinchos: dash recto (lección de 1-12).
+  - S5-S6: bajada con murciélagos y pilares: cada hueco termina donde se recarga el dash.
+
+     012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123
+  0  ################################################################################################################################################
+  1  ################################################################################################################################################
+  2  ......................................G...................######............W.......vvvvvvv.....................................................
+  3  ....................................=====.................######............W...................................................................
+  4  ............................................................................W.................C.................................................
+  5  ............................................................................W...W#####...###########............................................
+  6  ....................................B.......................................W...W#####^^^###########..........B.......................B.........
+  7  .................###...........B.........B..................................W...W###################....................####....................
+  8  .................###........................................................W...W###################.....###............####....................
+  9  .................###..........................C.................................W###################.....###.....###....####.....##.............
+ 10  .C............S..###........................#######PPP..............PPP#####....W###################.....###.....###....####.....##.............
+ 11  ########....########..######................##########..............############.###################.....###.....###....####.....##.......######
+ 12  ########....########..######~~~~~~~~~~~~~~~~##########~~~~~~~~~~~~~~############.###################~~~~~###~~~~~###~~~~####~~~~~##~~~~~~~######
+ 13  ########....########..######~~~~~~~~~~~~~~~~##########~~~~~~~~~~~~~~############.###################~~~~~###~~~~~###~~~~####~~~~~##~~~~~~~######
+
+========================================================================
+1-23  Ascenso Final  (capítulo E, 24x28 tiles)
+Entrada: ('L', 24)   Salida: ('R', 6)   Posición en el mundo (tiles): (744, -65)
+  * Prueba final: chimenea sobre ácido + dash por portal + segundo dash recargado
+  - 1) Chimenea de 3 sobre ácido hasta la repisa media. 2) Azul en la repisa media, naranja en el pilar claro.
+  - 3) Salto + dash hacia abajo dentro del azul → sale disparado hacia arriba desde el pilar (~10 tiles).
+  - 4) El portal recargó el dash: segundo dash arriba-derecha hasta la repisa de salida (12 tiles sobre el pilar).
+  - Desde el pilar, salto + dash solo llega a 9: sin portal no se puede. El murciélago da una recarga extra.
+  - GEMA 10 (ruta de máxima altura): flotando sobre la salida; hay que hacer el segundo dash recto hacia arriba
+  - y luego Wall Bounce en la pared derecha (técnica avanzada opcional).
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ##......................
+  3  ##..............G.......
+  4  ##......................
+  5  ##......................
+  6  ##...............#######
+  7  ##PPP##..........#######
+  8  #######...............##
+  9  ##...WW...............##
+ 10  ##...WW...............##
+ 11  ##...WW...............##
+ 12  ##...WW...WW......B...##
+ 13  ##...WW...WW..........##
+ 14  ##...WW...WW..........##
+ 15  ##...WW...WW..........##
+ 16  ##...WW...WW..........##
+ 17  ##...WW...WW..........##
+ 18  ##...WW...WW...PP.....##
+ 19  ##...WW...WW...##.....##
+ 20  .....WW...WW...##.....##
+ 21  .....WW...WW...##.....##
+ 22  ..........WW...##.....##
+ 23  ...C......WW...##.....##
+ 24  #####~~~~~~~~~~##~~~~~##
+ 25  #####~~~~~~~~~~##~~~~~##
+ 26  ########################
+ 27  ########################
+
+========================================================================
+1-24  Corazón de la Gruta  (capítulo E, 24x14 tiles)
+Entrada: ('L', 11)   Salida: None   Posición en el mundo (tiles): (768, -70)
+  * Meta del nivel: pantalla de Nivel Completado (muertes, gemas, tiempo)
+  - Al fondo se ve la torre del Nivel 2 por una grieta del techo.
+  - Cinemática corta: sombra del villano llevándose a la hechicera hacia la torre.
+
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  .......................#
+  3  .......................#
+  4  .......................#
+  5  .......................#
+  6  .......................#
+  7  .......................#
+  8  ...................M...#
+  9  ................######.#
+ 10  ..C.............######.#
+ 11  ########################
+ 12  ########################
+ 13  ########################
+
