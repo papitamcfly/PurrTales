@@ -1,0 +1,694 @@
+LEYENDA (1 carácter = 1 tile de 16 px = 1 unidad)
+  #  piedra de torre (Ground)            — NO se escala
+  W  muro escalable (Wall)               — wall-slide / wall-jump / wall-bounce
+  P  superficie arcana (PortalSurface)   — único lugar donde abre la pistola de portales
+  =  plataforma one-way (se atraviesa desde abajo; usada también como sello anti-bucle en entradas B)
+  D  plataforma que se desmorona         — sólida 0.50 s al pisarla, colapsa y reaparece en 2.50 s
+  ^ v < >  pinchos de hierro (Hazard)    — hitbox de medio tile del lado de la base
+  A  armadura animada                    — patrulla su cornisa; tocar sin dash mata, dash derrota y recarga dash
+  G  gema coleccionable (10 en total)    — todas verificadas con ruta ida + salida viva
+  C  checkpoint / farol de respawn
+  @  inicio del nivel                    M  meta (cima de la torre)                    .  aire
+Filas de arriba hacia abajo (fila 0 = techo). En el Tilemap con origen abajo-izquierda: y_unity = alto - 1 - fila.
+Entrada/salida: ('L'|'R', fila_suelo) · ('B'|'T', col_ancla) · ('M', 0).
+
+============================================================================
+SALA 01 · Portón de Piedra  [Zona A · Base de la Torre]  Portales
+Tamaño: 24 x 16 tiles   Origen 2D: (0, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~15s
+Habilidad: Portales activos desde el inicio: apuntar por el arco del portón y caer al patio opuesto
+
+     0         1         2   
+     012345678901234567890123
+  0  ########################
+  1  ########################
+  2  ................PPP.....
+  3  ........................
+  4  ........................
+  5  ........................
+  6  ........................
+  7  ........................
+  8  ..........^^^^..........
+  9  ..........####..........
+ 10  ......===.####..........
+ 11  ..........####..........
+ 12  .@......^^####^^........
+ 13  ###PPP##################
+ 14  ########################
+ 15  ########################
+
+  · El portón central bloquea el paso a pie; sube a la plataforma mirador '=' para apuntar al techo portal del patio derecho.
+  · Abre azul en el suelo izquierdo y naranja en la bóveda derecha; salta al portal azul para emerger al otro lado.
+
+============================================================================
+SALA 02 · Suelo Quebradizo  [Zona A · Base de la Torre]  Desmorona
+Tamaño: 28 x 16 tiles   Origen 2D: (24, 0)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~20s
+Habilidad: Plataformas que se desmoronan (0.50 s): ritmo continuo de saltos sobre pinchos
+
+     0         1         2       
+     0123456789012345678901234567
+  0  ############################
+  1  ############################
+  2  .............###............
+  3  .............###............
+  4  .............vvv............
+  5  ............................
+  6  ..................G.........
+  7  ............................
+  8  ............................
+  9  ............................
+ 10  ............................
+ 11  ..............DDD...........
+ 12  .C......DDD.........DD......
+ 13  ######.................#####
+ 14  ######^^^^^^^^^^^^^^^^^#####
+ 15  ############################
+
+  · Introduce las plataformas de piedra agrietada (D): al pisarlas tiemblan 0.50 s y colapsan.
+  · GEMA 1 (ruta opcional): salta desde el borde derecho del 2.º puente D y haz dash ↗ para cogerla y caer al 3.º puente D.
+
+============================================================================
+SALA 03 · Primer Tiro  [Zona A · Base de la Torre]  Ascenso / Portales
+Tamaño: 24 x 26 tiles   Origen 2D: (52, 10)   Entrada: ('L', 23)   Salida: ('T', 12)   Tiempo 1ª vez: ~25s
+Habilidad: Primer tiro vertical: fling por gravedad en portales de suelo + remate hacia salida superior
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##.............W########
+  3  ##.............W########
+  4  ##.............W########
+  5  ##.............W########
+  6  ##.............W########
+  7  ##......DDD....W########
+  8  ##.............W########
+  9  ##.............W########
+ 10  ##.............W########
+ 11  ##....................##
+ 12  ##....................##
+ 13  ##....................##
+ 14  ##..........====......##
+ 15  ##.PPPP...............##
+ 16  ##.####...............##
+ 17  ##........====........##
+ 18  ##....................##
+ 19  ......................##
+ 20  ......====............##
+ 21  ......................##
+ 22  ..C.........^^^.......##
+ 23  ###############....#####
+ 24  ###############PPPP#####
+ 25  ###############PPPP#####
+
+  · Sube por los andamios '=' hasta el mirador (fila 14) con línea de vista limpia hacia ambos portales.
+  · Déjate caer al portal del pozo (caída de 10 tiles) para emerger en vertical por la repisa izquierda y rematar hacia T:12.
+
+============================================================================
+SALA 04 · Campanario Bajo  [Zona A · Base de la Torre]  Ascenso / Wall-Jump
+Tamaño: 24 x 26 tiles   Origen 2D: (52, 36)   Entrada: ('B', 12)   Salida: ('T', 18)   Tiempo 1ª vez: ~30s
+Habilidad: Primera transición vertical B→T: chimenea de wall-jump con pinchos alternos y plataformas D
+
+     0         1         2   
+     012345678901234567890123
+  0  #################....###
+  1  #################....###
+  2  ##...................W##
+  3  ##...................W##
+  4  ##...................W##
+  5  ##W..===.............W##
+  6  ##W........DDD..DD...W##
+  7  ##W.....^^^..........W##
+  8  ##W.....W##..........W##
+  9  ##W.....W##..........W##
+ 10  ##W....<W##..........W##
+ 11  ##W....<W##..........W##
+ 12  ##W.....W##..........W##
+ 13  ##W.....W##........G.W##
+ 14  ##W>....W##...........##
+ 15  ##W>....W##.....DDDD..##
+ 16  ##W.....W##...........##
+ 17  ##W.....W##====.......##
+ 18  ##W.....W##...........##
+ 19  ##W.....W##...........##
+ 20  ##W.....W##...........##
+ 21  ##W...................##
+ 22  ##....DDD.............##
+ 23  ##.............^^^^^^^##
+ 24  ###########.C..#########
+ 25  ###########====#########
+
+  · Al entrar desde abajo, el jugador atraviesa la plataforma OneWay '=' en el umbral y aterriza sin caer de vuelta.
+  · GEMA 2 (ruta opcional): desde la entrada o la zona alta, alcanza el balcón derecho sobre pinchos, coge la gema sobre D y regresa.
+
+============================================================================
+SALA 05 · Guardia de Hierro  [Zona B · Escalera de Piedra]  Combate / Armaduras
+Tamaño: 28 x 16 tiles   Origen 2D: (66, 52)   Entrada: ('B', 4)   Salida: ('R', 13)   Tiempo 1ª vez: ~20s
+Habilidad: Armadura Animada (A): atravesarla con dash la derrota y recarga el dash en el aire
+
+     0         1         2       
+     0123456789012345678901234567
+  0  ############################
+  1  ############################
+  2  ##..........................
+  3  ##..........................
+  4  ##..........................
+  5  ##..........................
+  6  ##..........................
+  7  ##..........................
+  8  ##..........................
+  9  ##..........................
+ 10  ##..........................
+ 11  ##.................A........
+ 12  ##........A.......###.......
+ 13  ##.....########.........####
+ 14  ###.C..########^^^^^^^^^####
+ 15  ###====#####################
+
+  · Introduce la Armadura Animada: patrulla horizontalmente su cornisa y mata al contacto sin dash.
+  · Atravesar la 2.ª armadura con dash en el aire recarga el dash al instante para cruzar el resto del foso.
+
+============================================================================
+SALA 06 · Galería del Foso  [Zona B · Escalera de Piedra]  Armaduras + Desmorona
+Tamaño: 32 x 16 tiles   Origen 2D: (94, 52)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~25s
+Habilidad: Encadenar plataformas D con recarga de dash al derrotar Armaduras en vuelo
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ................................
+  3  ................................
+  4  ................................
+  5  ................................
+  6  ................G...............
+  7  ................................
+  8  ................................
+  9  ................................
+ 10  ................................
+ 11  .............A....DDD...A.......
+ 12  .C.....DDD..####.......###......
+ 13  #####......................#####
+ 14  #####^^^^^^^^^^^^^^^^^^^^^^#####
+ 15  ################################
+
+  · Alterna puentes que se desmoronan y caballeros patrullando sobre un foso continuo de pinchos.
+  · GEMA 3 (ruta opcional): derrota la 1.ª armadura para recargar el dash, salta y haz dash ↗ por la gema cayendo sobre D2.
+
+============================================================================
+SALA 07 · Pozo de Rebote  [Zona B · Escalera de Piedra]  Ascenso / Wall-Bounce
+Tamaño: 24 x 28 tiles   Origen 2D: (126, 64)   Entrada: ('L', 25)   Salida: ('T', 12)   Tiempo 1ª vez: ~30s
+Habilidad: Wall-Bounce en cadena: dash vertical junto a muro W + salto para ganar gran altura
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##.............W......##
+  3  ##.............W......##
+  4  ##.............W......##
+  5  ##.............^^^^^^^##
+  6  ##.......====..W########
+  7  ##.............W########
+  8  ##.............W########
+  9  ##W............W########
+ 10  ##W............W########
+ 11  ##W............W########
+ 12  ##W.....DDDD...W########
+ 13  ##W...................##
+ 14  ##W...................##
+ 15  ##W...................##
+ 16  ##W......^^^..........##
+ 17  ##W......W##..........##
+ 18  ######...W##..........##
+ 19  ##.......W##..........##
+ 20  ##.......W##..........##
+ 21  .........W##..........##
+ 22  .........W##..........##
+ 23  .........W##..........##
+ 24  ..C........^^^^^^^^^^^##
+ 25  ########################
+ 26  ########################
+ 27  ########################
+
+  · Cada bloque vertical exige un Wall-Bounce (dash ↑ pegado a W + salto) para alcanzar la repisa superior.
+  · Si inicias el dash en el aire (≥0.05 s), el Wall-Bounce recarga el dash automáticamente.
+
+============================================================================
+SALA 08 · Escalera Rota  [Zona B · Escalera de Piedra]  Ascenso / Portales + Armadura
+Tamaño: 24 x 30 tiles   Origen 2D: (126, 94)   Entrada: ('B', 12)   Salida: ('T', 6)   Tiempo 1ª vez: ~35s
+Habilidad: Combinación de escalera D, Armadura en el puente y fling vertical de portales hacia T:6
+
+     0         1         2   
+     012345678901234567890123
+  0  #####....###############
+  1  #####....###############
+  2  ##....................##
+  3  ##...................W##
+  4  ##...................W##
+  5  ##...====............W##
+  6  ##.................G.W##
+  7  ##...................W##
+  8  ##...................W##
+  9  ##......====...DDD...W##
+ 10  ##...................W##
+ 11  ##...................W##
+ 12  ##...................W##
+ 13  ##...................W##
+ 14  ##....................##
+ 15  ##....................##
+ 16  ##...........A........##
+ 17  ##.........######.....##
+ 18  ##PPPP................##
+ 19  ##....................##
+ 20  ##.....DDD............##
+ 21  ##....................##
+ 22  ##....................##
+ 23  ##DDD.................##
+ 24  ##....................##
+ 25  ##....................##
+ 26  ##.....DDD............##
+ 27  ##....................##
+ 28  ##..........C.........##
+ 29  ###########====##PPPP###
+
+  · Sube las escaleras que se desmoronan hasta el puente central (fila 17), atraviesa la Armadura y abre portales en la repisa izquierda y el pozo derecho.
+  · GEMA 4 (ruta opcional): desde la plataforma '=' (fila 9) o el pico del fling, alcanza la gema derecha con dash ↗ y regresa usando la plataforma D.
+
+============================================================================
+SALA 09 · Puente de las Almenas  [Zona C · Almenas del Viento]  Velocidad / Wavedash
+Tamaño: 36 x 16 tiles   Origen 2D: (101, 110)   Entrada: ('B', 31)   Salida: ('L', 13)   Tiempo 1ª vez: ~25s
+Habilidad: Wavedash hacia la izquierda (25 u/s + recarga de dash) sobre un foso almenado
+
+     0         1         2         3     
+     012345678901234567890123456789012345
+  0  ####################################
+  1  ####################################
+  2  ..............####................##
+  3  ..............####................##
+  4  ..............####................##
+  5  ..............vvvv................##
+  6  ..................................##
+  7  ..................................##
+  8  ................G.................##
+  9  ..................................##
+ 10  ..................................##
+ 11  ..................................##
+ 12  ..........DDD.....................##
+ 13  ######.................#######....##
+ 14  ######^^^^^^^^^^^^^^^^^#######.C..##
+ 15  ##############################====##
+
+  · Giro arquitectónico: la torre se cruza hacia la izquierda por un puente exterior expuesto al viento.
+  · Un Wavedash desde la pista derecha lanza al gato a 25 u/s sobre el abismo con el dash recargado.
+  · GEMA 5 (ruta opcional): usa el dash recargado tras el Wavedash en diagonal ↖ para recogerla bajo el arco y caer sobre D.
+
+============================================================================
+SALA 10 · Pasarela del Centinela  [Zona C · Almenas del Viento]  Armaduras + Velocidad
+Tamaño: 32 x 16 tiles   Origen 2D: (69, 110)   Entrada: ('R', 13)   Salida: ('L', 13)   Tiempo 1ª vez: ~25s
+Habilidad: Cadena aérea hacia la izquierda: derrotar dos Armaduras en vuelo alternando plataforma D
+
+     0         1         2         3 
+     01234567890123456789012345678901
+  0  ################################
+  1  ################################
+  2  ................................
+  3  ................................
+  4  ................................
+  5  ................................
+  6  ................................
+  7  ................................
+  8  ................................
+  9  ................................
+ 10  ................................
+ 11  ..........A....DDD....A.........
+ 12  .........####........####.....C.
+ 13  #####......................#####
+ 14  #####^^^^^^^^^^^^^^^^^^^^^^#####
+ 15  ################################
+
+  · Puente exterior custodiado por dos Armaduras sobre pinchos de hierro.
+  · Atraviesa la 1.ª armadura con dash ← para recargar, remata a la losa D y repite sobre la 2.ª armadura.
+
+============================================================================
+SALA 11 · Torreón Oeste  [Zona C · Almenas del Viento]  Ascenso / Portales en Cadena
+Tamaño: 24 x 30 tiles   Origen 2D: (45, 124)   Entrada: ('R', 27)   Salida: ('T', 12)   Tiempo 1ª vez: ~35s
+Habilidad: Doble fling vertical reutilizando el mismo pozo (recolocar portal naranja más arriba)
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##....................##
+  3  ##....................##
+  4  ##....................##
+  5  ##........DDDD........##
+  6  ##....................##
+  7  ##....................##
+  8  ##....................##
+  9  ##....................##
+ 10  ##....................##
+ 11  ##....................##
+ 12  ##....................##
+ 13  ##.........######.....##
+ 14  ##.....PPPP...........##
+ 15  ##....................##
+ 16  ##....................##
+ 17  ##....................##
+ 18  ##....................##
+ 19  ##....................##
+ 20  ##....................##
+ 21  ##.......====.........##
+ 22  ##................PPPP##
+ 23  ##......................
+ 24  ##...........====.......
+ 25  ##......................
+ 26  ##...................C..
+ 27  ##..............########
+ 28  ##.....^^^^^^^^^########
+ 29  ###PPPP#################
+
+  · Sala de 30 tiles de altura ideal para usar la Vista Táctica (Tab) y planear ambos lanzamientos.
+  · 1.º lanza azul al pozo inferior y naranja a la losa baja derecha (fila 22) para alcanzar el balcón central (fila 13).
+  · 2.º recoloca solo el portal naranja en la losa alta izquierda (fila 14) y vuelve a lanzarte al mismo pozo azul para volar hasta la cima.
+
+============================================================================
+SALA 12 · Atalaya del Viento  [Zona C · Almenas del Viento]  Ascenso / Wall-Bounce + Armadura
+Tamaño: 24 x 28 tiles   Origen 2D: (45, 152)   Entrada: ('B', 12)   Salida: ('T', 18)   Tiempo 1ª vez: ~30s
+Habilidad: Wall-Bounce + derrota de Armadura en altura + plataforma D hacia la cima del torreón
+
+     0         1         2   
+     012345678901234567890123
+  0  #################....###
+  1  #################....###
+  2  ##...................W##
+  3  ##...................W##
+  4  ##...................W##
+  5  ##............===....W##
+  6  ##W..................W##
+  7  ##W..................W##
+  8  ##W..................W##
+  9  ##W.G................W##
+ 10  ##W..................W##
+ 11  ##W...............DDDW##
+ 12  ##WDDD................##
+ 13  ##W.......A...........##
+ 14  ##W.....#########.....##
+ 15  ##W..................W##
+ 16  ##...................W##
+ 17  ##...................W##
+ 18  ##...................W##
+ 19  ##.....^^............W##
+ 20  ##.....#W............W##
+ 21  ##.....#W............W##
+ 22  ##.....#W......DDDD..W##
+ 23  ##.....#W.............##
+ 24  ##.....#W.............##
+ 25  ##.....#W.............##
+ 26  ##..........C.........##
+ 27  ###########====#########
+
+  · Rebota en el muro W derecho para subir al balcón central, derrota a la Armadura con dash y encadena un 2.º Wall-Bounce.
+  · GEMA 6 (ruta opcional): tras derrotar la Armadura (dash recargado), salta al nicho izquierdo D, coge la gema con dash ↑ y vuelve por el muro W.
+
+============================================================================
+SALA 13 · Puente Arcano  [Zona D · Aguja Arcana]  Portales / Fling Horizontal
+Tamaño: 34 x 18 tiles   Origen 2D: (59, 170)   Entrada: ('B', 4)   Salida: ('R', 15)   Tiempo 1ª vez: ~25s
+Habilidad: Fling horizontal de gran velocidad (caída vertical → disparo horizontal a 24 u/s)
+
+     0         1         2         3   
+     0123456789012345678901234567890123
+  0  ##################################
+  1  ##################################
+  2  ##................................
+  3  ##P...............................
+  4  ##P...............................
+  5  ##P...............................
+  6  ##P...............................
+  7  ##................................
+  8  ##....====........................
+  9  ##................................
+ 10  ##................................
+ 11  ##.===............................
+ 12  ##................................
+ 13  ##...............DDDD.............
+ 14  ##....===.........................
+ 15  ##.........................#######
+ 16  ##..C.........^^^^^^^^^^^^^#######
+ 17  ###====###PPPP####################
+
+  · Sube por los andamios '=', coloca naranja en el muro izquierdo alto (col 2) y azul en el pozo inferior (fila 17).
+  · Al caer al pozo azul emerges horizontalmente desde el muro izquierdo a 24 u/s, aterrizando en la piedra D antes de rematar a la salida.
+
+============================================================================
+SALA 14 · Corredor del Relámpago  [Zona D · Aguja Arcana]  Wavedash + Armaduras
+Tamaño: 36 x 16 tiles   Origen 2D: (93, 168)   Entrada: ('L', 13)   Salida: ('R', 13)   Tiempo 1ª vez: ~25s
+Habilidad: Wavedash derecho + cadena de Armaduras + plataforma D a máxima velocidad
+
+     0         1         2         3     
+     012345678901234567890123456789012345
+  0  ####################################
+  1  ####################################
+  2  ....................................
+  3  ....................................
+  4  ....................................
+  5  .....................G..............
+  6  ....................................
+  7  ....................................
+  8  ....................................
+  9  ....................................
+ 10  ....................................
+ 11  ...............A....DDD...A.........
+ 12  .C............####.......####.......
+ 13  ########......................######
+ 14  ########^^^^^^^^^^^^^^^^^^^^^^######
+ 15  ####################################
+
+  · Ejecuta un Wavedash en la pista inicial para volar directamente hacia la 1.ª Armadura con el dash listo.
+  · GEMA 7 (ruta opcional): derrota la 1.ª Armadura, usa el dash recargado en diagonal ↗ para coger la gema sobre D antes de encadenar la 2.ª Armadura.
+
+============================================================================
+SALA 15 · Chimenea de Portales  [Zona D · Aguja Arcana]  Ascenso / Doble Fling
+Tamaño: 24 x 32 tiles   Origen 2D: (129, 184)   Entrada: ('L', 29)   Salida: ('T', 12)   Tiempo 1ª vez: ~35s
+Habilidad: Chimenea de 32 tiles (Vista Táctica Tab): dos flings verticales encadenados al techo
+
+     0         1         2   
+     012345678901234567890123
+  0  ###########....#########
+  1  ###########....#########
+  2  ##....................##
+  3  ##....................##
+  4  ##....................##
+  5  ##....................##
+  6  ##........DDDD........##
+  7  ##....................##
+  8  ##....................##
+  9  ##....................##
+ 10  ##....................##
+ 11  ##....................##
+ 12  ##....................##
+ 13  ##....................##
+ 14  ##.........######.....##
+ 15  ##.....PPPP...........##
+ 16  ##....................##
+ 17  ##....................##
+ 18  ##....................##
+ 19  ##....................##
+ 20  ##....................##
+ 21  ##....................##
+ 22  ##....................##
+ 23  ##........====........##
+ 24  ##PPPP................##
+ 25  ......................##
+ 26  ......====............##
+ 27  ......................##
+ 28  ..C.........^^^.......##
+ 29  ###############.......##
+ 30  ###############.......##
+ 31  ################PPPP####
+
+  · La chimenea más alta de la Aguja Arcana: usa la Vista Táctica (Tab) para ubicar las dos losas de lanzamiento.
+  · Sube al mirador, abre azul en el pozo derecho y naranja en la losa baja (fila 24), llega a la terraza central y repite subiendo naranja a la fila 15.
+
+============================================================================
+SALA 16 · Cámara de los Caballeros  [Zona D · Aguja Arcana]  Ascenso / Armaduras + Wall-Bounce
+Tamaño: 26 x 28 tiles   Origen 2D: (129, 212)   Entrada: ('B', 12)   Salida: ('T', 13)   Tiempo 1ª vez: ~35s
+Habilidad: Tres niveles verticales custodiados por Armaduras, enlazados por plataformas D y Wall-Bounce
+
+     0         1         2     
+     01234567890123456789012345
+  0  ############....##########
+  1  ############....##########
+  2  ##......................##
+  3  ##......................##
+  4  ##W.....................##
+  5  ##W.....................##
+  6  ##W.......=======.......##
+  7  ##W.....................##
+  8  ##W.....................##
+  9  ##W.....................##
+ 10  ##W.....................##
+ 11  ##W.....................##
+ 12  ##W..DDD................##
+ 13  ##W....................W##
+ 14  ##W.G........A.........W##
+ 15  ##W.......##########...W##
+ 16  ##W....................W##
+ 17  ##..DDD................W##
+ 18  ##.....................W##
+ 19  ##.....................W##
+ 20  ##.....................W##
+ 21  ##.................DDD.W##
+ 22  ##.....................W##
+ 23  ##.......A..............##
+ 24  ##....##########........##
+ 25  ##......................##
+ 26  ##..........C...........##
+ 27  ###########====###########
+
+  · Derrota la Armadura de cada planta para recargar el dash y subir por el muro W opuesto mediante Wall-Bounce.
+  · GEMA 8 (ruta opcional): tras derrotar la 2.ª Armadura en la planta media, baja al nicho izquierdo D (fila 17), recoge la gema y sube por el muro W izquierdo.
+
+============================================================================
+SALA 17 · Espiral de Piedra  [Zona E · La Cima]  Ascenso / Mixto
+Tamaño: 26 x 30 tiles   Origen 2D: (129, 242)   Entrada: ('B', 13)   Salida: ('T', 13)   Tiempo 1ª vez: ~40s
+Habilidad: Ascenso espiral mixto: Wall-Bounce + Armadura + fling vertical de portales + plataformas D
+
+     0         1         2     
+     01234567890123456789012345
+  0  ############....##########
+  1  ############....##########
+  2  ##......................##
+  3  ##......................##
+  4  ##.....................W##
+  5  ##.....................W##
+  6  ##..........====.......W##
+  7  ##.....................W##
+  8  ##.....................W##
+  9  ##..................G..W##
+ 10  ##......DDDD...........W##
+ 11  ##.....................W##
+ 12  ##.................DDD.W##
+ 13  ##.....................W##
+ 14  ##.....................W##
+ 15  ##......................##
+ 16  ##......................##
+ 17  ##......................##
+ 18  ##........A............W##
+ 19  ##.......#########.....W##
+ 20  ##.PPPP................W##
+ 21  ##.....................W##
+ 22  ##.....................W##
+ 23  ##.....................W##
+ 24  ##.....................W##
+ 25  ##.....................W##
+ 26  ##...............DDD...W##
+ 27  ##.....................W##
+ 28  ##...........C..........##
+ 29  ############====####PPP###
+
+  · Combina todas las mecánicas verticales en una sola espiral: Wall-Bounce derecho, derrota de Armadura y fling desde el pozo.
+  · GEMA 9 (ruta opcional): desde la plataforma '=' superior, salta a la cornisa D derecha, recoge la gema y regresa con Wall-Bounce en el muro W.
+
+============================================================================
+SALA 18 · Puente de las Nubes  [Zona E · La Cima]  Clímax Horizontal
+Tamaño: 36 x 18 tiles   Origen 2D: (111, 260)   Entrada: ('B', 31)   Salida: ('L', 15)   Tiempo 1ª vez: ~30s
+Habilidad: Clímax horizontal: Wavedash izquierdo → dash contra Armadura → portal sobre el portón nublado
+
+     0         1         2         3     
+     012345678901234567890123456789012345
+  0  ####################################
+  1  ####################################
+  2  ..PPP.............................##
+  3  ..................................##
+  4  ..................................##
+  5  ..................................##
+  6  ..................................##
+  7  ..................................##
+  8  ..................................##
+  9  ..................................##
+ 10  ......^^^.........................##
+ 11  ......###.........................##
+ 12  ......###.........................##
+ 13  ......###.PPPP...A................##
+ 14  ......###.####..####..............##
+ 15  #########...............######....##
+ 16  #########^^^^^^^^^^^^^^^######.C..##
+ 17  ##############################====##
+
+  · Puente aéreo entre las nubes que une la Aguja Arcana con la corona central de la Torre.
+  · Wavedash desde la pista derecha, atraviesa a la Armadura en vuelo para aterrizar en la losa portal y teletranspórtate sobre el portón final.
+
+============================================================================
+SALA 19 · Último Ascenso  [Zona E · La Cima]  Clímax Vertical
+Tamaño: 26 x 34 tiles   Origen 2D: (85, 276)   Entrada: ('R', 31)   Salida: ('T', 13)   Tiempo 1ª vez: ~45s
+Habilidad: Prueba final de 34 tiles (Vista Táctica Tab): D + Wall-Bounce + Armadura + gran fling vertical + Wall-Bounce
+
+     0         1         2     
+     01234567890123456789012345
+  0  ############....##########
+  1  ############....##########
+  2  ##.....................W##
+  3  ##.....................W##
+  4  ##W....................W##
+  5  ##W.........====.......W##
+  6  ##W....................W##
+  7  ##W..G.................W##
+  8  ##W....................W##
+  9  ##W................DDD.W##
+ 10  ##W.DDD................W##
+ 11  ##W....................W##
+ 12  ##W........######.......##
+ 13  ##......................##
+ 14  ##......................##
+ 15  ##......................##
+ 16  ##W.....................##
+ 17  ##W.....................##
+ 18  ##W.....................##
+ 19  ##W.....................##
+ 20  ##W..........A..........##
+ 21  ##W......#########......##
+ 22  ##W................PPPP.##
+ 23  ##W.....................##
+ 24  ##W.....................##
+ 25  ##W.....DDD.............##
+ 26  ##W.....................##
+ 27  ##........................
+ 28  ##............DDD.........
+ 29  ##........................
+ 30  ##.....................C..
+ 31  ##.................#######
+ 32  ##.....^^^^^^^^^^^^#######
+ 33  ###PPPP###################
+
+  · La sala más alta de Purr-tales (34 tiles): reúne cada mecánica aprendida en el ascenso a la Torre.
+  · Fase 1: escala por D y Wall-Bounce izquierdo al balcón central. Fase 2: derrota a la Armadura y ejecuta un fling de 12 tiles desde el pozo azul.
+  · GEMA 10 (ruta opcional): desde el balcón superior (fila 12), haz salto + dash ↖ a la cornisa D izquierda, coge la 10.ª gema y regresa con el dash/muro W.
+
+============================================================================
+SALA 20 · La Cima de la Torre  [Zona E · La Cima]  Meta
+Tamaño: 26 x 18 tiles   Origen 2D: (85, 294)   Entrada: ('B', 13)   Salida: ('M', 0)   Tiempo 1ª vez: ~10s
+Habilidad: Cima panorámica bajo las estrellas: escalinata triunfal hacia la Meta (M)
+
+     0         1         2     
+     01234567890123456789012345
+  0  #........................#
+  1  #........................#
+  2  #........................#
+  3  #........................#
+  4  #........................#
+  5  #........................#
+  6  #........................#
+  7  #............M...........#
+  8  #.........######.........#
+  9  #........................#
+ 10  #........................#
+ 11  #........========........#
+ 12  #........................#
+ 13  #........................#
+ 14  #####====........====#####
+ 15  #####................#####
+ 16  #####........C.......#####
+ 17  ############====##########
+
+  · Remate abierto al cielo nocturno por encima de las nubes: sin peligros, solo el ascenso ceremonial al altar.
+  · Al tocar la Meta (M) en la cúspide se completa el Nivel 2: La Torre.

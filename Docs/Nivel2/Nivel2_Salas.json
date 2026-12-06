@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "01",
+  "nombre": "Portón de Piedra",
+  "zona": "A",
+  "zona_nombre": "Base de la Torre",
+  "tipo": "Portales",
+  "ancho": 24,
+  "alto": 16,
+  "originX": 0,
+  "originTop": 0,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   13
+  ],
+  "habilidad": "Portales activos desde el inicio: apuntar por el arco del portón y caer al patio opuesto",
+  "notas": [
+   "El portón central bloquea el paso a pie; sube a la plataforma mirador '=' para apuntar al techo portal del patio derecho.",
+   "Abre azul en el suelo izquierdo y naranja en la bóveda derecha; salta al portal azul para emerger al otro lado."
+  ],
+  "tiempo_s": 15,
+  "gema": false,
+  "filas": [
+   "########################",
+   "########################",
+   "................PPP.....",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "..........^^^^..........",
+   "..........####..........",
+   "......===.####..........",
+   "..........####..........",
+   ".@......^^####^^........",
+   "###PPP##################",
+   "########################",
+   "########################"
+  ],
+  "verificada": {
+   "t": 2.88,
+   "teleports": 1,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "02",
+  "nombre": "Suelo Quebradizo",
+  "zona": "A",
+  "zona_nombre": "Base de la Torre",
+  "tipo": "Desmorona",
+  "ancho": 28,
+  "alto": 16,
+  "originX": 24,
+  "originTop": 0,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   13
+  ],
+  "habilidad": "Plataformas que se desmoronan (0.50 s): ritmo continuo de saltos sobre pinchos",
+  "notas": [
+   "Introduce las plataformas de piedra agrietada (D): al pisarlas tiemblan 0.50 s y colapsan.",
+   "GEMA 1 (ruta opcional): salta desde el borde derecho del 2.º puente D y haz dash ↗ para cogerla y caer al 3.º puente D."
+  ],
+  "tiempo_s": 20,
+  "gema": true,
+  "filas": [
+   "############################",
+   "############################",
+   ".............###............",
+   ".............###............",
+   ".............vvv............",
+   "............................",
+   "..................G.........",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "..............DDD...........",
+   ".C......DDD.........DD......",
+   "######.................#####",
+   "######^^^^^^^^^^^^^^^^^#####",
+   "############################"
+  ],
+  "verificada": {
+   "t": 4.14,
+   "teleports": 0,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "03",
+  "nombre": "Primer Tiro",
+  "zona": "A",
+  "zona_nombre": "Base de la Torre",
+  "tipo": "Ascenso / Portales",
+  "ancho": 24,
+  "alto": 26,
+  "originX": 52,
+  "originTop": 10,
+  "entrada": [
+   "L",
+   23
+  ],
+  "salida": [
+   "T",
+   12
+  ],
+  "habilidad": "Primer tiro vertical: fling por gravedad en portales de suelo + remate hacia salida superior",
+  "notas": [
+   "Sube por los andamios '=' hasta el mirador (fila 14) con línea de vista limpia hacia ambos portales.",
+   "Déjate caer al portal del pozo (caída de 10 tiles) para emerger en vertical por la repisa izquierda y rematar hacia T:12."
+  ],
+  "tiempo_s": 25,
+  "gema": false,
+  "filas": [
+   "###########....#########",
+   "###########....#########",
+   "##.............W########",
+   "##.............W########",
+   "##.............W########",
+   "##.............W########",
+   "##.............W########",
+   "##......DDD....W########",
+   "##.............W########",
+   "##.............W########",
+   "##.............W########",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##..........====......##",
+   "##.PPPP...............##",
+   "##.####...............##",
+   "##........====........##",
+   "##....................##",
+   "......................##",
+   "......====............##",
+   "......................##",
+   "..C.........^^^.......##",
+   "###############....#####",
+   "###############PPPP#####",
+   "###############PPPP#####"
+  ],
+  "verificada": {
+   "t": 5.6,
+   "teleports": 1,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "04",
+  "nombre": "Campanario Bajo",
+  "zona": "A",
+  "zona_nombre": "Base de la Torre",
+  "tipo": "Ascenso / Wall-Jump",
+  "ancho": 24,
+  "alto": 26,
+  "originX": 52,
+  "originTop": 36,
+  "entrada": [
+   "B",
+   12
+  ],
+  "salida": [
+   "T",
+   18
+  ],
+  "habilidad": "Primera transición vertical B→T: chimenea de wall-jump con pinchos alternos y plataformas D",
+  "notas": [
+   "Al entrar desde abajo, el jugador atraviesa la plataforma OneWay '=' en el umbral y aterriza sin caer de vuelta.",
+   "GEMA 2 (ruta opcional): desde la entrada o la zona alta, alcanza el balcón derecho sobre pinchos, coge la gema sobre D y regresa."
+  ],
+  "tiempo_s": 30,
+  "gema": true,
+  "filas": [
+   "#################....###",
+   "#################....###",
+   "##...................W##",
+   "##...................W##",
+   "##...................W##",
+   "##W..===.............W##",
+   "##W........DDD..DD...W##",
+   "##W.....^^^..........W##",
+   "##W.....W##..........W##",
+   "##W.....W##..........W##",
+   "##W....<W##..........W##",
+   "##W....<W##..........W##",
+   "##W.....W##..........W##",
+   "##W.....W##........G.W##",
+   "##W>....W##...........##",
+   "##W>....W##.....DDDD..##",
+   "##W.....W##...........##",
+   "##W.....W##====.......##",
+   "##W.....W##...........##",
+   "##W.....W##...........##",
+   "##W.....W##...........##",
+   "##W...................##",
+   "##....DDD.............##",
+   "##.............^^^^^^^##",
+   "###########.C..#########",
+   "###########====#########"
+  ],
+  "verificada": {
+   "t": 6.44,
+   "teleports": 0,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "05",
+  "nombre": "Guardia de Hierro",
+  "zona": "B",
+  "zona_nombre": "Escalera de Piedra",
+  "tipo": "Combate / Armaduras",
+  "ancho": 28,
+  "alto": 16,
+  "originX": 66,
+  "originTop": 52,
+  "entrada": [
+   "B",
+   4
+  ],
+  "salida": [
+   "R",
+   13
+  ],
+  "habilidad": "Armadura Animada (A): atravesarla con dash la derrota y recarga el dash en el aire",
+  "notas": [
+   "Introduce la Armadura Animada: patrulla horizontalmente su cornisa y mata al contacto sin dash.",
+   "Atravesar la 2.ª armadura con dash en el aire recarga el dash al instante para cruzar el resto del foso."
+  ],
+  "tiempo_s": 20,
+  "gema": false,
+  "filas": [
+   "############################",
+   "############################",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##..........................",
+   "##.................A........",
+   "##........A.......###.......",
+   "##.....########.........####",
+   "###.C..########^^^^^^^^^####",
+   "###====#####################"
+  ],
+  "verificada": {
+   "t": 2.02,
+   "teleports": 0,
+   "armaduras": 2
+  }
+ },
+ {
+  "id": "06",
+  "nombre": "Galería del Foso",
+  "zona": "B",
+  "zona_nombre": "Escalera de Piedra",
+  "tipo": "Armaduras + Desmorona",
+  "ancho": 32,
+  "alto": 16,
+  "originX": 94,
+  "originTop": 52,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   13
+  ],
+  "habilidad": "Encadenar plataformas D con recarga de dash al derrotar Armaduras en vuelo",
+  "notas": [
+   "Alterna puentes que se desmoronan y caballeros patrullando sobre un foso continuo de pinchos.",
+   "GEMA 3 (ruta opcional): derrota la 1.ª armadura para recargar el dash, salta y haz dash ↗ por la gema cayendo sobre D2."
+  ],
+  "tiempo_s": 25,
+  "gema": true,
+  "filas": [
+   "################################",
+   "################################",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................G...............",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   ".............A....DDD...A.......",
+   ".C.....DDD..####.......###......",
+   "#####......................#####",
+   "#####^^^^^^^^^^^^^^^^^^^^^^#####",
+   "################################"
+  ],
+  "verificada": {
+   "t": 3.5,
+   "teleports": 0,
+   "armaduras": 2
+  }
+ },
+ {
+  "id": "07",
+  "nombre": "Pozo de Rebote",
+  "zona": "B",
+  "zona_nombre": "Escalera de Piedra",
+  "tipo": "Ascenso / Wall-Bounce",
+  "ancho": 24,
+  "alto": 28,
+  "originX": 126,
+  "originTop": 64,
+  "entrada": [
+   "L",
+   25
+  ],
+  "salida": [
+   "T",
+   12
+  ],
+  "habilidad": "Wall-Bounce en cadena: dash vertical junto a muro W + salto para ganar gran altura",
+  "notas": [
+   "Cada bloque vertical exige un Wall-Bounce (dash ↑ pegado a W + salto) para alcanzar la repisa superior.",
+   "Si inicias el dash en el aire (≥0.05 s), el Wall-Bounce recarga el dash automáticamente."
+  ],
+  "tiempo_s": 30,
+  "gema": false,
+  "filas": [
+   "###########....#########",
+   "###########....#########",
+   "##.............W......##",
+   "##.............W......##",
+   "##.............W......##",
+   "##.............^^^^^^^##",
+   "##.......====..W########",
+   "##.............W########",
+   "##.............W########",
+   "##W............W########",
+   "##W............W########",
+   "##W............W########",
+   "##W.....DDDD...W########",
+   "##W...................##",
+   "##W...................##",
+   "##W...................##",
+   "##W......^^^..........##",
+   "##W......W##..........##",
+   "######...W##..........##",
+   "##.......W##..........##",
+   "##.......W##..........##",
+   ".........W##..........##",
+   ".........W##..........##",
+   ".........W##..........##",
+   "..C........^^^^^^^^^^^##",
+   "########################",
+   "########################",
+   "########################"
+  ],
+  "verificada": {
+   "t": 5.28,
+   "teleports": 0,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "08",
+  "nombre": "Escalera Rota",
+  "zona": "B",
+  "zona_nombre": "Escalera de Piedra",
+  "tipo": "Ascenso / Portales + Armadura",
+  "ancho": 24,
+  "alto": 30,
+  "originX": 126,
+  "originTop": 94,
+  "entrada": [
+   "B",
+   12
+  ],
+  "salida": [
+   "T",
+   6
+  ],
+  "habilidad": "Combinación de escalera D, Armadura en el puente y fling vertical de portales hacia T:6",
+  "notas": [
+   "Sube las escaleras que se desmoronan hasta el puente central (fila 17), atraviesa la Armadura y abre portales en la repisa izquierda y el pozo derecho.",
+   "GEMA 4 (ruta opcional): desde la plataforma '=' (fila 9) o el pico del fling, alcanza la gema derecha con dash ↗ y regresa usando la plataforma D."
+  ],
+  "tiempo_s": 35,
+  "gema": true,
+  "filas": [
+   "#####....###############",
+   "#####....###############",
+   "##....................##",
+   "##...................W##",
+   "##...................W##",
+   "##...====............W##",
+   "##.................G.W##",
+   "##...................W##",
+   "##...................W##",
+   "##......====...DDD...W##",
+   "##...................W##",
+   "##...................W##",
+   "##...................W##",
+   "##...................W##",
+   "##....................##",
+   "##....................##",
+   "##...........A........##",
+   "##.........######.....##",
+   "##PPPP................##",
+   "##....................##",
+   "##.....DDD............##",
+   "##....................##",
+   "##....................##",
+   "##DDD.................##",
+   "##....................##",
+   "##....................##",
+   "##.....DDD............##",
+   "##....................##",
+   "##..........C.........##",
+   "###########====##PPPP###"
+  ],
+  "verificada": {
+   "t": 7.3,
+   "teleports": 1,
+   "armaduras": 1
+  }
+ },
+ {
+  "id": "09",
+  "nombre": "Puente de las Almenas",
+  "zona": "C",
+  "zona_nombre": "Almenas del Viento",
+  "tipo": "Velocidad / Wavedash",
+  "ancho": 36,
+  "alto": 16,
+  "originX": 101,
+  "originTop": 110,
+  "entrada": [
+   "B",
+   31
+  ],
+  "salida": [
+   "L",
+   13
+  ],
+  "habilidad": "Wavedash hacia la izquierda (25 u/s + recarga de dash) sobre un foso almenado",
+  "notas": [
+   "Giro arquitectónico: la torre se cruza hacia la izquierda por un puente exterior expuesto al viento.",
+   "Un Wavedash desde la pista derecha lanza al gato a 25 u/s sobre el abismo con el dash recargado.",
+   "GEMA 5 (ruta opcional): usa el dash recargado tras el Wavedash en diagonal ↖ para recogerla bajo el arco y caer sobre D."
+  ],
+  "tiempo_s": 25,
+  "gema": true,
+  "filas": [
+   "####################################",
+   "####################################",
+   "..............####................##",
+   "..............####................##",
+   "..............####................##",
+   "..............vvvv................##",
+   "..................................##",
+   "..................................##",
+   "................G.................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "..........DDD.....................##",
+   "######.................#######....##",
+   "######^^^^^^^^^^^^^^^^^#######.C..##",
+   "##############################====##"
+  ],
+  "verificada": {
+   "t": 2.52,
+   "teleports": 0,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "10",
+  "nombre": "Pasarela del Centinela",
+  "zona": "C",
+  "zona_nombre": "Almenas del Viento",
+  "tipo": "Armaduras + Velocidad",
+  "ancho": 32,
+  "alto": 16,
+  "originX": 69,
+  "originTop": 110,
+  "entrada": [
+   "R",
+   13
+  ],
+  "salida": [
+   "L",
+   13
+  ],
+  "habilidad": "Cadena aérea hacia la izquierda: derrotar dos Armaduras en vuelo alternando plataforma D",
+  "notas": [
+   "Puente exterior custodiado por dos Armaduras sobre pinchos de hierro.",
+   "Atraviesa la 1.ª armadura con dash ← para recargar, remata a la losa D y repite sobre la 2.ª armadura."
+  ],
+  "tiempo_s": 25,
+  "gema": false,
+  "filas": [
+   "################################",
+   "################################",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "..........A....DDD....A.........",
+   ".........####........####.....C.",
+   "#####......................#####",
+   "#####^^^^^^^^^^^^^^^^^^^^^^#####",
+   "################################"
+  ],
+  "verificada": {
+   "t": 3.0,
+   "teleports": 0,
+   "armaduras": 2
+  }
+ },
+ {
+  "id": "11",
+  "nombre": "Torreón Oeste",
+  "zona": "C",
+  "zona_nombre": "Almenas del Viento",
+  "tipo": "Ascenso / Portales en Cadena",
+  "ancho": 24,
+  "alto": 30,
+  "originX": 45,
+  "originTop": 124,
+  "entrada": [
+   "R",
+   27
+  ],
+  "salida": [
+   "T",
+   12
+  ],
+  "habilidad": "Doble fling vertical reutilizando el mismo pozo (recolocar portal naranja más arriba)",
+  "notas": [
+   "Sala de 30 tiles de altura ideal para usar la Vista Táctica (Tab) y planear ambos lanzamientos.",
+   "1.º lanza azul al pozo inferior y naranja a la losa baja derecha (fila 22) para alcanzar el balcón central (fila 13).",
+   "2.º recoloca solo el portal naranja en la losa alta izquierda (fila 14) y vuelve a lanzarte al mismo pozo azul para volar hasta la cima."
+  ],
+  "tiempo_s": 35,
+  "gema": false,
+  "filas": [
+   "###########....#########",
+   "###########....#########",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##........DDDD........##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##.........######.....##",
+   "##.....PPPP...........##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##.......====.........##",
+   "##................PPPP##",
+   "##......................",
+   "##...........====.......",
+   "##......................",
+   "##...................C..",
+   "##..............########",
+   "##.....^^^^^^^^^########",
+   "###PPPP#################"
+  ],
+  "verificada": {
+   "t": 7.78,
+   "teleports": 2,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "12",
+  "nombre": "Atalaya del Viento",
+  "zona": "C",
+  "zona_nombre": "Almenas del Viento",
+  "tipo": "Ascenso / Wall-Bounce + Armadura",
+  "ancho": 24,
+  "alto": 28,
+  "originX": 45,
+  "originTop": 152,
+  "entrada": [
+   "B",
+   12
+  ],
+  "salida": [
+   "T",
+   18
+  ],
+  "habilidad": "Wall-Bounce + derrota de Armadura en altura + plataforma D hacia la cima del torreón",
+  "notas": [
+   "Rebota en el muro W derecho para subir al balcón central, derrota a la Armadura con dash y encadena un 2.º Wall-Bounce.",
+   "GEMA 6 (ruta opcional): tras derrotar la Armadura (dash recargado), salta al nicho izquierdo D, coge la gema con dash ↑ y vuelve por el muro W."
+  ],
+  "tiempo_s": 30,
+  "gema": true,
+  "filas": [
+   "#################....###",
+   "#################....###",
+   "##...................W##",
+   "##...................W##",
+   "##...................W##",
+   "##............===....W##",
+   "##W..................W##",
+   "##W..................W##",
+   "##W..................W##",
+   "##W.G................W##",
+   "##W..................W##",
+   "##W...............DDDW##",
+   "##WDDD................##",
+   "##W.......A...........##",
+   "##W.....#########.....##",
+   "##W..................W##",
+   "##...................W##",
+   "##...................W##",
+   "##...................W##",
+   "##.....^^............W##",
+   "##.....#W............W##",
+   "##.....#W............W##",
+   "##.....#W......DDDD..W##",
+   "##.....#W.............##",
+   "##.....#W.............##",
+   "##.....#W.............##",
+   "##..........C.........##",
+   "###########====#########"
+  ],
+  "verificada": {
+   "t": 5.16,
+   "teleports": 0,
+   "armaduras": 1
+  }
+ },
+ {
+  "id": "13",
+  "nombre": "Puente Arcano",
+  "zona": "D",
+  "zona_nombre": "Aguja Arcana",
+  "tipo": "Portales / Fling Horizontal",
+  "ancho": 34,
+  "alto": 18,
+  "originX": 59,
+  "originTop": 170,
+  "entrada": [
+   "B",
+   4
+  ],
+  "salida": [
+   "R",
+   15
+  ],
+  "habilidad": "Fling horizontal de gran velocidad (caída vertical → disparo horizontal a 24 u/s)",
+  "notas": [
+   "Sube por los andamios '=', coloca naranja en el muro izquierdo alto (col 2) y azul en el pozo inferior (fila 17).",
+   "Al caer al pozo azul emerges horizontalmente desde el muro izquierdo a 24 u/s, aterrizando en la piedra D antes de rematar a la salida."
+  ],
+  "tiempo_s": 25,
+  "gema": false,
+  "filas": [
+   "##################################",
+   "##################################",
+   "##................................",
+   "##P...............................",
+   "##P...............................",
+   "##P...............................",
+   "##P...............................",
+   "##................................",
+   "##....====........................",
+   "##................................",
+   "##................................",
+   "##.===............................",
+   "##................................",
+   "##...............DDDD.............",
+   "##....===.........................",
+   "##.........................#######",
+   "##..C.........^^^^^^^^^^^^^#######",
+   "###====###PPPP####################"
+  ],
+  "verificada": {
+   "t": 4.8,
+   "teleports": 1,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "14",
+  "nombre": "Corredor del Relámpago",
+  "zona": "D",
+  "zona_nombre": "Aguja Arcana",
+  "tipo": "Wavedash + Armaduras",
+  "ancho": 36,
+  "alto": 16,
+  "originX": 93,
+  "originTop": 168,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   13
+  ],
+  "habilidad": "Wavedash derecho + cadena de Armaduras + plataforma D a máxima velocidad",
+  "notas": [
+   "Ejecuta un Wavedash en la pista inicial para volar directamente hacia la 1.ª Armadura con el dash listo.",
+   "GEMA 7 (ruta opcional): derrota la 1.ª Armadura, usa el dash recargado en diagonal ↗ para coger la gema sobre D antes de encadenar la 2.ª Armadura."
+  ],
+  "tiempo_s": 25,
+  "gema": true,
+  "filas": [
+   "####################################",
+   "####################################",
+   "....................................",
+   "....................................",
+   "....................................",
+   ".....................G..............",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   "...............A....DDD...A.........",
+   ".C............####.......####.......",
+   "########......................######",
+   "########^^^^^^^^^^^^^^^^^^^^^^######",
+   "####################################"
+  ],
+  "verificada": {
+   "t": 3.12,
+   "teleports": 0,
+   "armaduras": 2
+  }
+ },
+ {
+  "id": "15",
+  "nombre": "Chimenea de Portales",
+  "zona": "D",
+  "zona_nombre": "Aguja Arcana",
+  "tipo": "Ascenso / Doble Fling",
+  "ancho": 24,
+  "alto": 32,
+  "originX": 129,
+  "originTop": 184,
+  "entrada": [
+   "L",
+   29
+  ],
+  "salida": [
+   "T",
+   12
+  ],
+  "habilidad": "Chimenea de 32 tiles (Vista Táctica Tab): dos flings verticales encadenados al techo",
+  "notas": [
+   "La chimenea más alta de la Aguja Arcana: usa la Vista Táctica (Tab) para ubicar las dos losas de lanzamiento.",
+   "Sube al mirador, abre azul en el pozo derecho y naranja en la losa baja (fila 24), llega a la terraza central y repite subiendo naranja a la fila 15."
+  ],
+  "tiempo_s": 35,
+  "gema": false,
+  "filas": [
+   "###########....#########",
+   "###########....#########",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##........DDDD........##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##.........######.....##",
+   "##.....PPPP...........##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##....................##",
+   "##........====........##",
+   "##PPPP................##",
+   "......................##",
+   "......====............##",
+   "......................##",
+   "..C.........^^^.......##",
+   "###############.......##",
+   "###############.......##",
+   "################PPPP####"
+  ],
+  "verificada": {
+   "t": 7.56,
+   "teleports": 2,
+   "armaduras": 0
+  }
+ },
+ {
+  "id": "16",
+  "nombre": "Cámara de los Caballeros",
+  "zona": "D",
+  "zona_nombre": "Aguja Arcana",
+  "tipo": "Ascenso / Armaduras + Wall-Bounce",
+  "ancho": 26,
+  "alto": 28,
+  "originX": 129,
+  "originTop": 212,
+  "entrada": [
+   "B",
+   12
+  ],
+  "salida": [
+   "T",
+   13
+  ],
+  "habilidad": "Tres niveles verticales custodiados por Armaduras, enlazados por plataformas D y Wall-Bounce",
+  "notas": [
+   "Derrota la Armadura de cada planta para recargar el dash y subir por el muro W opuesto mediante Wall-Bounce.",
+   "GEMA 8 (ruta opcional): tras derrotar la 2.ª Armadura en la planta media, baja al nicho izquierdo D (fila 17), recoge la gema y sube por el muro W izquierdo."
+  ],
+  "tiempo_s": 35,
+  "gema": true,
+  "filas": [
+   "############....##########",
+   "############....##########",
+   "##......................##",
+   "##......................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.......=======.......##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W..DDD................##",
+   "##W....................W##",
+   "##W.G........A.........W##",
+   "##W.......##########...W##",
+   "##W....................W##",
+   "##..DDD................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##.................DDD.W##",
+   "##.....................W##",
+   "##.......A..............##",
+   "##....##########........##",
+   "##......................##",
+   "##..........C...........##",
+   "###########====###########"
+  ],
+  "verificada": {
+   "t": 6.3,
+   "teleports": 0,
+   "armaduras": 2
+  }
+ },
+ {
+  "id": "17",
+  "nombre": "Espiral de Piedra",
+  "zona": "E",
+  "zona_nombre": "La Cima",
+  "tipo": "Ascenso / Mixto",
+  "ancho": 26,
+  "alto": 30,
+  "originX": 129,
+  "originTop": 242,
+  "entrada": [
+   "B",
+   13
+  ],
+  "salida": [
+   "T",
+   13
+  ],
+  "habilidad": "Ascenso espiral mixto: Wall-Bounce + Armadura + fling vertical de portales + plataformas D",
+  "notas": [
+   "Combina todas las mecánicas verticales en una sola espiral: Wall-Bounce derecho, derrota de Armadura y fling desde el pozo.",
+   "GEMA 9 (ruta opcional): desde la plataforma '=' superior, salta a la cornisa D derecha, recoge la gema y regresa con Wall-Bounce en el muro W."
+  ],
+  "tiempo_s": 40,
+  "gema": true,
+  "filas": [
+   "############....##########",
+   "############....##########",
+   "##......................##",
+   "##......................##",
+   "##.....................W##",
+   "##.....................W##",
+   "##..........====.......W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##..................G..W##",
+   "##......DDDD...........W##",
+   "##.....................W##",
+   "##.................DDD.W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##......................##",
+   "##......................##",
+   "##......................##",
+   "##........A............W##",
+   "##.......#########.....W##",
+   "##.PPPP................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##.....................W##",
+   "##...............DDD...W##",
+   "##.....................W##",
+   "##...........C..........##",
+   "############====####PPP###"
+  ],
+  "verificada": {
+   "t": 8.44,
+   "teleports": 1,
+   "armaduras": 1
+  }
+ },
+ {
+  "id": "18",
+  "nombre": "Puente de las Nubes",
+  "zona": "E",
+  "zona_nombre": "La Cima",
+  "tipo": "Clímax Horizontal",
+  "ancho": 36,
+  "alto": 18,
+  "originX": 111,
+  "originTop": 260,
+  "entrada": [
+   "B",
+   31
+  ],
+  "salida": [
+   "L",
+   15
+  ],
+  "habilidad": "Clímax horizontal: Wavedash izquierdo → dash contra Armadura → portal sobre el portón nublado",
+  "notas": [
+   "Puente aéreo entre las nubes que une la Aguja Arcana con la corona central de la Torre.",
+   "Wavedash desde la pista derecha, atraviesa a la Armadura en vuelo para aterrizar en la losa portal y teletranspórtate sobre el portón final."
+  ],
+  "tiempo_s": 30,
+  "gema": false,
+  "filas": [
+   "####################################",
+   "####################################",
+   "..PPP.............................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "..................................##",
+   "......^^^.........................##",
+   "......###.........................##",
+   "......###.........................##",
+   "......###.PPPP...A................##",
+   "......###.####..####..............##",
+   "#########...............######....##",
+   "#########^^^^^^^^^^^^^^^######.C..##",
+   "##############################====##"
+  ],
+  "verificada": {
+   "t": 3.64,
+   "teleports": 1,
+   "armaduras": 1
+  }
+ },
+ {
+  "id": "19",
+  "nombre": "Último Ascenso",
+  "zona": "E",
+  "zona_nombre": "La Cima",
+  "tipo": "Clímax Vertical",
+  "ancho": 26,
+  "alto": 34,
+  "originX": 85,
+  "originTop": 276,
+  "entrada": [
+   "R",
+   31
+  ],
+  "salida": [
+   "T",
+   13
+  ],
+  "habilidad": "Prueba final de 34 tiles (Vista Táctica Tab): D + Wall-Bounce + Armadura + gran fling vertical + Wall-Bounce",
+  "notas": [
+   "La sala más alta de Purr-tales (34 tiles): reúne cada mecánica aprendida en el ascenso a la Torre.",
+   "Fase 1: escala por D y Wall-Bounce izquierdo al balcón central. Fase 2: derrota a la Armadura y ejecuta un fling de 12 tiles desde el pozo azul.",
+   "GEMA 10 (ruta opcional): desde el balcón superior (fila 12), haz salto + dash ↖ a la cornisa D izquierda, coge la 10.ª gema y regresa con el dash/muro W."
+  ],
+  "tiempo_s": 45,
+  "gema": true,
+  "filas": [
+   "############....##########",
+   "############....##########",
+   "##.....................W##",
+   "##.....................W##",
+   "##W....................W##",
+   "##W.........====.......W##",
+   "##W....................W##",
+   "##W..G.................W##",
+   "##W....................W##",
+   "##W................DDD.W##",
+   "##W.DDD................W##",
+   "##W....................W##",
+   "##W........######.......##",
+   "##......................##",
+   "##......................##",
+   "##......................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W..........A..........##",
+   "##W......#########......##",
+   "##W................PPPP.##",
+   "##W.....................##",
+   "##W.....................##",
+   "##W.....DDD.............##",
+   "##W.....................##",
+   "##........................",
+   "##............DDD.........",
+   "##........................",
+   "##.....................C..",
+   "##.................#######",
+   "##.....^^^^^^^^^^^^#######",
+   "###PPPP###################"
+  ],
+  "verificada": {
+   "t": 10.86,
+   "teleports": 1,
+   "armaduras": 1
+  }
+ },
+ {
+  "id": "20",
+  "nombre": "La Cima de la Torre",
+  "zona": "E",
+  "zona_nombre": "La Cima",
+  "tipo": "Meta",
+  "ancho": 26,
+  "alto": 18,
+  "originX": 85,
+  "originTop": 294,
+  "entrada": [
+   "B",
+   13
+  ],
+  "salida": [
+   "M",
+   0
+  ],
+  "habilidad": "Cima panorámica bajo las estrellas: escalinata triunfal hacia la Meta (M)",
+  "notas": [
+   "Remate abierto al cielo nocturno por encima de las nubes: sin peligros, solo el ascenso ceremonial al altar.",
+   "Al tocar la Meta (M) en la cúspide se completa el Nivel 2: La Torre."
+  ],
+  "tiempo_s": 10,
+  "gema": false,
+  "filas": [
+   "#........................#",
+   "#........................#",
+   "#........................#",
+   "#........................#",
+   "#........................#",
+   "#........................#",
+   "#........................#",
+   "#............M...........#",
+   "#.........######.........#",
+   "#........................#",
+   "#........................#",
+   "#........========........#",
+   "#........................#",
+   "#........................#",
+   "#####====........====#####",
+   "#####................#####",
+   "#####........C.......#####",
+   "############====##########"
+  ],
+  "verificada": {
+   "t": 2.76,
+   "teleports": 0,
+   "armaduras": 0
+  }
+ }
+]
