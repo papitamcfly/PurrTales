@@ -825,7 +825,8 @@ namespace PurrTales.EditorTools
                                 if (ch == '@') start = cp;
                                 break;
                             }
-                            case 'B': MakeBat(c, roomEntities, center); break;
+                            case 'B': MakeBat(c, roomEntities, center, false); break;
+                            case 'b': MakeBat(c, roomEntities, center, true); break;
                             case 'S': MakeSlime(c, roomEntities, floor); break;
                             case 'G': MakeGem(c, roomEntities, center, "N1-" + r.id); break;
                             case 'O': MakeBell(c, roomEntities, center); break;
@@ -905,9 +906,9 @@ namespace PurrTales.EditorTools
             return cp;
         }
 
-        static void MakeBat(Ctx c, Transform parent, Vector2 center)
+        static void MakeBat(Ctx c, Transform parent, Vector2 center, bool practice)
         {
-            var go = new GameObject("Murcielago");
+            var go = new GameObject(practice ? "Murcielago_Practica" : "Murcielago");
             go.transform.SetParent(parent, false);
             go.transform.position = center;
             var col = go.AddComponent<CircleCollider2D>();
@@ -918,7 +919,10 @@ namespace PurrTales.EditorTools
             bat.spriteRenderer = sr;
             bat.flyFrames = Pick(c.art.bat, 0, 1, 2, 3);
             bat.defeatFrames = Pick(c.art.bat, 7, 8, 9, 10);
-            bat.glow = NewGlow(c, go.transform, Vector3.zero, new Color(0.97f, 0.53f, 0.54f, 1f), new Vector2(1.6f, 1.6f), 0.22f, 3f);
+            // El de práctica brilla cian (como los cristales seguros) en lugar de rojo.
+            Color glowColor = practice ? new Color(0.55f, 0.95f, 1f, 1f) : new Color(0.97f, 0.53f, 0.54f, 1f);
+            bat.glow = NewGlow(c, go.transform, Vector3.zero, glowColor, new Vector2(1.6f, 1.6f), 0.22f, 3f);
+            bat.practice = practice;
         }
 
         static void MakeSlime(Ctx c, Transform parent, Vector2 floor)
@@ -1090,7 +1094,7 @@ namespace PurrTales.EditorTools
             while (d < 40)
             {
                 char ch = At(c, new Vector2Int(p.x, p.y - d));
-                if (ch != '.' && ch != 'C' && ch != 'G' && ch != 'B' && ch != '@') break;
+                if (ch != '.' && ch != 'C' && ch != 'G' && ch != 'B' && ch != 'b' && ch != '@') break;
                 d++;
             }
             if (d < 3 || d >= 40) return;

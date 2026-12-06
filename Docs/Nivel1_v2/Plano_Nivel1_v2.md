@@ -336,7 +336,7 @@ Ruta verificada dibujada en la hoja de la zona (línea blanca; azul y naranja = 
  5  ##......G...............
  6  ##...#####....##########
  7  ..............##########
- 8  ..............##########
+ 8  ...........b..##########
  9  ..............##########
 10  .......O....C.##########
 11  ##PPP###################
@@ -345,6 +345,7 @@ Ruta verificada dibujada en la hoja de la zona (línea blanca; azul y naranja = 
 ```
 
 - Al tomar el Cascabel Arcano (O) se activa la pistola y el respawn pasa a C. Nada mata en esta sala.
+- Murciélago de práctica (b) junto al checkpoint: tocarlo sin dash solo empuja; atravesarlo con dash lo derriba, recarga el dash y revive a los 1.6 s. Prepara a los murciélagos que sí matan en las salas 13 y 14.
 - Azul en el piso claro de la entrada, naranja en la pared clara alta: al pisar el azul sales disparado hacia la derecha y caes en la plataforma alta; de ahí un salto a la salida.
 - Un experto puede subir con salto + dash: es la sala de respiro, se permite.
 - GEMA: sobre la plataforma alta, de premio por usar bien el primer portal.## Zona C · El Abismo del Viento (Salto exponencial: portales + agilidad)

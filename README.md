@@ -88,8 +88,14 @@ Queda en Build Settings, así que el nodo **Grutas** del mapa ya la abre.
 - **24 salas** estilo Celeste: la cámara se queda dentro de cada sala y se desliza al cruzar a la siguiente; al entrar a una sala
   el respawn pasa a su farol. Checkpoints extra a mitad de las salas 15, 16 y 22.
 - **R** (o Y/Norte en gamepad) reinicia la sala en cualquier momento. **Esc** vuelve al mapa.
+- **Vista táctica:** mantén **Tab** (o R3 en el control) y la cámara se aleja hasta mostrar la sala completa, con lo de fuera
+  oscurecido. Sirve para planear y para apuntar portales a superficies que no caben en la pantalla; el juego no se pausa.
+  Se ajusta en `Main Camera → RoomCamera → Vista táctica` (tamaño máximo, margen, velocidad).
 - La pistola de portales está guardada hasta tomar el **Cascabel Arcano** (sala 10).
 - **Murciélago**: tocarlo mata; atravesarlo con el dash lo derrota y recarga el dash. **Baba**: caerle encima rebota y recarga.
+- En la sala 10 hay un **murciélago de práctica** (brillo cian): tocarlo sin dash solo te empuja y revive solo a los 1.6 s,
+  para practicar antes de los que sí matan (salas 13 y 14). La primera vez que aparece cada enemigo sale un aviso corto
+  (se apagan con `LevelDirector → Show Encounter Hints`). En el JSON se marca con `b`.
 - **10 gemas**; la meta (Corazón de la Gruta, sala 24) guarda gemas, tiempo y muertes y regresa al mapa.
 - Arte animado: pinchos de cristal con destello (los del techo son de amatista), ácido con burbujas y halo,
   pared húmeda azul con gotas, superficie de portal, enredaderas, hongos y cristales que se mueven, goteras,

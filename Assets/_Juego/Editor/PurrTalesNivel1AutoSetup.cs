@@ -14,7 +14,7 @@ namespace PurrTales.EditorTools
     static class PurrTalesNivel1AutoSetup
     {
         // v2: colisiones con cajas en lugar de TilemapCollider2D. Si falta esta marca la escena se regenera una vez.
-        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel1_v2.txt";
+        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel1_v3.txt";
         const string SessionKey = "PurrTales.Nivel1AutoSetup.v2.Attempted";
 
         static PurrTalesNivel1AutoSetup()

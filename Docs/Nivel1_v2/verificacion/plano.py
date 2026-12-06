@@ -4,7 +4,7 @@ Purr-tales · Nivel 1 "Grutas" — plano v2 (dificultad Celeste / Super Meat Boy
 Cada sala se dibuja con comandos y trae una SOLUCIÓN (TAS) que el simulador ejecuta para probar que se puede pasar.
 
 Leyenda: # Ground · W Wall (húmeda, escalable) · P PortalSurface · = madera de un sentido
-         ^ v > < pinchos de cristal · ~ ácido · S slime · B murciélago · G gema · C checkpoint
+         ^ v > < pinchos de cristal · ~ ácido · S slime · B murciélago · b murciélago de práctica · G gema · C checkpoint
          @ inicio · M meta · O Cascabel Arcano (desbloquea portales) · . aire
 """
 import sim as S

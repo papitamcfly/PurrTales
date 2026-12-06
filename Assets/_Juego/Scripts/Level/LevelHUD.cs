@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PurrTales
@@ -26,6 +27,8 @@ namespace PurrTales
         string toastMain, toastSub;
         float toastAt = -99f, toastDuration;
         float gemPulseAt = -99f;
+        struct PendingToast { public string main, sub; public float seconds; }
+        readonly List<PendingToast> toastQueue = new List<PendingToast>();
         bool completed;
         float completedAt;
         int completedGems, completedDeaths;
@@ -48,12 +51,42 @@ namespace PurrTales
             titleAt = Time.unscaledTime;
         }
 
-        public void Toast(string main, string sub, float seconds)
+        /// <summary>
+        /// Muestra un aviso. Si ya hay uno en pantalla, el nuevo espera su turno; con
+        /// <paramref name="interrupt"/> se muestra ya y el que estaba se repite después; con
+        /// <paramref name="next"/> se adelanta en la cola.
+        /// </summary>
+        public void Toast(string main, string sub, float seconds, bool interrupt = false, bool next = false)
+        {
+            bool busy = !string.IsNullOrEmpty(toastMain) && Time.unscaledTime - toastAt < toastDuration + 0.2f;
+            if (busy && !interrupt)
+            {
+                var p = new PendingToast { main = main, sub = sub, seconds = seconds };
+                if (next) toastQueue.Insert(0, p); else toastQueue.Add(p);
+                return;
+            }
+            if (busy && interrupt)
+                toastQueue.Insert(0, new PendingToast { main = toastMain, sub = toastSub, seconds = toastDuration });
+            ShowToastNow(main, sub, seconds);
+        }
+
+        void ShowToastNow(string main, string sub, float seconds)
         {
             toastMain = main;
             toastSub = sub;
             toastAt = Time.unscaledTime;
             toastDuration = seconds;
+        }
+
+        void Update()
+        {
+            // Siguiente aviso en cola cuando el actual terminó de desvanecerse.
+            if (toastQueue.Count > 0 && Time.unscaledTime - toastAt > toastDuration + 0.75f)
+            {
+                PendingToast t = toastQueue[0];
+                toastQueue.RemoveAt(0);
+                ShowToastNow(t.main, t.sub, t.seconds);
+            }
         }
 
         public void PulseGems()
@@ -87,6 +120,8 @@ namespace PurrTales
             float s = Scale();
             float now = Time.unscaledTime;
 
+            DrawTacticalOverlay(s);
+
             // ---- Gemas y muertes (arriba a la izquierda)
             float x = 8 * s, y = 8 * s;
             float pulse = Mathf.Clamp01(1f - (now - gemPulseAt) / 0.5f);
@@ -102,7 +137,7 @@ namespace PurrTales
             DrawText("MUERTES " + deaths, x, y + 20 * s, s, Dim, PixelTextAlign.Left);
 
             // ---- Ayuda fija
-            DrawText("R REINTENTAR - ESC MAPA", x, Screen.height - 16 * s, s, new Color(Dim.r, Dim.g, Dim.b, 0.6f), PixelTextAlign.Left);
+            DrawText("R REINTENTAR - TAB VISTA - ESC MAPA", x, Screen.height - 16 * s, s, new Color(Dim.r, Dim.g, Dim.b, 0.6f), PixelTextAlign.Left);
 
             // ---- Título de sala
             float ta = Fade(now - titleAt, 0.25f, 1.8f, 0.45f);
@@ -138,6 +173,31 @@ namespace PurrTales
                 DrawText("TIEMPO " + GameProgress.FormatTime(completedTime), Screen.width * 0.5f, cy + 44 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
                 DrawText("MUERTES " + completedDeaths, Screen.width * 0.5f, cy + 58 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
             }
+        }
+
+        /// <summary>Vista táctica: oscurece lo que queda fuera de la sala y muestra la etiqueta.</summary>
+        void DrawTacticalOverlay(float s)
+        {
+            LevelDirector d = LevelDirector.Instance;
+            RoomCamera rc = d != null ? d.roomCamera : null;
+            if (rc == null || !rc.HasRoom) return;
+            float a = rc.TacticalAmount;
+            if (a <= 0.01f) return;
+            Camera cam = rc.Cam;
+            Rect room = rc.CurrentRoomRect;
+            Vector3 bl = cam.WorldToScreenPoint(new Vector3(room.xMin, room.yMin, 0f));
+            Vector3 tr = cam.WorldToScreenPoint(new Vector3(room.xMax, room.yMax, 0f));
+            // IMGUI tiene el origen arriba a la izquierda.
+            float x0 = Mathf.Clamp(bl.x, 0f, Screen.width), x1 = Mathf.Clamp(tr.x, 0f, Screen.width);
+            float y0 = Mathf.Clamp(Screen.height - tr.y, 0f, Screen.height), y1 = Mathf.Clamp(Screen.height - bl.y, 0f, Screen.height);
+            Color old = GUI.color;
+            GUI.color = WithA(Shadow, 0.6f * a);
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, y0), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(0, y1, Screen.width, Screen.height - y1), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(0, y0, x0, y1 - y0), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(x1, y0, Screen.width - x1, y1 - y0), Texture2D.whiteTexture);
+            GUI.color = old;
+            DrawText("VISTA TÁCTICA", Screen.width - 8 * s, 8 * s, s, WithA(Gold, a), PixelTextAlign.Right);
         }
 
         static float Fade(float t, float fadeIn, float hold, float fadeOut)

@@ -5,7 +5,7 @@ LEYENDA (1 carácter = 1 tile de 16 px = 1 unidad)
   ^ v < >  cristal (pinchos): hitbox de medio tile del lado de la base
   ~  ácido (hitbox 85 % del tile)
   =  andamio de madera (one-way: se atraviesa desde abajo)
-  C  checkpoint    G  gema    B  murciélago    S  baba    O  Cascabel Arcano    M  meta
+  C  checkpoint    G  gema    B  murciélago    b  murciélago de práctica    S  baba    O  Cascabel Arcano    M  meta
   .  aire
 Filas de arriba hacia abajo (fila 0 = techo). En el Tilemap con origen abajo-izquierda: y_unity = alto - 1 - fila.
 Entrada/salida: (lado, fila del piso que se pisa).
@@ -313,7 +313,7 @@ Habilidad: Introducción a los portales: azul en el piso, naranja en la pared, s
   5  ##......G...............
   6  ##...#####....##########
   7  ..............##########
-  8  ..............##########
+  8  ...........b..##########
   9  ..............##########
  10  .......O....C.##########
  11  ##PPP###################
@@ -321,6 +321,8 @@ Habilidad: Introducción a los portales: azul en el piso, naranja en la pared, s
  13  ########################
 
   · Al tomar el Cascabel Arcano (O) se activa la pistola y el respawn pasa a C. Nada mata en esta sala.
+  · Murciélago de práctica (b) junto al checkpoint: tocarlo sin dash solo empuja; atravesarlo con dash lo derriba,
+  · recarga el dash y revive a los 1.6 s. Prepara a los murciélagos que sí matan en las salas 13 y 14.
   · Azul en el piso claro de la entrada, naranja en la pared clara alta: al pisar el azul sales disparado
   · hacia la derecha y caes en la plataforma alta; de ahí un salto a la salida.
   · Un experto puede subir con salto + dash: es la sala de respiro, se permite.

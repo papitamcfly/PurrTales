@@ -421,10 +421,13 @@ r.rect(23, 2, 23, 5, ".")
 r.put(7, 10, "O")
 r.put(12, 10, "C")
 r.put(8, 5, "G")
+r.put(11, 8, "b")                           # murciélago de práctica: empuja, no mata
 r.entry = ("L", 11)
 r.exit = ("R", 6)
 r.skill = "Introducción a los portales: azul en el piso, naranja en la pared, salir impulsado"
 r.notes = ["Al tomar el Cascabel Arcano (O) se activa la pistola y el respawn pasa a C. Nada mata en esta sala.",
+           "Murciélago de práctica (b) junto al checkpoint: tocarlo sin dash solo empuja; atravesarlo con dash lo derriba,",
+           "recarga el dash y revive a los 1.6 s. Prepara a los murciélagos que sí matan en las salas 13 y 14.",
            "Azul en el piso claro de la entrada, naranja en la pared clara alta: al pisar el azul sales disparado",
            "hacia la derecha y caes en la plataforma alta; de ahí un salto a la salida.",
            "Un experto puede subir con salto + dash: es la sala de respiro, se permite."]

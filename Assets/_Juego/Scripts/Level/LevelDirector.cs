@@ -40,8 +40,12 @@ namespace PurrTales
         public float enemyShake = 0.1f;
         public float enemyHitStop = 0.05f;
 
+        [Header("Avisos de primer encuentro")]
+        public bool showEncounterHints = true;
+
         RoomZone current;
         readonly HashSet<string> visited = new HashSet<string>();
+        readonly HashSet<string> hintsShown = new HashSet<string>();
         bool hitStopping;
 
         public RoomZone CurrentRoom { get { return current; } }
@@ -116,6 +120,46 @@ namespace PurrTales
             if (motes != null) motes.SetTint(room.ambientColor);
             bool first = visited.Add(room.roomId);
             if (hud != null && (first || instant)) hud.ShowRoomTitle(room);
+            if (first) ShowEncounterHints(room);
+        }
+
+        // ------------------------------------------------------------------ avisos
+
+        void ShowEncounterHints(RoomZone room)
+        {
+            if (!showEncounterHints || hud == null) return;
+            bool practiceBat = false, realBat = false, slime = false;
+            IList<CaveBat> bats = CaveBat.All;
+            for (int i = 0; i < bats.Count; i++)
+            {
+                if (bats[i] == null || !room.Contains(bats[i].transform.position)) continue;
+                if (bats[i].practice) practiceBat = true; else realBat = true;
+            }
+            IList<CaveSlime> slimes = CaveSlime.All;
+            for (int i = 0; i < slimes.Count; i++)
+                if (slimes[i] != null && room.Contains(slimes[i].transform.position)) slime = true;
+
+            if (practiceBat) Hint("bat-practice", "MURCIÉLAGO DE PRÁCTICA", "ATRAVIÉSALO CON DASH: LO DERRIBAS Y RECUPERAS EL DASH", 4.5f);
+            if (realBat)
+            {
+                hintsShown.Add("bat-practice");
+                Hint("bat", "¡CUIDADO, MURCIÉLAGOS!", "TOCARLOS MATA - SOLO ATRAVIÉSALOS CON DASH", 4f);
+            }
+            if (slime) Hint("slime", "BABA DE LAS GRUTAS", "CAE ENCIMA: REBOTAS Y RECUPERAS EL DASH - DE LADO MATA", 4.5f);
+        }
+
+        void Hint(string key, string main, string sub, float seconds)
+        {
+            if (!hintsShown.Add(key)) return;
+            hud.Toast(main, sub, seconds);
+        }
+
+        /// <summary>Lo llama el murciélago de práctica cuando el gato lo toca sin dash.</summary>
+        public void OnPracticeBatBump()
+        {
+            if (roomCamera != null) roomCamera.Shake(0.05f, 0.08f);
+            if (hud != null && hintsShown.Add("bat-bump"))
+                hud.Toast("¡SIN DASH TE LASTIMA!", "ESTE SOLO EMPUJA - LOS DE MÁS ADELANTE MATAN", 3.5f, true);
         }
 
         void Update()
@@ -144,7 +188,12 @@ namespace PurrTales
         public void UnlockPortalGun()
         {
             if (portalGun != null) portalGun.unlocked = true;
-            if (hud != null) hud.Toast("CASCABEL ARCANO", "CLIC IZQ. PORTAL AZUL - CLIC DER. PORTAL NARANJA", 4.5f);
+            if (hud != null)
+            {
+                hud.Toast("CASCABEL ARCANO", "CLIC IZQ. PORTAL AZUL - CLIC DER. PORTAL NARANJA", 4.5f, true);
+                if (roomCamera != null && roomCamera.tacticalEnabled && hintsShown.Add("tactical"))
+                    hud.Toast("VISTA TÁCTICA", "MANTÉN TAB (O R3) PARA VER TODA LA SALA", 4f, false, true);
+            }
         }
 
         /// <summary>Feedback de dash contra un enemigo: congelado cortito + temblor.</summary>

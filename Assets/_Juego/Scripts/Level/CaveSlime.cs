@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PurrTales
@@ -20,6 +21,10 @@ namespace PurrTales
         [Tooltip("Margen para considerar que el jugador viene desde arriba.")]
         public float topTolerance = 0.3f;
 
+        static readonly List<CaveSlime> all = new List<CaveSlime>();
+        /// <summary>Todas las babas activas de la escena.</summary>
+        public static IList<CaveSlime> All { get { return all; } }
+
         bool alive = true;
         float animTimer;
         int frame;
@@ -33,8 +38,8 @@ namespace PurrTales
             if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
-        void OnEnable() { LevelSession.Register(this); }
-        void OnDisable() { LevelSession.Unregister(this); }
+        void OnEnable() { LevelSession.Register(this); all.Add(this); }
+        void OnDisable() { LevelSession.Unregister(this); all.Remove(this); }
 
         void Update()
         {
