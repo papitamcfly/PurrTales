@@ -3,6 +3,7 @@
 from plano import room, feet
 import tas as T
 import sim as S
+from marea import esperar, geiseres_libres
 
 
 def gnd(s):
@@ -32,6 +33,10 @@ def land(s, mx=None, timeout=4.0):
 
 def rising_done(s):
     return s.vy <= 0.5
+
+
+def rebote_hecho(q):
+    return any(isinstance(e, tuple) and e and e[0] == "rebote" for e in q.trace[-120:])
 
 
 # =============================================================================
@@ -509,34 +514,39 @@ r.solution = sol11
 r = room("12", "Cornisa del Viento", "C", "Puzle", 24, 24)
 r.frame(top=2, right=2)
 r.rect(0, 2, 2, 15, "#")                    # muro izquierdo (sobre la entrada)
-r.rect(2, 4, 2, 6, "P")                     # pared clara alta, mira a la derecha
+r.rect(2, 13, 2, 15, "P")                   # pared clara BAJA (justo sobre el pasillo de entrada), mira a la derecha
 r.rect(0, 19, 7, 23, "#")                   # piso de abajo
 r.rect(4, 19, 6, 19, "P")                   # piso claro
 r.rect(8, 21, 11, 23, "~")                  # ácido
 r.rect(8, 23, 11, 23, "#")
+r.rect(9, 20, 10, 22, "#")                  # pilar-trampolín en el foso (el cristal de rebote va encima, ver objetos.py)
 r.rect(12, 9, 21, 23, "#")                  # cornisa alta (10 tiles sobre el piso)
 r.rect(22, 2, 23, 8, ".")
 r.put(1, 18, "C")
 r.entry = ("L", 19)
 r.exit = ("R", 9)
-r.skill = "Lanzamiento suelo → pared alta + dash recargado al salir del portal"
+r.skill = "Lanzamiento suelo → pared baja, caída al foso sobre un cristal de rebote (marea de ácido) y dash recargado hasta la cornisa"
 r.notes = ["La cornisa está 10 tiles arriba: ni salto + dash (≈9) la alcanza y su cara es roca (no se escala).",
-           "Azul en la pared clara alta, naranja en el piso claro. Entras caminando (12 u/s mínimos),",
-           "sales disparado a la derecha desde lo alto y el dash recargado por el portal te deja en la cornisa.",
+           "Azul en la pared clara baja, naranja en el piso claro. Entras caminando (12 u/s mínimos) y sales disparado a la derecha,",
+           "cayendo hacia el foso: en el centro hay un pilar con un CRISTAL DE REBOTE fuerte (22 u/s) que te lanza hacia arriba y recarga el dash;",
+           "dash ↗ en lo alto y a la cornisa. La MAREA DE ÁCIDO del foso sube y baja: hay que esperar en el piso de salida a que baje antes de entrar al portal.",
            "Quedarse corto = ácido."]
 r.time_est = 30
 
 
-def sol12(s, dash_delay=0.1):
+def sol12(s, dash_delay=0.0):
     yield from run_to(s, 7.0, 1)
     yield from T.hold(s, 0, 0, 0.15)
-    yield from T.fire(s, "blue", 3.05, 19.5)
+    yield from T.fire(s, "blue", 3.05, 9.5)
     yield from T.fire(s, "orange", 5.5, 4.95)
+    yield from esperar(s, "12", 1.3)                 # marea: esperar a que el foso esté bajo
     yield from run_to(s, 5.5, -1)
     yield from T.until(s, lambda q: q.teleports > 0, -1, 0, 2)
+    yield from T.until(s, rebote_hecho, 1, 0, 3)     # cae sobre el cristal del pilar
+    yield from T.until(s, rising_done, 1, 0, 3)
     yield from T.wait(s, dash_delay)
-    yield from T.dash(s, 1, 0, 1)
-    yield from T.until(s, gnd, 1, 0, 3)
+    yield from T.dash(s, 1, 1, 1)
+    yield from T.until(s, gnd, 1, 0, 4)
     yield from run_to(s, 25, 1)
 
 
@@ -564,10 +574,12 @@ r.time_est = 30
 
 
 def sol13(s):
+    yield from esperar(s, "13", 1.9, y_max=4.5)       # marea: primer grupo (pilar 1 → pilar 2 seguro)
     yield from jump_at(s, 3.5, 1, 0.15)
     yield from steer(s, 7.5, gnd)
     yield from jump_at(s, 7.5, 1, 0.35)
     yield from steer(s, 11.9, gnd)
+    yield from esperar(s, "13", 1.9, y_max=5.5)       # pilar 2 es de los altos: se espera ahí a que baje el ácido
     yield from jump_at(s, 12.6, 1, 0.15)
     yield from steer(s, 16.5, gnd)
     yield from jump_at(s, 16.5, 1, 0.6)
@@ -629,31 +641,36 @@ r.rect(0, 11, 3, 15, "#")
 r.rect(4, 13, 27, 15, "~")
 r.rect(4, 3, 18, 3, "#")                    # techo bajo con cristal: no hay arco alto
 r.rect(4, 4, 18, 4, "v")
-r.rect(13, 11, 13, 15, "#")                 # pilar de 1 tile con la baba encima
-r.put(13, 10, "S")
-r.rect(20, 8, 27, 15, "#")                  # repisa de salida (checkpoint)
+r.rect(9, 11, 9, 15, "#")                   # pilar-trampolín (cristal de rebote encima, ver objetos.py)
+r.rect(15, 11, 15, 15, "#")                 # pilar de 1 tile con la baba encima
+r.put(15, 10, "S")
+r.rect(22, 8, 27, 15, "#")                  # repisa de salida (checkpoint)
 r.put(24, 7, "C")
 r.put(1, 10, "C")
 r.entry = ("L", 11)
 r.exit = ("R", 8)
-r.skill = "Cadena salto + dash → rebote en baba (recarga) → dash ↗ a la repisa alta"
-r.notes = ["9 tiles hasta el pilar de la baba: salto + dash y caer EXACTO sobre ella (rebota y te devuelve el dash).",
-           "Desde el rebote, dash ↗ a la repisa 3 tiles más alta. Techo de cristal encima: nada de arcos altos.",
+r.skill = "Cadena cristal de rebote → baba (recarga) → dash ↗ sobre la marea de ácido"
+r.notes = ["Del borde al primer pilar hay 5 tiles: se salta al CRISTAL DE REBOTE (↗ suave) y te devuelve el dash.",
+           "Del pilar a la baba hay 6 tiles: caer sobre ella (rebota y recarga) y de ahí dash ↗ a la repisa 3 tiles más alta.",
+           "Sin el cristal no se llega a la baba (11 tiles). Techo de cristal encima: nada de arcos altos.",
+           "MAREA DE ÁCIDO (ciclo): los pilares quedan bajo el ácido cuando sube; hay que esperar en la repisa de entrada.",
            "CHECKPOINT obligatorio sobre la repisa de salida (antes de la sala larga 16)."]
 r.time_est = 25
 
 
-def sol15(s, d1=0.24, d2=0.05, steer_x=13.5):
-    yield from jump_at(s, 3.6, 1, 0.6)
-    yield from T.wait(s, d1)
-    yield from T.dash(s, 1, 0, 1)
-    yield from steer(s, steer_x, lambda q: q.vy > 5 and not q.dashing, 3)
+def sol15(s, hold=0.3, d2=0.1):
+    yield from esperar(s, "15", 2.9, y_max=S_Y15)           # marea: pilares secos durante todo el cruce
+    yield from jump_at(s, 3.8, 1, hold)
+    yield from T.until(s, rebote_hecho, 1, 0, 3)
+    t1 = s.t
+    yield from steer(s, 15.5, lambda q: q.vy > 5 and q.t > t1 + 0.3, 3)
     yield from T.wait(s, d2)
     yield from T.dash(s, 1, 1, 1)
     yield from T.until(s, gnd, 1, 0, 3)
     yield from run_to(s, 29, 1)
 
 
+S_Y15 = 4.6                                  # nivel del ácido (y mundo) bajo el cual los pilares (techo en fila 11) están secos
 r.solution = sol15
 
 r = room("16", "Travesía del Viento", "C", "Híbrido", 72, 18)
@@ -692,14 +709,17 @@ r.time_est = 60
 
 
 def sol16(s):
+    yield from esperar(s, "16", 1.9, y_max=5.7)        # marea: pilares 1-2 (el 2 es seguro)
     yield from jump_at(s, 3.6, 1, 0.2)
     yield from steer(s, 7.8, gnd)
     yield from jump_at(s, 8.6, 1, 0.3)
     yield from steer(s, 12.5, gnd)
+    yield from esperar(s, "16", 1.9, y_max=5.7)        # pilar 2 (alto): esperar ahí
     yield from jump_at(s, 12.6, 1, 0.15)
     yield from steer(s, 16.6, gnd)
     yield from jump_at(s, 17.6, 1, 0.35)
     yield from steer(s, 21.5, gnd)
+    yield from esperar(s, "16", 1.8, y_max=5.7)        # pilar 4 (alto): esperar ahí antes del dash por el cristal
     yield from jump_at(s, 21.6, 1, 0.12)
     yield from T.wait(s, 0.08)
     yield from T.dash(s, 1, 0, 1)
@@ -739,19 +759,22 @@ r.rect(13, 17, 15, 17, "~")
 r.rect(8, 2, 9, 9, "#")                     # roca colgante entre A y B
 r.rect(16, 7, 17, 19, "#")                  # muro de cristal (11 tiles)
 r.rect(16, 6, 17, 6, "^")
-r.rect(18, 17, 27, 19, "#")
+r.rect(18, 17, 27, 19, "#")                 # foso de salida (los cristales de rebote van aquí, ver objetos.py)
+r.rect(24, 12, 27, 16, "#")                 # repisa de salida elevada (top en la fila 12): hay que rebotar para subir
 r.put(1, 6, "C")
 r.entry = ("L", 7)
-r.exit = ("R", 17)
-r.skill = "Piso → piso = impulso VERTICAL puro; en la cima, dash ↗ recargado para pasar el muro de cristal"
+r.exit = ("R", 12)
+r.skill = "Piso → piso = impulso VERTICAL puro; en la cima, dash ↗ para pasar el muro de cristal y caída al foso con dos cristales de rebote que te suben a la salida"
 r.notes = ["El muro de cristal mide 11 tiles: ni salto + dash desde el piso (≈9) ni saltar desde la repisa (la roca colgante",
            "obliga a pasar bajo y=9) lo superan.",
            "Azul en A, naranja en B (se apunta saltando desde el borde de la repisa). Te dejas caer a A (10 tiles):",
-           "sales por B disparado hacia ARRIBA (piso→piso no da avance horizontal) y en la cima, dash ↗ (recargado) por encima del cristal."]
+           "sales por B disparado hacia ARRIBA (piso→piso no da avance horizontal) y en la cima, dash ↗ (recargado) por encima del cristal.",
+           "Del otro lado caes al FOSO de salida: dos CRISTALES DE REBOTE (↗ suave y ↑ fuerte) encadenados te suben a la repisa elevada (fila 12).",
+           "MAREA DE ÁCIDO (ciclo) sobre el primer foso: hay que esperar en la repisa a que baje antes de tirarte al portal."]
 r.time_est = 30
 
 
-def sol17(s, dd=0.0):
+def sol17(s, dd=0.0, sx=21.5):
     yield from run_to(s, 4.4, 1)
     yield from T.hold(s, 0, 0, 0.1)
     yield from T.jump(s, 0, 0.6)
@@ -759,12 +782,15 @@ def sol17(s, dd=0.0):
     yield from T.fire(s, "blue", 6.5, 2.95)
     yield from T.fire(s, "orange", 11.5, 2.95)
     yield from T.until(s, gnd, 0, 0, 2)
+    yield from esperar(s, "17", 1.4)                 # marea: foso libre durante la caída y el impulso
     yield from T.hold(s, 1, 0, 0.12)
     yield from T.until(s, lambda q: q.teleports > 0, 0, 0, 3)
     yield from T.until(s, rising_done, 0, 0, 3)
     yield from T.wait(s, dd)
     yield from T.dash(s, 1, 1, 1)
-    yield from T.until(s, gnd, 1, 0, 3)
+    yield from steer(s, sx, rebote_hecho, 4)        # caer al foso sobre el primer cristal (↗), luego el segundo (↑)
+    yield from T.until(s, lambda q: q.vy < 3, 1, 0, 3)
+    yield from T.until(s, gnd, 1, 0, 4)
     yield from run_to(s, 29, 1)
 
 
@@ -797,6 +823,7 @@ def sol18(s, hop=0.1, dd=0.1, dy=1):
     yield from T.hold(s, 0, 0, 0.15)
     yield from T.fire(s, "blue", 3.5, 4.95)
     yield from T.fire(s, "orange", 19.5, 14.05)
+    yield from esperar(s, "18", 2.7, y_max=5.2)         # marea: los pilares quedan bajo el ácido; se espera en la repisa de entrada
     yield from T.until(s, lambda q: q.teleports > 0, -1, 0, 2)
     yield from steer(s, 19.5, gnd)
     yield from T.hold(s, 0, 0, 0.1)
@@ -848,6 +875,9 @@ def sol19(s):
         yield from T.jump(s, 0, 0.6)
         yield from T.until(s, lambda q: q.vy < 0 and feet(q) > target + 0.2, 0, 0, 2)
         yield from T.until(s, gnd, 0, 0, 2)
+    # géiseres de la sección derecha: se espera en la percha a que los tres chorros estén apagados cuando el vuelo pase sobre ellos
+    yield from esperar(s, "19", 0.1, libre=geiseres_libres("19", [(0, 1.62), (1, 1.74), (2, 1.9)], 0.12))
+    s.marca = s.t
     yield from run_to(s, 6.2, 1)
     yield from T.until(s, lambda q: q.teleports > 0, 0.3, 0, 3)
     yield from T.until(s, gnd, 1, 0, 3)
@@ -886,6 +916,7 @@ def sol20(s, dd=0.0):
     yield from T.fire(s, "orange", 3.95, 4.5)
     yield from T.fire(s, "blue", 15.5, 2.95)
     yield from steer(s, 5.5, lambda q: abs(q.x - 5.5) < 0.15 and abs(q.vx) < 0.3, 3)
+    yield from esperar(s, "20", 1.0)                  # marea: el piso junto al portal azul se inunda; esperar a que baje
     yield from T.dash(s, -1, 0, 0)
     yield from T.until(s, lambda q: q.teleports > 0, 0, 0, 1)
     yield from T.until(s, rising_done, 0, 0, 3)
@@ -921,6 +952,8 @@ def sol21(s, fire_t=0.3):
     yield from run_to(s, 4.4, 1)
     yield from T.hold(s, 0, 0, 0.15)
     yield from T.fire(s, "blue", 12.05, 6.5)
+    # marea + géiseres: esperar a que el ácido esté bajo y a que los chorros estén apagados cuando el arco pase sobre ellos
+    yield from esperar(s, "21", 1.3, y_max=6.0, libre=geiseres_libres("21", [(0, 0.45), (1, 0.8)], 0.1))
     yield from run_to(s, 4.6, 1)
     yield from T.jump(s, 1, 0.6)
     yield from T.wait(s, fire_t)
@@ -976,22 +1009,25 @@ def sol22(s):
     yield from T.wait(s, 0.15)
     yield from T.fire(s, "blue", 3.0, 4.95)
     yield from T.until(s, gnd, 0, 0, 2)
+    yield from esperar(s, "22", 1.3, y_max=4.2, idx=0)  # marea A (1ª mitad): foso libre hasta la cima del mirador
     yield from jump_at(s, 4.5, 1, 0.6)
     yield from climb_out(s, 1, 11, land_x=9.0)
     yield from steer(s, 9.3, lambda q: abs(q.x - 9.3) < 0.15 and abs(q.vx) < 0.3, 2)
     yield from T.fire(s, "orange", 29.0, 15.95)
+    yield from esperar(s, "22", 1.4, y_max=6.5, idx=0)  # en la cima (a salvo) se espera a que baje para tirarse al portal
     yield from run_to(s, 8.2, -1)
     yield from T.jump(s, -1, 0.6)
     yield from steer(s, 3.0, lambda q: q.teleports > 0, 3)
     yield from T.until(s, gnd, 0, 0, 3)
+    yield from esperar(s, "22", 1.4, y_max=7.2, idx=1)  # marea B (2ª mitad): desde el bloque central (a salvo)
     yield from run_to(s, 33.6, 1)
     yield from T.jump(s, 1, 0.3)
-    yield from steer(s, 37.5, gnd)
-    yield from jump_at(s, 37.6, 1, 0.6)
-    yield from climb_out(s, 1, 13, land_x=42.0)
+    yield from steer(s, 37.5, rebote_hecho)            # F1: el cristal de rebote lo lanza hacia arriba
+    yield from steer(s, 41.6, gnd, 3)                  # y se cae sobre F2 (cima húmeda)
     yield from steer(s, 42.3, lambda q: abs(q.x - 42.3) < 0.15 and abs(q.vx) < 0.3, 2)
     yield from T.fire(s, "blue", 56.0, 7.95)
     yield from T.fire(s, "orange", 61.0, 20.05)
+    yield from esperar(s, "22", 1.6, y_max=7.2, idx=1)  # F2 es la repisa segura: esperar a que baje para el último salto
     yield from run_to(s, 42.6, 1)
     yield from T.jump(s, 1, 0.6)
     yield from T.until(s, rising_done, 1)
@@ -1011,6 +1047,7 @@ r.rect(5, 6, 6, 17, "W")                    # chimenea de 4 sobre ácido (se ent
 r.rect(11, 6, 11, 23, "W")
 r.rect(12, 6, 12, 22, "#")                  # cara derecha de roca (no frena la caída)
 r.rect(13, 23, 15, 23, "P")                 # piso claro al fondo del pozo
+r.rect(13, 20, 13, 22, ">")                 # cristales en la pared izquierda del pozo: si no abriste el portal, no te quedas atorado
 r.rect(12, 23, 12, 25, "#")
 r.rect(13, 24, 15, 25, "#")
 r.rect(16, 14, 16, 25, "#")                 # pared del pozo (baja, no tapa la vista)

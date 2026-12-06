@@ -92,6 +92,12 @@ class Room:
                     slimes.append((c + 0.5, self.h - r - 1))
                 elif ch == "G":
                     gems.append((c + 0.5, self.h - r - 0.5))
+        # cristales de rebote (objetos.py): centro de la celda, dirección y velocidad
+        from objetos import OBJETOS
+        bounces = []
+        for o in OBJETOS.get(self.id, []):
+            if o.get("type") == "BounceCrystal":
+                bounces.append((o["x"] + 0.5, self.h - o["y"] - 0.5, S.BOUNCE_DIRS[o.get("dir", "up")], o.get("speed") or S.BOUNCE_SPEED))
         side = self.exit[0] if self.exit else "R"
         room = S.Room(self.physics_rows(), side)
         if self.spawn_override:
@@ -100,7 +106,7 @@ class Room:
             s, f = self.entry
             sx = 0.6 if s == "L" else self.w - 0.6
             sy = self.h - f + S.PH / 2 + 1e-3
-        return S.Sim(room, (sx, sy), bats, slimes, gems)
+        return S.Sim(room, (sx, sy), bats, slimes, gems, bounces)
 
 
 def room(*a, **k):

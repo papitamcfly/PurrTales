@@ -170,6 +170,22 @@ namespace PurrTales.EditorTools
             { N1AcidTexPath, new SliceSpec(16, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel1_Grutas/N1_Slime.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel1_Grutas/N1_Murcielago.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            // Arte nuevo de peligros y enemigos del Nivel 1 (tiras horizontales; cortes <archivo>_<índice>).
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Plataforma_Fragil.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Estalactita.png", new SliceSpec(16, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Arana.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Arana_Hilo.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Cristal_Rompible.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Geiser_Base.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Geiser_Chorro.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Geiser_Tope.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Cristal_Rebote.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Roca_Rodante.png", new SliceSpec(32, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Acido_Alerta.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Murcielago_Ataque.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Proyectil_Baba.png", new SliceSpec(8, 8, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Escarabajo.png", new SliceSpec(16, 16, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
+            { ArtRoot + "/Purr-tales/Nivel1_Grutas/Nuevos/N1_Gusano.png", new SliceSpec(16, 32, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
             { ArtRoot + "/Purr-tales/Nivel1_Grutas/Fondos/N1_Fondo_4_Particulas.png", new SliceSpec(320, 180, WorldPPU, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) },
 
             // ---- Nivel 1: arte animado del nivel jugable (lo usa PurrTalesNivel1Builder) ----

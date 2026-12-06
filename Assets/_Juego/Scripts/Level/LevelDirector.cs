@@ -146,6 +146,13 @@ namespace PurrTales
                 Hint("bat", "¡CUIDADO, MURCIÉLAGOS!", "TOCARLOS MATA - SOLO ATRAVIÉSALOS CON DASH", 4f);
             }
             if (slime) Hint("slime", "BABA DE LAS GRUTAS", "CAE ENCIMA: REBOTAS Y RECUPERAS EL DASH - DE LADO MATA", 4.5f);
+
+            // Peligros nuevos (marea de ácido, estalactitas, arañas...): un aviso por tipo, el primero aún no visto.
+            if (!practiceBat && !realBat && !slime)
+            {
+                string key, title, body;
+                if (HazardRegistry.TryGetHint(room, hintsShown, out key, out title, out body)) Hint(key, title, body, 4.2f);
+            }
         }
 
         void Hint(string key, string main, string sub, float seconds)

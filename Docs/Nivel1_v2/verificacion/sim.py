@@ -50,6 +50,11 @@ GUN_RANGE = 40.0
 PW, PH = 0.70, 0.85
 # ---- Enemigos (diseño propuesto) ----
 BAT_R = 0.45
+# BounceCrystal.cs: caja de disparo 0.9x0.9, enfriamiento 0.25 s, bloqueo horizontal 0.2 s, velocidad 17 u/s por defecto
+BOUNCE_BOX, BOUNCE_CD, BOUNCE_LOCK, BOUNCE_SPEED = 0.9, 0.25, 0.2, 17.0
+BOUNCE_DIRS = {"up": (0.0, 1.0), "upright": (math.sqrt(0.5), math.sqrt(0.5)), "right": (1.0, 0.0),
+               "downright": (math.sqrt(0.5), -math.sqrt(0.5)), "down": (0.0, -1.0), "downleft": (-math.sqrt(0.5), -math.sqrt(0.5)),
+               "left": (-1.0, 0.0), "upleft": (-math.sqrt(0.5), math.sqrt(0.5))}
 SLIME_W, SLIME_H = 0.8, 0.6
 SLIME_BOUNCE = 11.0
 
@@ -93,7 +98,7 @@ class Room:
 
 
 class Sim:
-    def __init__(self, room, spawn, bats=(), slimes=(), gems=()):
+    def __init__(self, room, spawn, bats=(), slimes=(), gems=(), bounces=()):
         self.room = room
         self.x, self.y = spawn  # centro del jugador
         self.vx = self.vy = 0.0
@@ -130,6 +135,8 @@ class Sim:
         self.bats = [list(b) + [True] for b in bats]      # (x, y, vivo)
         self.slimes = [list(s) + [True] for s in slimes]  # (x, y_suelo, vivo)
         self.gems = [list(g) + [False] for g in gems]
+        # cristales de rebote: (cx, cy, (dx, dy), velocidad); [listo_en] se guarda aparte
+        self.bounces = [list(b) + [0.0] for b in bounces]
         self.dead = False
         self.death_reason = ""
         self.exited = False
@@ -529,6 +536,32 @@ class Sim:
         for g in self.gems:
             if not g[2] and x0 <= g[0] <= x1 and y0 - 0.3 <= g[1] <= y1 + 0.3:
                 g[2] = True
+        for b in self.bounces:
+            if self.t < b[4]:
+                continue
+            h = BOUNCE_BOX / 2
+            if x1 < b[0] - h or x0 > b[0] + h or y1 < b[1] - h or y0 > b[1] + h:
+                continue
+            b[4] = self.t + BOUNCE_CD
+            dx, dy = b[2]
+            if self.dashing:                      # CancelDash
+                self.dashing = False
+                self.redirected = False
+                self.gs = BASE_GS
+            self.charges = 1                      # RechargeDash
+            vx, vy = self.vx, self.vy
+            if abs(dx) > 0.01:
+                vx = dx * b[3]
+            if abs(dy) > 0.01:
+                vy = dy * b[3]
+            else:
+                vy = max(vy, 3.5)
+            self.vx, self.vy = vx, vy
+            self.jump_rising = False
+            self.pending_cut = False
+            if abs(dx) > 0.01:
+                self.hlock_until = max(self.hlock_until, self.t + BOUNCE_LOCK)
+            self.trace.append(("rebote", round(self.t, 2), (round(b[0], 1), round(b[1], 1))))
 
     def die(self, why):
         if not self.dead:
