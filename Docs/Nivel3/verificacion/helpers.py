@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""Helpers TAS reutilizables para las soluciones del Nivel 3: La Fortaleza."""
+from plano import feet
+import tas as T
+
+
+def gnd(s):
+    return T.grounded(s)
+
+
+def air(s):
+    return not T.grounded(s)
+
+
+def touching(s):
+    return s.touch_wall and not T.grounded(s)
+
+
+def rising_done(s):
+    return s.vy <= 0.5
+
+
+def run_to(s, x, mx=1, timeout=6.0):
+    if mx > 0:
+        yield from T.until(s, lambda q: q.x >= x, mx, 0, timeout)
+    else:
+        yield from T.until(s, lambda q: q.x <= x, mx, 0, timeout)
+
+
+def jump_at(s, x, mx=1, hold=0.5):
+    yield from run_to(s, x, mx)
+    yield from T.jump(s, mx, hold)
+    yield from T.wait(s, 0.06)
+
+
+def land(s, mx=None, timeout=5.0):
+    yield from T.until(s, gnd, mx, 0, timeout)
+
+
+def steer(s, tx, until_cond, timeout=6.0):
+    t0 = s.t
+    while not until_cond(s):
+        if s.t - t0 > timeout:
+            raise RuntimeError("timeout en steer t=%.2f pos=(%.2f,%.2f)" % (s.t, s.x, s.y))
+        d = tx - s.x
+        s.inp.mx = 0 if abs(d) < 0.12 else (1 if d > 0 else -1)
+        s.inp.my = 0
+        yield
+
+
+def climb(s, first_side, stop, max_kicks=24):
+    side = first_side
+    for _ in range(max_kicks):
+        yield from T.until(s, lambda q: touching(q) or stop(q), side, 0, 3.5)
+        if stop(s):
+            return
+        yield from T.jump(s, -side, 0.6)
+        side = -side
+        yield from T.wait(s, 0.08)
+
+
+def kick_up_single(s, wall_side, stop, max_kicks=16):
+    for _ in range(max_kicks):
+        yield from T.until(s, lambda q: touching(q) or stop(q), wall_side, 0, 3.5)
+        if stop(s):
+            return
+        yield from T.jump(s, -wall_side, 0.6)
+        yield from T.wait(s, 0.16)
+        s.inp.mx = wall_side
+
+
+def wall_bounce(s, wall_side, dash_delay=0.06, hold_t=0.55):
+    """Dash vertical junto a una pared W seguido de jump-cancel para Wall-Bounce."""
+    yield from T.dash(s, 0, 1, wall_side)
+    yield from T.wait(s, dash_delay)
+    yield from T.jump(s, -wall_side, hold_t)
+    yield from T.wait(s, 0.04)
+
+
+def wavedash(s, mx=1, jump_air_t=0.14, hold_t=0.55):
+    """Salto corto → dash diagonal abajo → jump-cancel al tocar suelo (recarga dash)."""
+    yield from T.jump(s, mx, 0.06)
+    yield from T.wait(s, jump_air_t)
+    yield from T.dash(s, mx, -1, mx)
+    yield from T.until(s, lambda q: q.check_ground() or not q.dashing, mx, -1, 0.5)
+    yield from T.jump(s, mx, hold_t)
+    yield from T.wait(s, 0.04)
+
+
+def hyperdash(s, mx=1, hold_t=0.55):
+    """Desde el suelo: dash diagonal abajo + jump-cancel inmediato (25 u/s horizontal)."""
+    yield from T.dash(s, mx, -1, mx)
+    yield from T.jump(s, mx, hold_t)
+    yield from T.wait(s, 0.04)
+
+
+def wait_conduit_off(s, cid, margin=0.06, timeout=6.0):
+    """Espera a que el conducto de energía `cid` permanezca apagado durante toda la ventana [t, t+margin]."""
+    def safe(q):
+        c = q.conduits[cid]
+        for k in (0.0, 0.25, 0.5, 0.75, 1.0):
+            if c.is_active(q.t + margin * k):
+                return False
+        return True
+    yield from T.until(s, safe, 0, 0, timeout)
