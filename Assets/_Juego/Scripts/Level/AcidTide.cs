@@ -63,6 +63,10 @@ namespace PurrTales
         public SpriteRenderer bodyRenderer;
         [Tooltip("Brillo que aparece sobre la superficie durante el aviso.")]
         public SpriteRenderer glow;
+        [Tooltip("Tramos por columnas (x, ancho, base, techo) en mundo: el ácido solo se dibuja en el aire de la fosa, nunca encima del terreno.")]
+        public Vector4[] runs;
+        public SpriteRenderer[] runTops;
+        public SpriteRenderer[] runBodies;
         public Sprite[] surfaceFrames;
         public Sprite[] bodyFrames;
         [Tooltip("N1_Acido_Alerta (si falta se usan los cuadros normales con el brillo).")]
@@ -78,7 +82,7 @@ namespace PurrTales
         [Header("Cuerpo limpio")]
         [Tooltip("Dibuja el cuerpo de la marea como un volumen translúcido en degradado (se ve el fondo a través) en vez de "
                  + "repetir el tile de ácido en toda la altura, que tapaba la sala con un patrón pesado.")]
-        public bool gradientBody = true;
+        public bool gradientBody = false;
         [Range(0f, 1f)] public float bodyOpacity = 0.78f;
 
         [Header("Aviso")]
@@ -258,7 +262,42 @@ namespace PurrTales
             Sprite topSprite = HazardUtil.Loop(top0, animTimer, topDur);
             Sprite bodySprite = HazardUtil.Loop(bodyFrames, animTimer, frameDuration);
 
-            if (surfaceRenderer != null)
+            if (runs != null && runs.Length > 0 && runTops != null && runBodies != null)
+            {
+                // Tramos por columna con los mismos tiles del ácido original: la marea sube pareja y no tapa pilares.
+                for (int i = 0; i < runs.Length && i < runTops.Length && i < runBodies.Length; i++)
+                {
+                    Vector4 rn = runs[i];
+                    float x = rn.x, w = rn.y, bottom = rn.z, ceil = rn.w;
+                    float s = Mathf.Min(surfPx, ceil);
+                    float h = s - bottom;
+                    SpriteRenderer rt = runTops[i], rb = runBodies[i];
+                    bool on = visible && h > 0.01f;
+                    if (rt != null)
+                    {
+                        rt.enabled = on;
+                        if (on)
+                        {
+                            float th = Mathf.Min(1f, h);
+                            HazardUtil.SetTiled(rt, topSprite != null ? topSprite : rt.sprite, new Vector2(w, th));
+                            rt.transform.position = new Vector3(x + w * 0.5f, s - th * 0.5f, transform.position.z);
+                        }
+                    }
+                    if (rb != null)
+                    {
+                        float bh = h - 1f;
+                        rb.enabled = on && bh > 0.01f;
+                        if (rb.enabled)
+                        {
+                            HazardUtil.SetTiled(rb, bodySprite != null ? bodySprite : rb.sprite, new Vector2(w, bh));
+                            rb.transform.position = new Vector3(x + w * 0.5f, bottom + bh * 0.5f, transform.position.z);
+                        }
+                    }
+                }
+                if (surfaceRenderer != null) surfaceRenderer.enabled = false;
+                if (bodyRenderer != null) bodyRenderer.enabled = false;
+            }
+            else if (surfaceRenderer != null)
             {
                 surfaceRenderer.enabled = visible;
                 if (visible)
@@ -267,7 +306,7 @@ namespace PurrTales
                     surfaceRenderer.transform.position = new Vector3(transform.position.x + width * 0.5f, surfPx - 0.5f, transform.position.z);
                 }
             }
-            if (bodyRenderer != null)
+            if (bodyRenderer != null && (runs == null || runs.Length == 0))
             {
                 float bodyTop = surfPx - 1f;
                 float h = bodyTop - floor;

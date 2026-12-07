@@ -12,16 +12,16 @@ namespace PurrTales.EditorTools
     /// Integra una sola vez los peligros y enemigos nuevos del Nivel 1: configura y corta los sprites de
     /// Art/Purr-tales/Nivel1_Grutas/Nuevos y reconstruye la escena Nivel1_Grutas con los objetos del JSON.
     /// Deja el resultado (y cualquier error) en Logs/PurrTales_Integracion_Nivel1.txt.
-    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel1_Peligros_v4.txt o usa el menú
+    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel1_Peligros_v5.txt o usa el menú
     /// "Purr-tales / Construir Nivel 1 (Grutas)".
     /// v4: farol de entrada en la sala 16, pisotón de la baba y marea de ácido translúcida.
     /// </summary>
     [InitializeOnLoad]
     static class PurrTalesNivel1PeligrosAutoSetup
     {
-        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel1_Peligros_v4.txt";
+        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel1_Peligros_v5.txt";
         const string ReportPath = "Logs/PurrTales_Integracion_Nivel1.txt";
-        const string SessionKey = "PurrTales.Nivel1Peligros.v4.Attempted";
+        const string SessionKey = "PurrTales.Nivel1Peligros.v5.Attempted";
 
         static readonly StringBuilder log = new StringBuilder();
 

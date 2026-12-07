@@ -252,16 +252,48 @@ namespace PurrTales.EditorTools
             tide.chaseDelay = D(o.delay, 0.5f);
             tide.clock.activeRect = CellRect(r, o.trigger, roomRect);
 
-            SpriteRenderer body = NewSprite(c, go.transform, "Cuerpo", c.art.acidBody[0], Vector3.zero, -3);   // detrás del terreno: los pilares quedan delante de la marea;
-            SpriteRenderer top = NewSprite(c, go.transform, "Superficie", c.art.acidTop[0], Vector3.zero, -2);
-            body.drawMode = SpriteDrawMode.Tiled; body.tileMode = SpriteTileMode.Continuous; body.size = new Vector2(width, 1f);
-            top.drawMode = SpriteDrawMode.Tiled; top.tileMode = SpriteTileMode.Continuous; top.size = new Vector2(width, 1f);
-            body.enabled = false;
-            top.enabled = false;
-            SpriteRenderer glow = NewSprite(c, go.transform, "Brillo_Alerta", c.art.glow, Vector3.zero, -4);
-            Color gc = AcidGlow; gc.a = 0f;
-            glow.color = gc;
-            glow.enabled = false;
+            // Mismos tiles y orden que el ácido estático (15): la marea lo cubre exacto en reposo y sube pareja.
+            // Se divide en tramos por columna para dibujar solo en el aire de la fosa (los pilares y paredes quedan delante).
+            tide.hideAtLow = false;
+            int floorRow = Mathf.RoundToInt(bottomRow);
+            int colStart = Mathf.RoundToInt(o.x), colCount = Mathf.RoundToInt(width);
+            var runList = new List<Vector4>();
+            int runFrom = -1; int runBase = 0, runTop = 0;
+            for (int col = colStart; col <= colStart + colCount; col++)
+            {
+                int airBottom = -1, airTop = -1;
+                if (col < colStart + colCount)
+                {
+                    int rr = floorRow - 1;
+                    while (rr >= 0 && TideSolid(r, col, rr)) rr--;
+                    if (rr >= 0)
+                    {
+                        int tt = rr;
+                        while (tt - 1 >= 0 && !TideSolid(r, col, tt - 1)) tt--;
+                        airBottom = rr; airTop = tt;
+                    }
+                }
+                bool same = runFrom >= 0 && airBottom == runBase && airTop == runTop;
+                if (!same)
+                {
+                    if (runFrom >= 0 && runBase >= 0)
+                        runList.Add(new Vector4(r.originX + runFrom, col - runFrom, r.originTop - (runBase + 1), r.originTop - runTop));
+                    runFrom = col; runBase = airBottom; runTop = airTop;
+                }
+            }
+            var tops = new SpriteRenderer[runList.Count];
+            var bodies = new SpriteRenderer[runList.Count];
+            for (int i = 0; i < runList.Count; i++)
+            {
+                SpriteRenderer rb = NewSprite(c, go.transform, "Cuerpo_" + i, c.art.acidBody[0], Vector3.zero, 16);
+                SpriteRenderer rt = NewSprite(c, go.transform, "Superficie_" + i, c.art.acidTop[0], Vector3.zero, 17);
+                rb.drawMode = SpriteDrawMode.Tiled; rb.tileMode = SpriteTileMode.Continuous; rb.size = new Vector2(runList[i].y, 1f);
+                rt.drawMode = SpriteDrawMode.Tiled; rt.tileMode = SpriteTileMode.Continuous; rt.size = new Vector2(runList[i].y, 1f);
+                bodies[i] = rb; tops[i] = rt;
+            }
+            tide.runs = runList.ToArray();
+            tide.runTops = tops;
+            tide.runBodies = bodies;
 
             var bubbleRoot = new GameObject("Burbujas").transform;
             bubbleRoot.SetParent(go.transform, false);
@@ -269,7 +301,7 @@ namespace PurrTales.EditorTools
             var anims = new RandomOneShotAnim[count];
             for (int i = 0; i < count; i++)
             {
-                SpriteRenderer b = NewSprite(c, bubbleRoot, "Burbuja", c.art.bubbles[0], new Vector3((i + 0.5f) * width / count, 0.9f, 0f), -1);
+                SpriteRenderer b = NewSprite(c, bubbleRoot, "Burbuja", c.art.bubbles[0], new Vector3((i + 0.5f) * width / count, 0.9f, 0f), 18);
                 var anim = b.gameObject.AddComponent<RandomOneShotAnim>();
                 anim.frames = c.art.bubbles;
                 anim.frameDuration = 0.09f;
@@ -278,14 +310,21 @@ namespace PurrTales.EditorTools
                 anims[i] = anim;
             }
 
-            tide.surfaceRenderer = top;
-            tide.bodyRenderer = body;
-            tide.glow = glow;
+            tide.surfaceRenderer = null;
+            tide.bodyRenderer = null;
+            tide.glow = null;                 // sin rectángulo de brillo: el aviso son las burbujas y el temblor
             tide.surfaceFrames = c.art.acidTop;
             tide.bodyFrames = c.art.acidBody;
-            tide.warnFrames = n.acidWarn;
+            tide.warnFrames = null;           // textura original del ácido también durante el aviso
             tide.bubbleRoot = bubbleRoot;
             tide.bubbles = anims;
+        }
+
+        /// <summary>Celda que corta la marea: terreno, pared, superficie de portal, madera o cristales.</summary>
+        static bool TideSolid(RoomData r, int col, int row)
+        {
+            if (row < 0 || row >= r.rows.Length || col < 0 || col >= r.rows[row].Length) return true;
+            return "#WP=^v<>".IndexOf(r.rows[row][col]) >= 0;
         }
 
         static void MakeCrumbling(Ctx c, Transform parent, RoomData r, ObjData o)

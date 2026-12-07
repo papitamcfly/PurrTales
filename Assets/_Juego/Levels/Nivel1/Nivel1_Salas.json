@@ -743,11 +743,6 @@
      "speed": 13
     },
     {
-     "type": "Slime",
-     "x": 15,
-     "y": 10
-    },
-    {
      "type": "AcidTide",
      "mode": "cycle",
      "x": 4,

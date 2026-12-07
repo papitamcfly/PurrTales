@@ -127,6 +127,8 @@ namespace PurrTales.EditorTools
             public LevelData data;
             public Dictionary<Vector2Int, char> map = new Dictionary<Vector2Int, char>();
             public HashSet<Vector2Int> outside = new HashSet<Vector2Int>();
+            public HashSet<Vector2Int> fill = new HashSet<Vector2Int>();    // roca solo visual alrededor de las salas (vista táctica)
+            public HashSet<Vector2Int> abyss = new HashSet<Vector2Int>();   // oscuridad bajo los fosos (sin colisión)
             public int ground, wall, portal, hazard, oneWay;
             public Tilemap terrain, walls, portals, wood, spikes, acid, decorBack, decorFront;
             public Transform levelRoot, entities, fx, hazards, roomsRoot;
@@ -194,7 +196,9 @@ namespace PurrTales.EditorTools
 
                 EditorUtility.DisplayProgressBar("Purr-tales · Nivel 1", "Pintando tilemaps...", 0.4f);
                 CreateGrid(ctx);
+                ComputeExterior(ctx);
                 PaintTiles(ctx);
+                PaintExterior(ctx);
                 BuildColliders(ctx);
 
                 EditorUtility.DisplayProgressBar("Purr-tales · Nivel 1", "Colisiones y peligros...", 0.55f);
@@ -486,7 +490,7 @@ namespace PurrTales.EditorTools
         {
             char ch;
             if (c.map.TryGetValue(p, out ch)) return ch;
-            return c.outside.Contains(p) ? '#' : '.';
+            return c.outside.Contains(p) || c.fill.Contains(p) ? '#' : '.';
         }
 
         static bool SolidAt(Ctx c, int x, int y)
@@ -617,6 +621,53 @@ namespace PurrTales.EditorTools
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             return go.transform;
+        }
+
+        // ------------------------------------------------------------------ relleno exterior (vista táctica)
+
+        const int FillSide = 26, FillUp = 16, FillDown = 18;
+
+        /// <summary>
+        /// Calcula el relleno solo visual que rodea cada sala para que la vista táctica (TAB) nunca muestre el fondo vacío:
+        /// roca maciza a los lados y arriba, y oscuridad bajo los fosos. No genera colisiones: caer a un foso sigue matando.
+        /// </summary>
+        static void ComputeExterior(Ctx c)
+        {
+            c.fill.Clear();
+            c.abyss.Clear();
+            foreach (RoomData r in c.data.rooms)
+            {
+                int bottom = r.originTop - r.height;
+                for (int x = r.originX - 2; x < r.originX + r.width + 2; x++)
+                    for (int y = bottom - FillDown; y < bottom; y++)
+                    {
+                        var p = new Vector2Int(x, y);
+                        if (!c.map.ContainsKey(p) && !c.outside.Contains(p)) c.abyss.Add(p);
+                    }
+            }
+            foreach (RoomData r in c.data.rooms)
+            {
+                int bottom = r.originTop - r.height;
+                for (int x = r.originX - FillSide; x < r.originX + r.width + FillSide; x++)
+                    for (int y = bottom - FillDown; y < r.originTop + FillUp; y++)
+                    {
+                        var p = new Vector2Int(x, y);
+                        if (c.map.ContainsKey(p) || c.outside.Contains(p) || c.abyss.Contains(p)) continue;
+                        c.fill.Add(p);
+                    }
+            }
+        }
+
+        static void PaintExterior(Ctx c)
+        {
+            if (c.fill.Count == 0 && c.abyss.Count == 0) return;
+            int idx;
+            TileBase solid = c.art.rock[c.art.rockByMask.TryGetValue(255, out idx) ? idx : 0];
+            Tilemap fillMap = NewTilemap(c, "Relleno_Exterior", 0, 0);
+            foreach (Vector2Int p in c.fill) fillMap.SetTile(new Vector3Int(p.x, p.y, 0), c.art.rock[RockIndex(c, p)]);
+            Tilemap abyssMap = NewTilemap(c, "Relleno_Abismo", 0, -1);
+            abyssMap.color = new Color(0.16f, 0.12f, 0.22f, 1f);
+            foreach (Vector2Int p in c.abyss) abyssMap.SetTile(new Vector3Int(p.x, p.y, 0), solid);
         }
 
         static void PaintTiles(Ctx c)
