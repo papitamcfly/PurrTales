@@ -51,6 +51,7 @@ namespace PurrTales
             if (body == null || body.GetComponent<PlayerDeathHandler>() == null) return;
             taken = true;
             takenAt = Time.time;
+            GameAudio.Play("bell_pickup");
             if (LevelDirector.Instance != null)
             {
                 LevelDirector.Instance.UnlockPortalGun();

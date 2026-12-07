@@ -44,7 +44,10 @@ namespace PurrTales
         {
             if (!PlayerInRoom()) return;           // solo responde a los dashes dentro de su sala
             float comp = Vector2.Dot(d, axis);
-            if (Mathf.Abs(comp) > 0.3f) target = Mathf.Clamp(target + (comp > 0f ? 1f : -1f) * stepTiles, 0f, length);
+            if (Mathf.Abs(comp) <= 0.3f) return;
+            float next = Mathf.Clamp(target + (comp > 0f ? 1f : -1f) * stepTiles, 0f, length);
+            if (next != target) GameAudio.PlayAt("echo_slide", a + axis * s);
+            target = next;
         }
 
         protected override Vector2 Step(float t, bool riding, float dt)

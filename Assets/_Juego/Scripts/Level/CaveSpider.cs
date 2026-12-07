@@ -125,6 +125,7 @@ namespace PurrTales
             phaseTime = 0f;
             if (next == Phase.Telegraph && onTelegraph != null) onTelegraph.Invoke();
             if (next == Phase.Drop && onDrop != null) onDrop.Invoke();
+            if (next == Phase.Drop) GameAudio.PlayAt("spider_drop", transform.position);
         }
 
         void UpdateAmbush(float dt)
@@ -247,6 +248,7 @@ namespace PurrTales
             col.enabled = false;
             defeatTime = Time.time;
             if (onDefeated != null) onDefeated.Invoke();
+            GameAudio.PlayAt("spider_defeat", transform.position + new Vector3(0f, -length, 0f));
         }
 
         public void ResetForRespawn()

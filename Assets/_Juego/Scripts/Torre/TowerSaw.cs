@@ -25,6 +25,13 @@ namespace PurrTales
         {
             Vector2 q = Pos;
             transform.position = new Vector3(q.x, q.y, transform.position.z);
+            // zumbido de la sierra: se oye a menos de 8 tiles y más fuerte de cerca
+            Vector2 cat;
+            if (PlayerInRoom() && HazardUtil.TryPlayerPosition(out cat))
+            {
+                float k = 1f - Vector2.Distance(cat, q) / 8f;
+                if (k > 0f) GameAudio.RequestLoop("saw_loop", k * k * 0.8f);
+            }
             SetFrame(sprite, Frame(spinFrames, 20f));
             if (sparks != null)
             {

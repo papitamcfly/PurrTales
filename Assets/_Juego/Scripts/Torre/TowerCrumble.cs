@@ -23,13 +23,13 @@ namespace PurrTales
             switch (state)
             {
                 case State.Solid:
-                    if (StandingOn()) { state = State.Shake; t0 = now; }
+                    if (StandingOn()) { state = State.Shake; t0 = now; GameAudio.PlayAt("crumble_crack", rect.center); }
                     break;
                 case State.Shake:
-                    if (now - t0 >= S.crumbleShake) { state = State.Gone; t0 = now; SetSolid(false); }
+                    if (now - t0 >= S.crumbleShake) { state = State.Gone; t0 = now; SetSolid(false); GameAudio.PlayAt("crumble_break", rect.center); }
                     break;
                 case State.Gone:
-                    if (now - t0 >= S.crumbleGone && !PlayerOverlaps(0f)) { state = State.Solid; SetSolid(true); }
+                    if (now - t0 >= S.crumbleGone && !PlayerOverlaps(0f)) { state = State.Solid; SetSolid(true); GameAudio.PlayAt("crumble_restore", rect.center); }
                     break;
             }
         }

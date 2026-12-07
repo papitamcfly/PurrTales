@@ -16,7 +16,12 @@ namespace PurrTales
             if (fast) passing = true;
             else if (!overlapping && !PlayerOverlaps(0.6f)) passing = false;
             SetSolid(!passing);
+            bool crossing = passing && overlapping;
+            if (crossing && !wasCrossing) GameAudio.Play("veil_pass");
+            wasCrossing = crossing;
         }
+
+        bool wasCrossing;
 
         void Update()
         {

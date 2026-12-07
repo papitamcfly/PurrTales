@@ -23,7 +23,11 @@ namespace PurrTales
         {
             if (!ready)
             {
-                if (Time.time - takenAt >= S.orbRespawn) ready = true;
+                if (Time.time - takenAt >= S.orbRespawn)
+                {
+                    ready = true;
+                    if (PlayerInRoom()) GameAudio.PlayAt("orb_restore", home);
+                }
                 return;
             }
             TowerPlayer p = TowerPlayer.Instance;
@@ -33,6 +37,7 @@ namespace PurrTales
             p.dash.GiveCharges(charges);
             ready = false;
             takenAt = Time.time;
+            GameAudio.PlayAt("orb_break", home);
         }
 
         void Update()

@@ -86,6 +86,7 @@ namespace PurrTales
             col.enabled = false;
             shatterTime = Time.time;
             if (onShatter != null) onShatter.Invoke();
+            GameAudio.PlayAt("crystal_break", transform.position);
             HazardUtil.DashRefill(player, transform.position);
         }
 

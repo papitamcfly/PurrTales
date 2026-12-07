@@ -76,6 +76,7 @@ namespace PurrTales
             toastSub = sub;
             toastAt = Time.unscaledTime;
             toastDuration = seconds;
+            GameAudio.Play("toast", 0.7f);
         }
 
         void Update()

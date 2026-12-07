@@ -20,6 +20,7 @@ namespace PurrTales
             if (p.body.linearVelocity.y > 0.5f) return;
             if (!Overlaps(b, new Rect(cell.x + 0.1f, cell.y, 0.8f, 0.5f))) return;
             last = Time.time;
+            GameAudio.PlayAt("spring", cell + new Vector2(0.5f, 0.25f));
             if (p.dash != null)
             {
                 if (p.dash.IsDashing) p.dash.CancelDash();

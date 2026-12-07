@@ -27,6 +27,7 @@ namespace PurrTales
             taken = true;
             takenAt = Time.time;
             TowerLevel.CollectBSideBell(bellId);
+            GameAudio.Play("bell_pickup");
             int total = TowerLevel.Instance != null ? TowerLevel.Instance.totalBSideBells : 6;
             TowerLevel.Toast("CASCABEL DE CARA B", TowerLevel.BSideBells + " / " + total, 3.5f);
             HazardUtil.Shake(0.05f, 0.1f);

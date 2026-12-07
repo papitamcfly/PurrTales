@@ -95,6 +95,7 @@ namespace PurrTales
             if (splashing) return;
             splashing = true;
             splashStart = Time.time;
+            GameAudio.PlayAt("slime_splash", transform.position, 0.8f);
             velocity = Vector2.zero;
         }
 

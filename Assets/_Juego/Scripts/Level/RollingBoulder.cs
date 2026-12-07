@@ -80,6 +80,7 @@ namespace PurrTales
             {
                 case BoulderState.Rumble:
                     if (onRumble != null) onRumble.Invoke();
+                    GameAudio.PlayAt("boulder_rumble", transform.position);
                     break;
                 case BoulderState.Rolling:
                     vx = 0f;
@@ -90,6 +91,7 @@ namespace PurrTales
                 case BoulderState.Shattering:
                     HazardUtil.Shake(0.1f, 0.2f);
                     if (onShatter != null) onShatter.Invoke();
+                    GameAudio.PlayAt("boulder_break", transform.position);
                     break;
                 case BoulderState.Gone:
                     if (spriteRenderer != null) spriteRenderer.enabled = false;

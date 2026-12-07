@@ -106,6 +106,7 @@ namespace PurrTales
             {
                 case StalactiteState.Shaking:
                     if (onShake != null) onShake.Invoke();
+                    GameAudio.PlayAt("stalactite_shake", transform.position);
                     break;
                 case StalactiteState.Falling:
                     fallSpeed = 0f;
@@ -119,6 +120,7 @@ namespace PurrTales
                 case StalactiteState.Shattering:
                     HazardUtil.Shake(0.05f, 0.1f);
                     if (onShatter != null) onShatter.Invoke();
+                    GameAudio.PlayAt("stalactite_break", transform.position);
                     break;
                 case StalactiteState.Gone:
                     if (spriteRenderer != null) spriteRenderer.enabled = false;

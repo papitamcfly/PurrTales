@@ -24,7 +24,7 @@ namespace PurrTales
             switch (state)
             {
                 case State.Idle:
-                    if (riding) { state = State.Arm; t0 = t; }
+                    if (riding) { state = State.Arm; t0 = t; GameAudio.PlayAt("gear_start", p); }
                     break;
                 case State.Arm:
                     if (t - t0 >= S.gearDelay) { state = State.Go; t0 = t; }

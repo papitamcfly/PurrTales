@@ -357,6 +357,7 @@ namespace PurrTales
         {
             if (Time.time < bumpCooldownUntil) return;
             bumpCooldownUntil = Time.time + 0.35f;
+            GameAudio.Play("bat_bump");
             flashUntil = Time.time + 0.35f;
             Vector2 away = (Vector2)body.position - (Vector2)transform.position;
             float side = Mathf.Abs(away.x) < 0.05f ? 1f : Mathf.Sign(away.x);
@@ -372,6 +373,7 @@ namespace PurrTales
             alive = false;
             col.enabled = false;
             defeatTime = Time.time;
+            GameAudio.PlayAt("bat_defeat", transform.position);
         }
 
         public void ResetForRespawn()

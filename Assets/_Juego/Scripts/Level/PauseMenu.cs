@@ -130,7 +130,11 @@ namespace PurrTales
                 }
                 else if (Mathf.Abs(y) < 0.3f) stickHeld = false;
             }
-            if (dir != 0) selected = (selected + dir + ItemCount) % ItemCount;
+            if (dir != 0)
+            {
+                selected = (selected + dir + ItemCount) % ItemCount;
+                GameAudio.Play("ui_move");
+            }
 
             if (selected == WarpItem && CanWarp)
             {
@@ -152,18 +156,23 @@ namespace PurrTales
                     }
                     else if (Mathf.Abs(x) < 0.3f) stickHeldX = false;
                 }
-                if (dx != 0) StepWarp(dx);
+                if (dx != 0) { StepWarp(dx); GameAudio.Play("ui_move"); }
             }
 
             bool confirm = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) ||
                            (gp != null && gp.buttonSouth.wasPressedThisFrame);
-            if (confirm && Time.unscaledTime - pausedAt > 0.1f) Choose(selected);
+            if (confirm && Time.unscaledTime - pausedAt > 0.1f)
+            {
+                if (selected != 0) GameAudio.Play("ui_confirm");
+                Choose(selected);
+            }
         }
 
         void Pause()
         {
             Paused = true;
             pausedAt = Time.unscaledTime;
+            GameAudio.Play("pause_open");
             selected = 0;
             warpIndex = -1;
             Time.timeScale = 0f;
@@ -173,6 +182,7 @@ namespace PurrTales
 
         void Resume()
         {
+            if (Paused && isActiveAndEnabled) GameAudio.Play("pause_close");
             Paused = false;
             Time.timeScale = 1f;
             PlayerDeathHandler p = hud != null ? hud.player : null;

@@ -157,6 +157,7 @@ namespace PurrTales
                 col.enabled = false;
                 defeatTime = Time.time;
                 if (onDefeated != null) onDefeated.Invoke();
+                GameAudio.PlayAt("beetle_defeat", transform.position);
                 HazardUtil.DashRefill(player, transform.position);
             }
             else

@@ -16,9 +16,14 @@ namespace PurrTales
         public Vector2 BladePos { get; private set; }
         float angle;
 
+        float lastAngle;
+
         void FixedUpdate()
         {
             Compute();
+            // zumbido cuando la hoja pasa por abajo (lo más rápido del vaivén)
+            if (Mathf.Sign(angle) != Mathf.Sign(lastAngle) && PlayerInRoom()) GameAudio.PlayAt("pendulum_swish", BladePos);
+            lastAngle = angle;
             PlayerDeathHandler p = HazardUtil.LivePlayer;
             if (p != null && HazardUtil.CircleHitsPlayer(BladePos, radius)) p.Die();
         }
