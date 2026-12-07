@@ -27,20 +27,20 @@ r.legacy = "24"
 r.frame(top=2)
 r.rect(0, 16, 39, 18, "#")
 r.rect(9, 6, 11, 15, "#")                    # almena 1: 10 tiles
-r.rect(9, 14, 9, 15, "W")                    # con un pie de enredadera (2 tiles)
+r.rect(9, 6, 9, 15, "W")                     # enredadera por toda la cara: se puede trepar a patadas
 r.rect(20, 5, 22, 15, "#")                   # almena 2: 11 tiles
-r.rect(20, 14, 20, 15, "W")
+r.rect(20, 5, 20, 15, "W")
 r.rect(31, 5, 39, 15, "#")                   # muralla de salida: 11 tiles
-r.rect(31, 14, 31, 15, "W")
+r.rect(31, 5, 31, 15, "W")
 r.put(1, 15, "C")
 r.entry = ("L", 16)
 r.exit = ("R", 5)
-r.skill = "Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash"
+r.skill = "Trepar almenas a patadas por la enredadera; el wall bounce (dash ↑ + salto pegado al muro) es el atajo rápido"
 r.new = ["Wall bounce (técnica)"]
 r.notes = ["Aviso de primer encuentro: PEGADO AL MURO, DASH ↑ Y SALTA: REBOTAS ALTÍSIMO Y RECUPERAS EL DASH.",
-           "Tres almenas de piedra lisa con solo un pie de enredadera (2 tiles) abajo. Toda la sala cabe en pantalla.",
-           "Salto + dash o salto de muro + dash llegan ~9-10 tiles: se quedan cortos de cada cima (10-11 tiles).",
-           "Wall bounce desde la enredadera (+4.6) y el dash que devuelve (+6) pasan por encima.",
+           "Tres almenas con enredadera en toda la cara izquierda: se trepan a patadas (soltar y regresar), sin técnica.",
+           "Antes solo tenían 2 tiles de enredadera y exigían el wall bounce: en el juego resultaba imposible.",
+           "El wall bounce desde la enredadera sigue siendo la ruta rápida (ruta técnica).",
            "Piso seguro entre almenas: caer no mata, se vuelve a intentar."]
 r.time_est = 15
 
@@ -69,7 +69,25 @@ def almena(s, wall_x, land_x):
     yield from settle(s, land_x, 1)
 
 
+def trepa(s, wall_x, top_feet, land_x):
+    """Ruta normal: trepar la almena a patadas por la enredadera y subirse arriba."""
+    yield from settle(s, wall_x - 2.2, 2)
+    yield from T.jump(s, 1, 0.6)
+    yield from kick_to(s, 1, top_feet - 4.0)
+    yield from T.jump(s, 1, 0.6)
+    yield from steer(s, land_x, gnd, 2)
+    yield from settle(s, land_x, 1)
+
+
 def sol32(s):
+    yield from trepa(s, 9.0, 13, 10.5)
+    yield from trepa(s, 20.0, 14, 21.5)
+    yield from trepa(s, 31.0, 14, 33.0)
+    s.inp.mx = 1
+    yield from T.wait(s, 1.5)
+
+
+def fast32(s):
     yield from almena(s, 9.0, 10.5)
     yield from almena(s, 20.0, 21.5)
     yield from almena(s, 31.0, 33.0)
@@ -77,6 +95,7 @@ def sol32(s):
 
 
 r.solution = sol32
+r.fast = fast32
 
 # -----------------------------------------------------------------------------
 r = room("33", "Ventanal del Norte", "E", "Agilidad", 32, 24)

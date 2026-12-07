@@ -26,8 +26,26 @@ namespace PurrTales.EditorTools
         static PurrTalesNivel3AutoSetup()
         {
             if (Application.isBatchMode) return;
+            EditorApplication.delayCall += RepairSheets;
             if (File.Exists(MarkerPath) && File.Exists(PurrTalesNivel3Builder.ScenePath)) return;
             EditorApplication.delayCall += TryRun;
+        }
+
+        /// <summary>
+        /// Revisa en cada carga que las hojas del jefe (forma verdadera) y del final (Hechicero) estén recortadas
+        /// en cuadrícula a 16 px por unidad y sin filtro. Si Unity las importó con su configuración por defecto,
+        /// las vuelve a recortar; los cuadros conservan sus nombres (_0, _1...), así que la escena no se reconstruye.
+        /// </summary>
+        static void RepairSheets()
+        {
+            if (Application.isBatchMode) return;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                if (!EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.delayCall += RepairSheets;
+                return;
+            }
+            try { PurrTalesNivel3Builder.ConfigureArt(); }
+            catch (Exception e) { Debug.LogWarning("[PurrTales] No se pudieron revisar las hojas del Nivel 3: " + e.Message); }
         }
 
         static void TryRun()
