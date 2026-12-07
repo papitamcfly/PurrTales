@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Exporta las 40 salas del Nivel 3: La Fortaleza al formato JSON con coordenadas 2D (originX, originTop)
+Exporta las 20 salas del Nivel 3: La Fortaleza (v2) al formato JSON con coordenadas 2D (originX, originTop)
 y metadatos de orbes, conductos y fases del jefe, listo para construir Nivel3_Fortaleza.unity en Fase 2.
 NOTA: En la Fase 1 (planos) escribe únicamente dentro de Docs/Nivel3/ sin modificar Assets/.
 """

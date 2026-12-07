@@ -8,17 +8,18 @@ Leyenda:
   W  muro escalable (Wall: wall-slide / wall-jump / wall-bounce)
   P  superficie arcana universal (PortalSurface)
   =  plataforma one-way de fortaleza (se atraviesa desde abajo; sello anti-bucle en entradas B)
+  D  plataforma que se desmorona (N2_Plataforma_Desmorona: tiembla 0.50 s, colapsa, reaparece 2.50 s)
   ~  lava arcana (N3_Lava_Arcana, letal al contacto)
   ^ v < >  pinchos de hierro (Hazard, hitbox de medio tile del lado de la base)
   K  cráneo flotante (N3_Craneo_Flotante: tocar sin dash mata, dash lo destruye y recarga dash)
   O  orbe oscuro (N3_Orbe_Oscuro: peligro móvil letal incluso durante dash)
   E  conducto de energía (N3_Conducto_Energia: haz letal fijo o pulsante por ciclo)
-  V  villano / Jefe Final (Sala 39, 3 fases)
-  H  hechicera (cautiva en Sala 39, liberada en Sala 40)
-  G  gema coleccionable (10 en total: 2 por zona A–E, 100% verificadas)
+  V  villano / Jefe Final (Sala 19, 3 fases)
+  H  hechicera (cautiva en Sala 19, liberada en Sala 20)
+  G  gema coleccionable (10 en total en Salas 01–18, 100% verificadas)
   C  checkpoint / farol de respawn
   @  inicio del nivel (Sala 01)
-  M  meta final (Sala 40)
+  M  meta final (Sala 20)
   .  aire
 """
 import sim as S
@@ -26,11 +27,9 @@ import sim as S
 ROOMS = []
 ZONES = {
     "A": "Puente de Obsidiana",
-    "B": "Conductos del Abismo",
-    "C": "Torreón Interior",
-    "D": "Galería de la Inercia",
-    "E": "El Crisol Arcano",
-    "F": "Salón del Trono y Rescate",
+    "B": "Torreón de Conductos",
+    "C": "Crisol de la Inercia",
+    "D": "Bastión del Villano y Rescate",
 }
 
 
@@ -137,7 +136,7 @@ class Room:
     def physics_rows(self):
         out = []
         for row in self.g:
-            out.append("".join(c if c in "#WP=^v<>~" else "." for c in row))
+            out.append("".join(c if c in "#WP=D^v<>~" else "." for c in row))
         return out
 
     def make_sim(self):

@@ -1,1229 +1,110 @@
 [
  {
   "id": "01",
-  "nombre": "Portón de Obsidiana",
+  "nombre": "Calzada de Obsidiana",
   "zona": "A",
   "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Portales + Lava",
-  "ancho": 26,
-  "alto": 16,
+  "tipo": "Wavedash + Cráneos + Wall-Bounce + Portal",
+  "ancho": 48,
+  "alto": 20,
   "originX": 0,
   "originTop": 0,
   "entrada": [
    "L",
-   13
+   17
   ],
   "salida": [
    "R",
-   13
+   17
   ],
-  "habilidad": "Portales activos desde el inicio: saltar sobre lava arcana y cruzar el portón de obsidiana",
+  "habilidad": "Arranque intenso: Wavedash + 3 Cráneos K → losa D + Wall-Bounce → caída portal sobre portón → Orbe O + 2 Cráneos K",
   "notas": [
-   "Presenta la lava arcana (`~`) bajo el puente y exige portales desde la primera sala.",
-   "Sube al mirador `=`, abre naranja en la bóveda derecha y azul en el suelo izquierdo, y cae para cruzar."
+   "Inicio sin tutoriales: ejecuta un Wavedash en la pista inicial y encadena `K1`–`K3` sobre lava hasta la losa que se desmorona (`D`).",
+   "Sube al andamio `=` y realiza un Wall-Bounce en el muro `W` del portón para alcanzar el mirador alto (`fila 7`).",
+   "Abre azul en el pozo (`x=29.5`) y naranja en la bóveda derecha (`x=37`), lánzate al pozo y remata con `K4`–`K5` esquivando el Orbe `O`.",
+   "**GEMA #1 (desvío experto):** desde el mirador alto, salta a la losa `D` izquierda, haz dash `↖` por la gema sobre los pinchos y vuelve al mirador."
   ],
-  "tiempo_s": 15,
+  "tiempo_s": 42,
   "checkpoints": 0,
-  "gema": false,
-  "orbes": [],
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 37,
+    "r0": 15,
+    "c1": 37,
+    "r1": 8,
+    "speed": 3.6,
+    "phase": 0.4
+   }
+  ],
   "conductos": [],
   "boss_fases": [],
   "filas": [
-   "##########################",
-   "##########################",
-   ".................PPP......",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "...........^^^^...........",
-   ".......===.####...........",
-   "...........####...........",
-   ".@.........####...........",
-   "###PPP#....####....#######",
-   "#######~~~~####~~~~#######",
-   "#######~~~~####~~~~#######"
+   "################################################",
+   "################################################",
+   "...................................PPPP.........",
+   "................................................",
+   "................................................",
+   "...................G............................",
+   "...............................^^...............",
+   ".........................=====.##...............",
+   "................^^^^.DDD.......W#...............",
+   "................####...........W#...............",
+   "...............................W#...............",
+   "...............................W#...............",
+   ".................K........====.W#......K........",
+   "...............................W#...............",
+   "............K.........K........##.........K.....",
+   ".........................DDD...##....O..........",
+   ".@.............................##...............",
+   "########....................PPP##...........####",
+   "########~~~~~~~~~~~~~~~~~~~~###~~~~~~~~~~~~~####",
+   "########~~~~~~~~~~~~~~~~~~~~###~~~~~~~~~~~~~####"
   ],
   "verificada": {
-   "t": 3.1,
+   "t": 8.72,
    "teleports": 1,
-   "craneos_destruidos": 0,
+   "craneos_destruidos": 5,
    "boss_golpes": 0
   }
  },
  {
   "id": "02",
-  "nombre": "Puente en Llamas",
+  "nombre": "Viaducto de los Cráneos",
   "zona": "A",
   "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Wavedash + Lava",
-  "ancho": 30,
-  "alto": 16,
-  "originX": 26,
-  "originTop": 0,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Wavedash / Hyperdash y dash aéreo a máxima velocidad sobre fosos de lava arcana",
-  "notas": [
-   "Dos tramos amplios sobre lava (6 y 8 tiles) diseñados para encadenar Wavedash o salto + dash.",
-   "La plataforma `=` ofrece margen visual si el jugador llega un poco bajo al segundo salto."
-  ],
-  "tiempo_s": 14,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##############################",
-   "##############################",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "...................===........",
-   "..............................",
-   ".C............................",
-   "######......####........######",
-   "######~~~~~~####~~~~~~~~######",
-   "######~~~~~~####~~~~~~~~######"
-  ],
-  "verificada": {
-   "t": 1.76,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "03",
-  "nombre": "Cráneos del Puente",
-  "zona": "A",
-  "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Cráneos (K)",
-  "ancho": 30,
-  "alto": 16,
-  "originX": 56,
-  "originTop": 0,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Introducción al Cráneo Flotante (K): atravesarlo con dash lo destruye y recarga el dash en el aire",
-  "notas": [
-   "Cráneo 1 enseña la recarga de dash sobre un foso corto; Cráneos 2 y 3 piden encadenar dos dashes seguidos.",
-   "Gema #1: tras destruir Cráneo 2 con dash, usa la recarga para dashear hacia arriba (↑) a la gema y cae con dash a Cráneo 3."
-  ],
-  "tiempo_s": 18,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##############################",
-   "##############################",
-   "..............................",
-   "..............................",
-   "..............................",
-   "...................G..........",
-   "..............................",
-   "..............................",
-   "..............................",
-   "...................K..........",
-   ".........K............K.......",
-   "..............................",
-   ".C...........###..............",
-   "#####........###.........#####",
-   "#####~~~~~~~~###~~~~~~~~~#####",
-   "#####~~~~~~~~###~~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 2.46,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "04",
-  "nombre": "Cañón de Obsidiana",
-  "zona": "A",
-  "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Fling Horizontal + K",
-  "ancho": 32,
-  "alto": 16,
-  "originX": 86,
-  "originTop": 0,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Fling horizontal por portales combinado con cadena de cráneos flotantes sobre un lago de lava",
-  "notas": [
-   "Abre azul en la losa del suelo (x=8) y naranja en el muro superior izquierdo (x=1, mirando a la derecha).",
-   "Salta alto hacia el portal azul para salir disparado en horizontal y encadena los 3 cráneos flotantes."
-  ],
-  "tiempo_s": 20,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "################################",
-   "################################",
-   "##..............................",
-   "##..............................",
-   "##..............................",
-   "#P..............................",
-   "#P..............................",
-   "#P..............................",
-   "#P..............................",
-   "#..........K....................",
-   ".................K.....K........",
-   "................................",
-   ".C..............................",
-   "######.PPP.................#####",
-   "######~###~~~~~~~~~~~~~~~~~#####",
-   "######~###~~~~~~~~~~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 3.76,
-   "teleports": 1,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "05",
-  "nombre": "Arcos de Magma",
-  "zona": "A",
-  "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Velocidad + Portal + K",
-  "ancho": 32,
-  "alto": 16,
-  "originX": 118,
-  "originTop": 0,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Ritmo continuo: dash por cráneo, portal a través de un arco alto y salida lanzada a otro cráneo",
-  "notas": [
-   "Atraviesa el primer cráneo con dash para aterrizar en la isla central con superficie portal `P`.",
-   "Apunta a la bóveda derecha `P` por encima del dintel con pinchos, abre azul en la isla y salta al portal."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "################################",
-   "################################",
-   "......................PPP.......",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "..................^^............",
-   ".........K........##....K.......",
-   "..................##............",
-   ".C...........#PPP.##............",
-   "#####........####.##.......#####",
-   "#####~~~~~~~~####~##~~~~~~~#####",
-   "#####~~~~~~~~####~##~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 2.24,
-   "teleports": 1,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "06",
-  "nombre": "Bastión del Puente",
-  "zona": "A",
-  "zona_nombre": "Puente de Obsidiana",
-  "tipo": "Mixta en L (L→T)",
-  "ancho": 26,
-  "alto": 18,
-  "originX": 150,
-  "originTop": 2,
-  "entrada": [
-   "L",
-   15
-  ],
-  "salida": [
-   "T",
-   18
-  ],
-  "habilidad": "Primera sala mixta en L: sprint horizontal sobre lava con cráneos + giro vertical con wall-jumps",
-  "notas": [
-   "Cierra la Zona A girando el recorrido de horizontal a vertical (`L→T`) hacia los Conductos del Abismo.",
-   "Gema #2: desde la plataforma intermedia (fila 11), salta y dashea a la izquierda hacia el balcón `=` (col 6, fila 5) y vuelve al pozo."
-  ],
-  "tiempo_s": 24,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "#################....#####",
-   "#################....#####",
-   "...............W......W.##",
-   "...............W......W.##",
-   "...............W......W.##",
-   "......G........W......W.##",
-   "...............W..====W.##",
-   "....=====......W......W.##",
-   "...............W......W.##",
-   "......................W.##",
-   "......................W.##",
-   ".....======.....====..W.##",
-   "........K...K.........W.##",
-   "......................W.##",
-   ".C....................W.##",
-   "#####...........##########",
-   "#####~~~~~~~~~~~##########",
-   "#####~~~~~~~~~~~##########"
-  ],
-  "verificada": {
-   "t": 5.08,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "07",
-  "nombre": "Pozo de Energía",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Intro Conducto (E)",
-  "ancho": 24,
+  "tipo": "Cadena de 5 Cráneos + 2 Conductos + Portal",
+  "ancho": 54,
   "alto": 20,
-  "originX": 156,
-  "originTop": 22,
+  "originX": 48,
+  "originTop": 0,
   "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
    "L",
-   15
-  ],
-  "habilidad": "Introducción al Conducto de Energía (E): leer el ciclo ON/OFF (1.20s / 1.40s) al subir y girar a la izquierda",
-  "notas": [
-   "Entrada vertical `B:12` sellada con `=` anti-bucle; el jugador aterriza seguro y observa los haces de energía.",
-   "Los dos conductos `E` (3 tiles de ancho c/u) pulsan en contrafase: espera la ventana OFF para saltar y cruzar a la izquierda."
-  ],
-  "tiempo_s": 20,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      11,
-      16
-     ],
-     [
-      12,
-      16
-     ],
-     [
-      13,
-      16
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   },
-   {
-    "celdas": [
-     [
-      6,
-      13
-     ],
-     [
-      7,
-      13
-     ],
-     [
-      8,
-      13
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 1.3
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "########################",
-   "########################",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....=====...........##",
-   "......................##",
-   "......................##",
-   "......EEE.............##",
-   "..........======......##",
-   "######................##",
-   "######.....EEE........##",
-   "######........C.......##",
-   "###########....#########",
-   "###########====#########"
-  ],
-  "verificada": {
-   "t": 4.02,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "08",
-  "nombre": "Galería de Conductos",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Velocidad + Conductos (E)",
-  "ancho": 30,
-  "alto": 16,
-  "originX": 126,
-  "originTop": 20,
-  "entrada": [
-   "R",
-   13
+   17
   ],
   "salida": [
-   "L",
-   13
-  ],
-  "habilidad": "Carrera hacia la izquierda sincronizando saltos y dashes con los ciclos de 3 conductos de energía",
-  "notas": [
-   "Tres conductos de 3 tiles alternan su fase sobre el río de lava; puedes esperar el pulso o pasar por debajo usando el cráneo `K`."
-  ],
-  "tiempo_s": 20,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      21,
-      9
-     ],
-     [
-      22,
-      9
-     ],
-     [
-      23,
-      9
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   },
-   {
-    "celdas": [
-     [
-      14,
-      9
-     ],
-     [
-      15,
-      9
-     ],
-     [
-      16,
-      9
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 1.3
-   },
-   {
-    "celdas": [
-     [
-      6,
-      9
-     ],
-     [
-      7,
-      9
-     ],
-     [
-      8,
-      9
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "##############################",
-   "##############################",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "..............................",
-   "......EEE.....EEE....EEE......",
-   "..............................",
-   "...............K..............",
-   "..........###.....###.......C.",
-   "#####.....###.....###....#####",
-   "#####~~~~~###~~~~~###~~~~#####",
-   "#####~~~~~###~~~~~###~~~~#####"
-  ],
-  "verificada": {
-   "t": 4.68,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "09",
-  "nombre": "Orbes del Abismo",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Intro Orbe Oscuro (O)",
-  "ancho": 28,
-  "alto": 16,
-  "originX": 98,
-  "originTop": 20,
-  "entrada": [
    "R",
-   13
+   17
   ],
-  "salida": [
-   "L",
-   13
-  ],
-  "habilidad": "Introducción al Orbe Oscuro (O): proyectil móvil letal incluso durante el dash; leer ventanas de paso",
+  "habilidad": "44 tiles de lava: cadena de 5 Cráneos K bajo Conducto E1 → escalada sorteando E2 → portal + Orbe O + K6 + D2",
   "notas": [
-   "Los Orbes Oscuros (`O`) NO pueden destruirse con dash: esquívalos leyendo su patrulla vertical/horizontal.",
-   "Gema #3: sube a la plataforma alta `=` central (fila 7), esquiva el orbe superior y salta hacia la salida izquierda."
+   "Puente colapsado sobre 44 tiles de lava arcana: la única forma de cruzar el primer tramo es encadenar 5 Cráneos (`K1`–`K5`) atravesando `E1` en fase OFF.",
+   "Sube al mirador alto esquivando el Conducto `E2`, abre portales sobre el bastión central y remata con `K6` + losa `D2` sorteando el Orbe."
   ],
-  "tiempo_s": 22,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 20,
-    "r0": 10,
-    "c1": 20,
-    "r1": 6,
-    "speed": 4.0,
-    "phase": 0.0
-   },
-   {
-    "c0": 9,
-    "r0": 10,
-    "c1": 9,
-    "r1": 6,
-    "speed": 4.0,
-    "phase": 1.0
-   },
-   {
-    "c0": 13,
-    "r0": 4,
-    "c1": 18,
-    "r1": 4,
-    "speed": 3.5,
-    "phase": 0.5
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "############################",
-   "############################",
-   "............................",
-   "............................",
-   ".............O..............",
-   "...............G............",
-   "............................",
-   "..............====..........",
-   "............................",
-   "............................",
-   ".........O..........O.......",
-   "............................",
-   "..............####........C.",
-   "#####.........####.....#####",
-   "#####~~~~~~~~~####~~~~~#####",
-   "#####~~~~~~~~~####~~~~~#####"
-  ],
-  "verificada": {
-   "t": 3.1,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "10",
-  "nombre": "Cámara de Compuertas",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Mixta en L (R→T)",
-  "ancho": 26,
-  "alto": 22,
-  "originX": 72,
-  "originTop": 26,
-  "entrada": [
-   "R",
-   19
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Transición R→T: sortear orbe y lava, abrir portales para subir al tiro central y cruzar el conducto superior",
-  "notas": [
-   "Combina orbe oscuro en la entrada con ascenso por portales/wall-jump y un conducto pulsante bajo el vano `T:12`."
-  ],
-  "tiempo_s": 25,
+  "tiempo_s": 48,
   "checkpoints": 1,
   "gema": false,
   "orbes": [
    {
-    "c0": 17,
-    "r0": 17,
-    "c1": 17,
-    "r1": 13,
-    "speed": 3.5,
-    "phase": 0.0
+    "c0": 44,
+    "r0": 15,
+    "c1": 44,
+    "r1": 8,
+    "speed": 3.8,
+    "phase": 0.2
    }
   ],
   "conductos": [
-   {
-    "celdas": [
-     [
-      11,
-      5
-     ],
-     [
-      12,
-      5
-     ],
-     [
-      13,
-      5
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "###########....###########",
-   "###########....###########",
-   "##.......W......W.......##",
-   "##.......W......W.......##",
-   "##.......W......W.......##",
-   "##W......W.EEE.........P##",
-   "##W......W.............P##",
-   "##W......W.............P##",
-   "##W......W======.......P##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##......................##",
-   "##........======........##",
-   "##........................",
-   "##........................",
-   "##...............O........",
-   "##......................C.",
-   "###PPP#...#PPP......######",
-   "#######~~~####~~~~~~######",
-   "#######~~~####~~~~~~######"
-  ],
-  "verificada": {
-   "t": 4.52,
-   "teleports": 1,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "11",
-  "nombre": "Chimenea Eléctrica",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Vertical + Conductos (E) + K",
-  "ancho": 24,
-  "alto": 20,
-  "originX": 72,
-  "originTop": 46,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "L",
-   16
-  ],
-  "habilidad": "Ascenso corto entre conductos alternados + caída controlada y dash por cráneo hacia la salida izquierda",
-  "notas": [
-   "El jugador sube desde `B:12`, sortea el conducto bajo hacia la repisa central y gira a la izquierda atravesando `K`."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      11,
-      16
-     ],
-     [
-      12,
-      16
-     ],
-     [
-      13,
-      16
-     ]
-    ],
-    "on_s": 1.1,
-    "off_s": 1.5,
-    "fase_s": 0.0
-   },
-   {
-    "celdas": [
-     [
-      11,
-      8
-     ],
-     [
-      12,
-      8
-     ],
-     [
-      13,
-      8
-     ]
-    ],
-    "on_s": 1.1,
-    "off_s": 1.5,
-    "fase_s": 1.3
-   },
-   {
-    "celdas": [
-     [
-      5,
-      14
-     ],
-     [
-      6,
-      14
-     ],
-     [
-      7,
-      14
-     ]
-    ],
-    "on_s": 1.1,
-    "off_s": 1.5,
-    "fase_s": 0.6
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "########################",
-   "########################",
-   "##.......W......W.....##",
-   "##.......W......W.....##",
-   "##.......W......W.....##",
-   "##.......W......W.....##",
-   "##.......W.=====W.....##",
-   "##.......W......W.....##",
-   "##.......W.EEE..W.....##",
-   "##.......W......W.....##",
-   "##..............W.....##",
-   "##..............W.....##",
-   ".......K........W.....##",
-   "..........======W.....##",
-   ".....EEE........W.....##",
-   "................W.....##",
-   "#####......EEE..W.....##",
-   "#####.........C.W.....##",
-   "###########....#########",
-   "###########====#########"
-  ],
-  "verificada": {
-   "t": 4.1,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "12",
-  "nombre": "Corredor del Vacío",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Velocidad + O + E + K",
-  "ancho": 32,
-  "alto": 16,
-  "originX": 40,
-  "originTop": 43,
-  "entrada": [
-   "R",
-   13
-  ],
-  "salida": [
-   "L",
-   13
-  ],
-  "habilidad": "Combinación de alta velocidad hacia la izquierda: cráneos flotantes, orbe oscuro vertical y conducto pulsante",
-  "notas": [
-   "Combina todas las mecánicas de Zona B en un sprint fluido hacia la izquierda.",
-   "Gema #4: desde la isla central, salta + dash vertical (↑) hacia el balcón `=` (fila 6) para recoger la gema."
-  ],
-  "tiempo_s": 24,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 20,
-    "r0": 11,
-    "c1": 20,
-    "r1": 6,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      12,
-      7
-     ],
-     [
-      13,
-      7
-     ],
-     [
-      14,
-      7
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "################################",
-   "################################",
-   "................................",
-   "................................",
-   ".................G..............",
-   "................................",
-   "................===.............",
-   "............EEE.................",
-   "................................",
-   ".......K...K....................",
-   ".......................K........",
-   "....................O...........",
-   "...............####...........C.",
-   "#####..........####........#####",
-   "#####~~~~~~~~~~####~~~~~~~~#####",
-   "#####~~~~~~~~~~####~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 3.24,
-   "teleports": 0,
-   "craneos_destruidos": 3,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "13",
-  "nombre": "Compuerta del Torreón",
-  "zona": "B",
-  "zona_nombre": "Conductos del Abismo",
-  "tipo": "Mixta (R→T) + C",
-  "ancho": 26,
-  "alto": 18,
-  "originX": 14,
-  "originTop": 45,
-  "entrada": [
-   "R",
-   15
-  ],
-  "salida": [
-   "T",
-   10
-  ],
-  "habilidad": "Cierre de Zona B: cruzar el foso custodiado por un orbe y escalar el pórtico hacia el Torreón Interior",
-  "notas": [
-   "Marca la entrada a Zona C con un segundo checkpoint al pie del tiro vertical `T:10`."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 2,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 17,
-    "r0": 13,
-    "c1": 17,
-    "r1": 9,
-    "speed": 3.5,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      8,
-      7
-     ],
-     [
-      9,
-      7
-     ],
-     [
-      10,
-      7
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.5
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "#########....#############",
-   "#########....#############",
-   "##....W......W............",
-   "##....W......W............",
-   "##....W......W............",
-   "##....W......W............",
-   "##....W======W............",
-   "##....W.EEE..W............",
-   "##....W......W............",
-   "##....W......W............",
-   "##....W......W............",
-   "##....W======W............",
-   "##........................",
-   "##...............O........",
-   "##..C...................C.",
-   "#############........#####",
-   "#############~~~~~~~~#####",
-   "#############~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 7.96,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "14",
-  "nombre": "Base del Torreón",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Wall-Jump + Wall-Bounce",
-  "ancho": 24,
-  "alto": 24,
-  "originX": 12,
-  "originTop": 69,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Ascenso vertical técnico: combinar wall-jumps entre muros W y dashes a través de cráneos flotantes",
-  "notas": [
-   "Abre el Torreón Interior (Zona C): chimenea vertical de 24 tiles con muros escalables `W` y cráneos `K` en eje vertical."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W.======W.....##",
-   "##......W.......W.....##",
-   "##......W...K...W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W======.W.....##",
-   "##......W.......W.....##",
-   "##......W...K...W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##......W=======W.....##",
-   "##......W.......W.....##",
-   "##......W.......W.....##",
-   "##....................##",
-   "##............C.......##",
-   "###########....#########",
-   "###########====#########"
-  ],
-  "verificada": {
-   "t": 3.38,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "15",
-  "nombre": "Escalera de Cráneos",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Cadena de Cráneos Vertical",
-  "ancho": 24,
-  "alto": 24,
-  "originX": 12,
-  "originTop": 93,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Zig-zag vertical encadenando saltos y dashes diagonales a través de cráneos flotantes",
-  "notas": [
-   "Los cráneos flotantes actúan como escalones aéreos diagonales entre repisas alternadas.",
-   "Gema #5: desde la repisa media derecha (fila 12), sube por el muro derecho `W` al balcón superior `=` (col 16, fila 5) y salta a la izquierda."
-  ],
-  "tiempo_s": 25,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##....W.........G.W...##",
-   "##....W...........W...##",
-   "##....W=======.===W...##",
-   "##....W...........W...##",
-   "##....W....K......W...##",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##....W.......====W...##",
-   "##....W...........W...##",
-   "##....W.....K.....W...##",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##....W====.......W...##",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##....W...........W...##",
-   "##............C.......##",
-   "###########....#########",
-   "###########====#########"
-  ],
-  "verificada": {
-   "t": 4.2,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "16",
-  "nombre": "Bóveda de Portales",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Portales Verticales (Tab)",
-  "ancho": 26,
-  "alto": 26,
-  "originX": 12,
-  "originTop": 119,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   14
-  ],
-  "habilidad": "Sala alta de 26 tiles (Vista Táctica Tab): usar la caída en el foso de portales para salir catapultado a la bóveda superior",
-  "notas": [
-   "Usa Vista Táctica (`Tab`) para visualizar los dos muros `P` superiores desde la base.",
-   "Abre azul en el suelo izquierdo (`x=5`) y naranja en el muro superior derecho (`x=23, y=18`); salta al portal azul para catapultarte arriba."
-  ],
-  "tiempo_s": 28,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 13,
-    "r0": 13,
-    "c1": 19,
-    "r1": 13,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "#############....#########",
-   "#############....#########",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##.....................P##",
-   "##.....................P##",
-   "##.........=======.....P##",
-   "##.....................P##",
-   "##......................##",
-   "##P.....................##",
-   "##P.....................##",
-   "##P..........O..........##",
-   "##P.....................##",
-   "##......................##",
-   "##.........======.......##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##............C.........##",
-   "####PPP####....####PPP####",
-   "###########====###########"
-  ],
-  "verificada": {
-   "t": 3.38,
-   "teleports": 1,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "17",
-  "nombre": "Mirador del Torreón",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Mixta (B→R) + E + W",
-  "ancho": 26,
-  "alto": 22,
-  "originX": 14,
-  "originTop": 141,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "R",
-   12
-  ],
-  "habilidad": "Ascenso entre conductos pulsantes + giro hacia el anexo este del torreón",
-  "notas": [
-   "Rompe la fatiga vertical abriendo un mirador hacia la derecha (`B→R`) con dos conductos `E` en contrafase."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      10,
-      17
-     ],
-     [
-      11,
-      17
-     ],
-     [
-      12,
-      17
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   },
    {
     "celdas": [
      [
@@ -1231,420 +112,189 @@
       11
      ],
      [
-      18,
-      11
+      17,
+      12
      ],
      [
-      19,
-      11
+      17,
+      13
      ]
     ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 1.3
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "##########################",
-   "##########################",
-   "##.....W........W.......##",
-   "##.....W........W.......##",
-   "##.....W........W.......##",
-   "##.....W........W.......##",
-   "##.....W........W.......##",
-   "##.....W........W.......##",
-   "##.....W..................",
-   "##.....W..................",
-   "##.....W========..........",
-   "##.....W.........EEE......",
-   "##.....W........W...######",
-   "##.....W........W...######",
-   "##.....W........W...######",
-   "##.....W========W...######",
-   "##.....W........W...######",
-   "##.....W..EEE...W...######",
-   "##..................######",
-   "##............C.....######",
-   "###########....###########",
-   "###########====###########"
-  ],
-  "verificada": {
-   "t": 6.54,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "18",
-  "nombre": "Anexo de los Orbes",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Mixta (L→T) + O + K",
-  "ancho": 28,
-  "alto": 20,
-  "originX": 40,
-  "originTop": 141,
-  "entrada": [
-   "L",
-   12
-  ],
-  "salida": [
-   "T",
-   18
-  ],
-  "habilidad": "Cruce horizontal sobre lava con cráneo + orbe oscuro, seguido de wall-bounce vertical hacia la aguja",
-  "notas": [
-   "Conecta el mirador con la Aguja de la Inercia (`L→T`).",
-   "Gema #6: desde el cráneo `K` o la plataforma alta `=` (fila 7), dashea a la izquierda hacia el balcón `=` (col 7, fila 5) y regresa."
-  ],
-  "tiempo_s": 24,
-  "checkpoints": 1,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 12,
-    "r0": 11,
-    "c1": 12,
-    "r1": 6,
-    "speed": 3.8,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "#################....#######",
-   "#################....#######",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   ".......G......W.......W...##",
-   "..............W=======W...##",
-   "......====....W.......W...##",
-   ".........K............W...##",
-   "......................W...##",
-   ".C..........O.........W...##",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####~~~~~~~~~~~~~~~~~~~~~##",
-   "#####~~~~~~~~~~~~~~~~~~~~~##"
-  ],
-  "verificada": {
-   "t": 4.12,
-   "teleports": 0,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "19",
-  "nombre": "Aguja de la Inercia",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Vertical Avanzado (26t)",
-  "ancho": 24,
-  "alto": 26,
-  "originX": 46,
-  "originTop": 167,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Tiro vertical de 26 tiles: conducto inferior, cadena de cráneos diagonales y lectura del orbe en la salida superior",
-  "notas": [
-   "Sala insignia del Torreón Interior: ascenso fluido combinando `E`, `W`, `K` y un orbe `O` custodiando el vano `T:12`."
-  ],
-  "tiempo_s": 28,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 9,
-    "r0": 4,
-    "c1": 15,
-    "r1": 4,
-    "speed": 3.5,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
+    "on_s": 1.0,
+    "off_s": 1.6,
+    "fase_s": 0.6
+   },
    {
     "celdas": [
      [
-      11,
-      21
+      35,
+      8
      ],
      [
-      12,
-      21
+      36,
+      8
      ],
      [
-      13,
-      21
+      37,
+      8
      ]
     ],
-    "on_s": 1.1,
-    "off_s": 1.5,
+    "on_s": 1.0,
+    "off_s": 1.4,
     "fase_s": 0.0
    }
   ],
   "boss_fases": [],
   "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W.O.......W....##",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W========.W....##",
-   "##.....W.........W....##",
-   "##.....W..K......W....##",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W...======W....##",
-   "##.....W.........W....##",
-   "##.....W......K..W....##",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W.........W....##",
-   "##.....W======...W....##",
-   "##.....W.........W....##",
-   "##.....W...EEE...W....##",
-   "##.....W.........W....##",
-   "##............C.......##",
-   "###########....#########",
-   "###########====#########"
+   "######################################################",
+   "######################################################",
+   "...........................................PPPP.......",
+   "......................................................",
+   "......................................................",
+   "......................................................",
+   "...................................====.^^............",
+   "........................................##............",
+   "...................................EEE..##............",
+   "........................................##............",
+   "................................===.....##............",
+   ".................E......................##............",
+   "..............K..E.....K................##....K.......",
+   ".................E.K........K......===..##............",
+   "..........K.............................##............",
+   "................................DDD.....##..O...DD....",
+   ".C......................................##............",
+   "######..............................PPP.##........####",
+   "######~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~~~~~####",
+   "######~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~~~~~####"
   ],
   "verificada": {
-   "t": 5.58,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "20",
-  "nombre": "Corona del Torreón",
-  "zona": "C",
-  "zona_nombre": "Torreón Interior",
-  "tipo": "Cima + Transición (B→R)",
-  "ancho": 26,
-  "alto": 22,
-  "originX": 46,
-  "originTop": 189,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "R",
-   14
-  ],
-  "habilidad": "Cierre de Zona C: portal rápido hacia la galería aérea y respiro con checkpoint antes de Zona D",
-  "notas": [
-   "Corona el Torreón Interior a 189 tiles sobre el puente inicial; lanza al jugador hacia la Galería de la Inercia."
-  ],
-  "tiempo_s": 18,
-  "checkpoints": 2,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##########################",
-   "##########################",
-   "##..............###.....##",
-   "##..............###.....##",
-   "##..............PPP.....##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##........................",
-   "##........................",
-   "##........................",
-   "##....................C...",
-   "##................########",
-   "##......=========.########",
-   "##................########",
-   "##................########",
-   "##................########",
-   "##............C...########",
-   "####PPP####....###########",
-   "###########====###########"
-  ],
-  "verificada": {
-   "t": 2.9,
+   "t": 9.26,
    "teleports": 1,
-   "craneos_destruidos": 0,
+   "craneos_destruidos": 6,
    "boss_golpes": 0
   }
  },
  {
-  "id": "21",
-  "nombre": "Pista de Obsidiana",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Velocidad · Hyperdash + K",
-  "ancho": 34,
-  "alto": 16,
-  "originX": 72,
-  "originTop": 188,
+  "id": "03",
+  "nombre": "Foso del Impulso",
+  "zona": "A",
+  "zona_nombre": "Puente de Obsidiana",
+  "tipo": "Doble Portal + Fling + 4 Cráneos + Desmorona",
+  "ancho": 48,
+  "alto": 22,
+  "originX": 102,
+  "originTop": 2,
   "entrada": [
    "L",
-   13
+   19
   ],
   "salida": [
    "R",
-   13
+   19
   ],
-  "habilidad": "Velocidad pura: encadenar Hyperdash/Wavedash y dashes por cráneos flotantes sobre dos grandes fosos de lava",
+  "habilidad": "Doble portal: fling gravitatorio de 12 tiles → cadena de 3 Cráneos K → D + Conducto E → 2.º portal + K4",
   "notas": [
-   "Inaugura la Galería de la Inercia a 188 tiles de altura: pista abierta pensada para cruzar a 25 u/s sin frenar."
+   "Escala los andamios `=` al mirador (`fila 7`), abre azul en el pozo inferior (`x=9`) y naranja en el muro izquierdo (`x=2, y=15`) para salir disparado a >20 u/s.",
+   "Encadena `K1`–`K3` sobre lava hacia la losa `D`, sincroniza el Conducto `E` y reabre el 2.º par de portales para superar el bastión final.",
+   "**GEMA #2 (desvío experto):** tras destruir `K3` (dash recargado), haz dash `↑` para coger la gema en el techo y cae con precisión sobre la losa `D`."
   ],
-  "tiempo_s": 18,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##################################",
-   "##################################",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..........K.............K.........",
-   "..................................",
-   ".C................................",
-   "######........######.........#####",
-   "######~~~~~~~~######~~~~~~~~~#####",
-   "######~~~~~~~~######~~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 2.72,
-   "teleports": 0,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "22",
-  "nombre": "Cañón Gravitatorio",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Cañón de Portales",
-  "ancho": 32,
-  "alto": 20,
-  "originX": 106,
-  "originTop": 188,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Caída profunda en portal para convertir gravedad en disparo horizontal de máxima velocidad (>22 u/s)",
-  "notas": [
-   "Abre azul en el pozo profundo (x=9, y=2) y naranja en el muro superior izquierdo (x=1, y=13); salta al pozo para salir como proyectil.",
-   "Gema #7: tras salir disparado del portal naranja a >20 u/s, haz un dash diagonal ↗ hacia la gema (col 14, fila 5) y cae sobre `K`."
-  ],
-  "tiempo_s": 24,
+  "tiempo_s": 50,
   "checkpoints": 1,
   "gema": true,
   "orbes": [],
-  "conductos": [],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      33,
+      10
+     ],
+     [
+      33,
+      11
+     ],
+     [
+      33,
+      12
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.5
+   }
+  ],
   "boss_fases": [],
   "filas": [
-   "################################",
-   "################################",
-   "##..............................",
-   "##..............................",
-   "##..............................",
-   "#P............G.................",
-   "#P..............................",
-   "#P..............................",
-   "#P..............................",
-   "................................",
-   "...............K.....K..........",
-   "................................",
-   ".C..............................",
-   "######....................######",
-   "######....................######",
-   "######....................######",
-   "######....................######",
-   "######....................######",
-   "######~#PPP~~~~~~~~~~~~~~~######",
-   "######~####~~~~~~~~~~~~~~~######"
+   "################################################",
+   "################################################",
+   "##................#####................PPPP.....",
+   "##................#####.........................",
+   "##................vvvvv.........................",
+   "#P..............................................",
+   "#P..............................................",
+   "#P....====................G.....................",
+   "#P..................................^^..........",
+   "##.............K....................##..........",
+   "##====.............K.............E..##..........",
+   "##......................K........E..##..........",
+   "##...............................E..##..........",
+   "##....====..................DDDDD...##..........",
+   "....................................##...K......",
+   "....................................##..........",
+   "..====..............................##..........",
+   "....................................##..........",
+   ".C..................................##..........",
+   "#######PPPP......................PPP##.....#####",
+   "###########~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~#####",
+   "###########~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~#####"
   ],
   "verificada": {
-   "t": 3.02,
-   "teleports": 1,
-   "craneos_destruidos": 2,
+   "t": 7.5,
+   "teleports": 2,
+   "craneos_destruidos": 4,
    "boss_golpes": 0
   }
  },
  {
-  "id": "23",
-  "nombre": "Túnel de Rayos",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Velocidad + E + O + C",
-  "ancho": 34,
-  "alto": 18,
-  "originX": 138,
-  "originTop": 188,
+  "id": "04",
+  "nombre": "Galería de Magma",
+  "zona": "A",
+  "zona_nombre": "Puente de Obsidiana",
+  "tipo": "Maratón Velocidad + 6 Cráneos + E/O + Portal",
+  "ancho": 56,
+  "alto": 20,
+  "originX": 150,
+  "originTop": 0,
   "entrada": [
    "L",
-   13
+   17
   ],
   "salida": [
    "R",
-   13
+   17
   ],
-  "habilidad": "Corredor de alta velocidad con conductos pulsantes, orbes verticales y checkpoint central",
+  "habilidad": "Corredor maratón de 56 tiles: Wavedash + 4 Cráneos K entre 2 Orbes O + losas D bajo 2 Conductos E + portal y 2 Cráneos K",
   "notas": [
-   "Sala larga de 34 tiles dividida por un checkpoint intermedio `C` en la isla central.",
-   "Coordina las ventanas OFF de los conductos con la subida de los orbes para cruzar en dos ráfagas limpias."
+   "La galería más larga de Zona A (56 tiles sobre lava): concatena tres pruebas seguidas sin pausa.",
+   "Fase 1: Wavedash + 4 Cráneos entre 2 Orbes. Fase 2: sprint sobre 2 losas `D` entre Conductos alternos. Fase 3: salto portal + remate aéreo `K5`–`K6`."
   ],
-  "tiempo_s": 25,
-  "checkpoints": 2,
+  "tiempo_s": 55,
+  "checkpoints": 1,
   "gema": false,
   "orbes": [
    {
-    "c0": 13,
-    "r0": 12,
-    "c1": 13,
-    "r1": 6,
+    "c0": 15,
+    "r0": 15,
+    "c1": 15,
+    "r1": 7,
     "speed": 4.0,
-    "phase": 0.0
+    "phase": 0.2
    },
    {
-    "c0": 26,
-    "r0": 12,
-    "c1": 26,
-    "r1": 6,
+    "c0": 24,
+    "r0": 8,
+    "c1": 24,
+    "r1": 15,
     "speed": 4.0,
     "phase": 0.8
    }
@@ -1653,103 +303,210 @@
    {
     "celdas": [
      [
-      8,
+      34,
       11
      ],
      [
-      9,
-      11
+      34,
+      12
      ],
      [
-      10,
-      11
+      34,
+      13
      ]
     ],
-    "on_s": 1.2,
+    "on_s": 1.0,
     "off_s": 1.4,
-    "fase_s": 0.0
+    "fase_s": 1.1
    },
    {
     "celdas": [
      [
-      21,
+      40,
+      10
+     ],
+     [
+      40,
       11
      ],
      [
-      22,
-      11
-     ],
-     [
-      23,
-      11
+      40,
+      12
      ]
     ],
-    "on_s": 1.2,
+    "on_s": 1.0,
     "off_s": 1.4,
-    "fase_s": 1.3
+    "fase_s": 0.2
    }
   ],
   "boss_fases": [],
   "filas": [
-   "##################################",
-   "##################################",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "........EEE..........EEE..........",
-   ".C........K..O...C.....K..O.......",
-   "######.........#####........######",
-   "######.........#####........######",
-   "######.........#####........######",
-   "######~~~~~~~~~#####~~~~~~~~######",
-   "######~~~~~~~~~#####~~~~~~~~######"
+   "########################################################",
+   "########################################################",
+   "................................................PPPP....",
+   "........................................................",
+   "........................................................",
+   "........................................................",
+   "........................................................",
+   "........................................................",
+   "........................O...............................",
+   ".............................................^^.........",
+   "........................................E....##.........",
+   "..................................E.....E....##..K......",
+   "................K.................E.....E===.##.........",
+   "............K........K....K.......E.DDD......##.........",
+   "..............................DDD............##....K....",
+   "...............O.............................##.........",
+   ".C.......................................PPP.##.........",
+   "########.................................###.##.....####",
+   "########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~~####",
+   "########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###~~~~~~~~####"
   ],
   "verificada": {
-   "t": 5.14,
-   "teleports": 0,
-   "craneos_destruidos": 0,
+   "t": 5.92,
+   "teleports": 1,
+   "craneos_destruidos": 6,
    "boss_golpes": 0
   }
  },
  {
-  "id": "24",
-  "nombre": "Pozo Acelerador",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Descenso Rápido (L→B)",
-  "ancho": 26,
-  "alto": 22,
-  "originX": 172,
-  "originTop": 181,
+  "id": "05",
+  "nombre": "Bastión de Acceso",
+  "zona": "A",
+  "zona_nombre": "Puente de Obsidiana",
+  "tipo": "Mixto en L · 5 Cráneos + Wall-Bounce + Fling",
+  "ancho": 42,
+  "alto": 28,
+  "originX": 206,
+  "originTop": 8,
   "entrada": [
    "L",
-   6
+   25
   ],
   "salida": [
-   "B",
-   14
+   "T",
+   34
   ],
-  "habilidad": "Transición real B→T: lanzarse en picada por un pozo vertical esquivando orbe y conducto hacia la cámara inferior",
+  "habilidad": "Cierre en L de Zona A: Wavedash + 3 Cráneos K + Orbe O → doble Wall-Bounce → fling vertical de 14 tiles + 2 Cráneos K → T:34",
   "notas": [
-   "Introduce el descenso vertical `L→B` enlazado directamente a la entrada superior `T` de la Sala 25.",
-   "Observa el conducto inferior antes de dejarte caer para atravesar el pozo en caída libre hacia la Cámara de Rebote."
+   "Cruza el puente horizontal con Wavedash + `K1`–`K3` sorteando el Orbe, y asciende el torreón con dos Wall-Bounces hasta el mirador alto (`fila 11`, `y=17`).",
+   "Desde arriba, abre azul en el pozo (`x=30, y=3`) y naranja en la cara superior de `P2` (`x=36.5, y=13`).",
+   "Déjate caer 14 tiles al pozo azul para emerger en vertical a máxima velocidad y encadenar `K4` → `K5` esquivando `E` hasta `T:34`.",
+   "**GEMA #3 (desvío experto):** desde el mirador alto (`y=17`), cruza por la losa `D` hacia la izquierda, recoge la gema sobre lava con dash y regresa al torreón."
   ],
-  "tiempo_s": 18,
+  "tiempo_s": 58,
+  "checkpoints": 1,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 18,
+    "r0": 24,
+    "c1": 18,
+    "r1": 17,
+    "speed": 3.8,
+    "phase": 0.5
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      32,
+      9
+     ],
+     [
+      33,
+      9
+     ],
+     [
+      34,
+      9
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.4,
+    "fase_s": 0.0
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "#################################....#####",
+   "#################################....#####",
+   "##...................................W####",
+   "##................................K..W####",
+   "##...................................W####",
+   "##...................................W####",
+   "##..........##W......................W####",
+   "##..........##W....................K.W####",
+   "##..........##W..G...................W####",
+   "##..........##W.................EEE..W####",
+   "##..........##W......................W####",
+   "##..........##W......DDDD....=====...#####",
+   "##..........###~~~~~......W.............##",
+   "########################.#W............W##",
+   "########################.#W............W##",
+   ".........................#W........PPPPW##",
+   ".........................#W............W##",
+   ".........................#W............W##",
+   ".........................#W...=======..W##",
+   ".........................#W............W##",
+   "................K........#W............W##",
+   ".........................#W............W##",
+   "...........K.........K.................W##",
+   ".......................................W##",
+   ".C................O....................W##",
+   "#######...................##PPPP##########",
+   "#######~~~~~~~~~~~~~~~~~~~################",
+   "#######~~~~~~~~~~~~~~~~~~~################"
+  ],
+  "verificada": {
+   "t": 10.3,
+   "teleports": 1,
+   "craneos_destruidos": 5,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "06",
+  "nombre": "Chimenea de Energía",
+  "zona": "B",
+  "zona_nombre": "Torreón de Conductos",
+  "tipo": "Ascenso Vertical · Wall-Bounce + 4 Cráneos K + 3 Conductos",
+  "ancho": 30,
+  "alto": 34,
+  "originX": 232,
+  "originTop": 42,
+  "entrada": [
+   "B",
+   8
+  ],
+  "salida": [
+   "T",
+   22
+  ],
+  "habilidad": "Ascenso en S de 34 tiles: Wall-Bounce entre Conductos E1–E3 + escalera vertical de 4 Cráneos K + Orbes O1–O2",
+  "notas": [
+   "Inicia Zona B (Torreón de Conductos): usa la Vista Táctica (`Tab`) para leer los 3 pisos antes de escalar.",
+   "Piso 1: Wall-Bounce entre `W` sorteando `E1`. Piso 2: encadena 4 Cráneos verticales (`K1`–`K4`) sobre pinchos esquivando `O1` y `E2`. Piso 3: losa `D` + Wall-Bounce hacia `T:22`."
+  ],
+  "tiempo_s": 55,
   "checkpoints": 1,
   "gema": false,
   "orbes": [
    {
-    "c0": 13,
-    "r0": 14,
-    "c1": 17,
-    "r1": 14,
-    "speed": 3.5,
+    "c0": 18,
+    "r0": 17,
+    "c1": 26,
+    "r1": 17,
+    "speed": 3.6,
+    "phase": 0.2
+   },
+   {
+    "c0": 21,
+    "r0": 7,
+    "c1": 26,
+    "r1": 7,
+    "speed": 3.8,
     "phase": 0.0
    }
   ],
@@ -1757,574 +514,1436 @@
    {
     "celdas": [
      [
-      13,
-      18
+      7,
+      27
      ],
      [
-      14,
-      18
+      8,
+      27
      ],
      [
-      15,
-      18
+      9,
+      27
      ]
     ],
-    "on_s": 1.1,
-    "off_s": 1.5,
+    "on_s": 1.0,
+    "off_s": 1.4,
     "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "##########################",
-   "##########################",
-   "........................##",
-   "........................##",
-   "........................##",
-   ".C......................##",
-   "#######...........########",
-   "#######...........########",
-   "#######...........########",
-   "#######...........########",
-   "############......########",
-   "############......########",
-   "############......########",
-   "############......########",
-   "############.O....########",
-   "############......########",
-   "############......########",
-   "############......########",
-   "############.EEE..########",
-   "############......########",
-   "#############....#########",
-   "#############....#########"
-  ],
-  "verificada": {
-   "t": 2.36,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "25",
-  "nombre": "Cámara de Rebote",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Entrada T→R + Portal Fling",
-  "ancho": 28,
-  "alto": 20,
-  "originX": 172,
-  "originTop": 159,
-  "entrada": [
-   "T",
-   14
-  ],
-  "salida": [
-   "R",
-   16
-  ],
-  "habilidad": "Recibir la caída desde Sala 24 en un portal del suelo para salir catapultado hacia la derecha sobre la lava",
-  "notas": [
-   "Continúa la caída desde `B:14` de la Sala 24; la losa portal `P` bajo el vano `T:14` convierte la caída en impulso horizontal.",
-   "También puedes aterrizar en la losa, abrir ambos portales con calma y saltar al azul para dispararte hacia `R:16`."
-  ],
-  "tiempo_s": 20,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 19,
-    "r0": 15,
-    "c1": 19,
-    "r1": 10,
-    "speed": 3.5,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "#############....###########",
-   "#############....###########",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##P.......................##",
-   "##P.......................##",
-   "##P.........................",
-   "##P.........................",
-   "##........C.................",
-   "##....=====........O........",
-   "##....................######",
-   "##....................######",
-   "#############PPP#~~~~~######",
-   "#################~~~~~######"
-  ],
-  "verificada": {
-   "t": 3.4,
-   "teleports": 1,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "26",
-  "nombre": "Galería del Relámpago",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Wavedash + 3 Cráneos + C",
-  "ancho": 34,
-  "alto": 18,
-  "originX": 200,
-  "originTop": 158,
-  "entrada": [
-   "L",
-   15
-  ],
-  "salida": [
-   "R",
-   15
-  ],
-  "habilidad": "Cuatro cráneos flotantes encadenados a toda velocidad sobre un abismo de 24 tiles de lava",
-  "notas": [
-   "Checkpoint intermedio en la isla central divide dos cadenas de cráneos `K` de alta adrenalina.",
-   "Gema #8: tras destruir Cráneo 3, usa la recarga para dashear `↗` al balcón superior `=` (col 24, fila 7) y cae a Cráneo 4."
-  ],
-  "tiempo_s": 25,
-  "checkpoints": 2,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 19,
-    "r0": 13,
-    "c1": 19,
-    "r1": 8,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##################################",
-   "##################################",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "........................G.........",
-   "..................................",
-   ".......................===........",
-   "..................................",
-   "..................................",
-   "........K...K.........K...K.......",
-   "...................O..............",
-   ".C..............C.................",
-   "#####..........####..........#####",
-   "#####~~~~~~~~~~####~~~~~~~~~~#####",
-   "#####~~~~~~~~~~####~~~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 5.06,
-   "teleports": 0,
-   "craneos_destruidos": 4,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "27",
-  "nombre": "Estación de Impulso",
-  "zona": "D",
-  "zona_nombre": "Galería de la Inercia",
-  "tipo": "Catapulta Vertical (L→T)",
-  "ancho": 30,
-  "alto": 20,
-  "originX": 234,
-  "originTop": 158,
-  "entrada": [
-   "L",
-   15
-  ],
-  "salida": [
-   "T",
-   20
-  ],
-  "habilidad": "Cierre de Zona D: salto por cráneo y ascenso vertical hacia El Crisol Arcano",
-  "notas": [
-   "Sirve como estación de transición entre la Galería de la Inercia y El Crisol Arcano (Zona E)."
-  ],
-  "tiempo_s": 22,
-  "checkpoints": 2,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
+   },
    {
     "celdas": [
      [
       19,
-      8
+      14
      ],
      [
       20,
-      8
+      14
      ],
      [
       21,
-      8
+      14
      ]
     ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "###################....#######",
-   "###################....#######",
-   "................W.......W...##",
-   "................W.......W...##",
-   "................W.......W...##",
-   "................W.......W...##",
-   "................W=======W...##",
-   "................W.......W...##",
-   "................W..EEE..W...##",
-   "................W.......W...##",
-   "................W.......W...##",
-   ".................=======W...##",
-   "..........K.............W...##",
-   "........................W...##",
-   ".C................C.....W...##",
-   "#######........###############",
-   "#######........###############",
-   "#######........###############",
-   "#######~~~~~~~~###############",
-   "#######~~~~~~~~###############"
-  ],
-  "verificada": {
-   "t": 8.46,
-   "teleports": 0,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "28",
-  "nombre": "Antesala del Crisol",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Vertical Mixto (W+E+K+O)",
-  "ancho": 26,
-  "alto": 22,
-  "originX": 242,
-  "originTop": 180,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   14
-  ],
-  "habilidad": "Apertura del Crisol Arcano: conducto inferior, dash diagonal por cráneo y salto esquivando orbe hacia T:14",
-  "notas": [
-   "Inaugura Zona E elevando la exigencia vertical sobre el muro este de la Fortaleza."
-  ],
-  "tiempo_s": 24,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 10,
-    "r0": 7,
-    "c1": 16,
-    "r1": 7,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      11,
-      17
-     ],
-     [
-      12,
-      17
-     ],
-     [
-      13,
-      17
-     ]
-    ],
-    "on_s": 1.1,
+    "on_s": 1.0,
     "off_s": 1.5,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "#############....#########",
-   "#############....#########",
-   "##.....W..........W.....##",
-   "##.....W..........W.....##",
-   "##.....W..........W.....##",
-   "##.....W...=======W.....##",
-   "##.....W..........W.....##",
-   "##.....W..O.......W.....##",
-   "##.....W..........W.....##",
-   "##.....W....======W.....##",
-   "##.....W..........W.....##",
-   "##.....W..........W.....##",
-   "##.....W.......K..W.....##",
-   "##.....W..........W.....##",
-   "##.....W..........W.....##",
-   "##.....W======....W.....##",
-   "##.....W..........W.....##",
-   "##.....W...EEE....W.....##",
-   "##.....W..........W.....##",
-   "##............C.........##",
-   "###########....###########",
-   "###########====###########"
-  ],
-  "verificada": {
-   "t": 6.46,
-   "teleports": 0,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "29",
-  "nombre": "Forja de Portales",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Portal Aéreo + E + K",
-  "ancho": 28,
-  "alto": 22,
-  "originX": 244,
-  "originTop": 202,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "R",
-   16
-  ],
-  "habilidad": "Lanzamiento horizontal por portales sincronizado con conducto de energía y doble cráneo en el aire",
-  "notas": [
-   "Abre azul en el suelo izquierdo (`x=6`) y naranja en la pared izquierda (`x=2, y=12`); dispara hacia la derecha atravesando los dos cráneos."
-  ],
-  "tiempo_s": 24,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      11,
-      14
-     ],
-     [
-      12,
-      14
-     ],
-     [
-      13,
-      14
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "############################",
-   "############################",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##........................##",
-   "##P.......................##",
-   "##P.......................##",
-   "##P.......................##",
-   "##P.......................##",
-   "##.........K.....K..........",
-   "##..........................",
-   "##.........EEE..............",
-   "##..........................",
-   "##....................######",
-   "##....................######",
-   "##....................######",
-   "##............C.......######",
-   "#####PPP###....#~~~~~~######",
-   "###########====#~~~~~~######"
-  ],
-  "verificada": {
-   "t": 3.86,
-   "teleports": 1,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "30",
-  "nombre": "Crisol de Fuego",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Maestría H + Checkpoint",
-  "ancho": 34,
-  "alto": 18,
-  "originX": 272,
-  "originTop": 201,
-  "entrada": [
-   "L",
-   15
-  ],
-  "salida": [
-   "R",
-   15
-  ],
-  "habilidad": "Carrera completa del Crisol: 4 cráneos, 2 conductos pulsantes y orbe vertical con checkpoint intermedio",
-  "notas": [
-   "Combina velocidad pura sobre lava con lecturas precisas de `E` y `O`; el checkpoint central evita fatiga.",
-   "Gema #9: tras destruir Cráneo 3 esperando el conducto 2 OFF, dashea `↗` hacia el balcón `=` (col 24, fila 6) y baja a Cráneo 4."
-  ],
-  "tiempo_s": 28,
-  "checkpoints": 2,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 19,
-    "r0": 13,
-    "c1": 19,
-    "r1": 7,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      9,
-      10
-     ],
-     [
-      10,
-      10
-     ],
-     [
-      11,
-      10
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
+    "fase_s": 0.8
    },
    {
     "celdas": [
      [
-      23,
-      10
+      19,
+      4
      ],
      [
-      24,
-      10
+      19,
+      5
      ],
      [
-      25,
-      10
+      19,
+      6
      ]
     ],
-    "on_s": 1.2,
+    "on_s": 1.0,
     "off_s": 1.4,
-    "fase_s": 1.3
+    "fase_s": 0.3
    }
   ],
   "boss_fases": [],
   "filas": [
-   "##################################",
-   "##################################",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "........................G.........",
-   "..................................",
-   ".......................===........",
-   ".........EEE...........EEE........",
-   "..................................",
-   "........K...K.........K...K.......",
-   "...................O..............",
-   ".C..............C.................",
-   "#####..........####..........#####",
-   "#####~~~~~~~~~~####~~~~~~~~~~#####",
-   "#####~~~~~~~~~~####~~~~~~~~~~#####"
+   "#####################....#####",
+   "#####################....#####",
+   "##......W..................W##",
+   "##......W..................W##",
+   "##......W..........E.......W##",
+   "##......W...======.E.......W##",
+   "##......W..........E.......W##",
+   "##......W............O.....W##",
+   "##......W..................W##",
+   "##......W.DDDD..............##",
+   "##......W.......====....K...##",
+   "##......W...................##",
+   "##............##............##",
+   "##............##......K.....##",
+   "##............##...EEE......##",
+   "##............##............##",
+   "##............##........K...##",
+   "##............##..O.........##",
+   "##............##......K.....##",
+   "##............##............##",
+   "##...................^^^^^^^##",
+   "##...................#########",
+   "##...............DDD........##",
+   "#####W.....=====............##",
+   "#####W.....W#...............##",
+   "#####W.....W#...............##",
+   "#####W.....W#...............##",
+   "#####W.EEE.W#...............##",
+   "#####W.....W#...............##",
+   "#####W.....W#...............##",
+   "#####W.....W#...............##",
+   "#####W.....W#...............##",
+   "#######.C..#~~~~~~~~~~~~~~~~##",
+   "#######====#~~~~~~~~~~~~~~~~##"
   ],
   "verificada": {
-   "t": 6.14,
+   "t": 13.86,
    "teleports": 0,
    "craneos_destruidos": 4,
    "boss_golpes": 0
   }
  },
  {
-  "id": "31",
-  "nombre": "Chimenea del Caos",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Mixta en L (L→T) + P + O",
-  "ancho": 28,
-  "alto": 24,
-  "originX": 306,
-  "originTop": 204,
+  "id": "07",
+  "nombre": "Espiral de los Cráneos",
+  "zona": "B",
+  "zona_nombre": "Torreón de Conductos",
+  "tipo": "Espiral 36t · 6 Cráneos + Fling Vertical + E/O",
+  "ancho": 34,
+  "alto": 36,
+  "originX": 244,
+  "originTop": 78,
   "entrada": [
+   "B",
+   10
+  ],
+  "salida": [
+   "T",
+   10
+  ],
+  "habilidad": "Espiral de 36 tiles (Tab): cadena diagonal K1–K3 → Wall-Bounce bajo E1 → fling vertical de 18 tiles (P1→P2) → K4–K6 entre E2 y O1",
+  "notas": [
+   "Una de las chimeneas más verticales de la Fortaleza (36 tiles): usa Vista Táctica (`Tab`) para ver `P1` y `P2` a la vez.",
+   "Encadena `K1`–`K3` hacia el muro `W` derecho, sube al mirador `=` (`fila 16`) y abre azul en `P1` (`x=25.5, y=2`) y naranja en `P2` (`x=7, y=17`).",
+   "Lánzate 18 tiles al pozo azul para volar por `P2` y encadenar `K4`–`K6` hasta `T:10`.",
+   "**GEMA #4 (desvío experto):** tras destruir `K4`/`K5`, desvía al puente `=` central, salta sobre `D` y haz dash `↗` por la gema sobre los pinchos derechos antes de volver a `T:10`."
+  ],
+  "tiempo_s": 62,
+  "checkpoints": 1,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 4,
+    "r0": 7,
+    "c1": 15,
+    "r1": 7,
+    "speed": 3.6,
+    "phase": 0.0
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      26,
+      20
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      29,
+      20
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      10,
+      14
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      12,
+      14
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.5
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "#########....#####################",
+   "#########....#####################",
+   "##...........W..................##",
+   "##...........W..................##",
+   "##...........W..............W...##",
+   "##........K..W..............W...##",
+   "##.......................G..W...##",
+   "##..O.......................##..##",
+   "##..........................##..##",
+   "##.........K.......DDD.^^^^^##..##",
+   "##............====.....#######..##",
+   "##..............................##",
+   "##......K.......................##",
+   "##..............................##",
+   "##........EEE...................##",
+   "##.............................W##",
+   "##.......................=====.W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##...PPPP......................W##",
+   "##...####.................EEEE.W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##.....................K....===W##",
+   "##.............................W##",
+   "##..............................##",
+   "##.................K............##",
+   "##..............................##",
+   "##..............................##",
+   "##.............K................##",
+   "##..............................##",
+   "##..............................##",
+   "#########.C..#~~~~~~~~~PPPPP######",
+   "#########====#~~~~~~~~~###########"
+  ],
+  "verificada": {
+   "t": 11.32,
+   "teleports": 1,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "08",
+  "nombre": "Balcón de los Conductos",
+  "zona": "B",
+  "zona_nombre": "Torreón de Conductos",
+  "tipo": "Mixto en L · Cañón Portal + 4 Cráneos + 2 Orbes",
+  "ancho": 44,
+  "alto": 28,
+  "originX": 218,
+  "originTop": 106,
+  "entrada": [
+   "B",
+   36
+  ],
+  "salida": [
    "L",
-   18
+   6
+  ],
+  "habilidad": "Giro en L al oeste: ascenso Wall-Bounce entre E1–E2 → caída de 19 tiles al cañón portal (-24 u/s) → 4 Cráneos K + D entre 2 Orbes O",
+  "notas": [
+   "Giro arquitectónico de la torre hacia el oeste: sube la chimenea derecha con Wall-Bounces esquivando `E1` y `E2` hasta el mirador (`fila 7`).",
+   "Abre azul en el pozo de la base (`x=33, y=2`) y naranja en el muro cañón este (`x=41, y=22`): cae 19 tiles para salir disparado hacia el oeste a 24 u/s.",
+   "Encadena `K1`–`K4` sobre el canal elevado de lava sorteando ambos Orbes y remata en `D` hacia la salida `L:6`."
+  ],
+  "tiempo_s": 56,
+  "checkpoints": 1,
+  "gema": false,
+  "orbes": [
+   {
+    "c0": 20,
+    "r0": 9,
+    "c1": 20,
+    "r1": 3,
+    "speed": 3.8,
+    "phase": 0.0
+   },
+   {
+    "c0": 12,
+    "r0": 3,
+    "c1": 12,
+    "r1": 9,
+    "speed": 3.8,
+    "phase": 0.6
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      34,
+      21
+     ],
+     [
+      35,
+      21
+     ],
+     [
+      36,
+      21
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      31,
+      14
+     ],
+     [
+      32,
+      14
+     ],
+     [
+      33,
+      14
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.8
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "############################################",
+   "############################################",
+   "..........................................##",
+   "............O.............................##",
+   ".........................................P##",
+   ".........................................P##",
+   "#####.........K.......K...K..............P##",
+   "#####...DDD.......K.................====.P##",
+   "#####.....................................##",
+   "#####...............O.....................##",
+   "#####~~~~~~~~~~~~~~~~~~~~~~~~##...........##",
+   "##############################W===.......W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################WEEE.......W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################W....=====.W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################W...EEE....W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "##############################W..........W##",
+   "###############################PPPP.C..#####",
+   "###################################====#####"
+  ],
+  "verificada": {
+   "t": 15.04,
+   "teleports": 1,
+   "craneos_destruidos": 4,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "09",
+  "nombre": "Torreón de la Vista Táctica",
+  "zona": "B",
+  "zona_nombre": "Torreón de Conductos",
+  "tipo": "Doble Fling Vertical 36t + 3 Cráneos + E/O",
+  "ancho": 34,
+  "alto": 36,
+  "originX": 184,
+  "originTop": 133,
+  "entrada": [
+   "R",
+   33
+  ],
+  "salida": [
+   "T",
+   16
+  ],
+  "habilidad": "Torreón de 36 tiles (Tab): doble fling reutilizando el mismo pozo azul P1 + Wall-Bounce + 3 Cráneos K + E1/E2 + O1/O2",
+  "notas": [
+   "Torre de 36 tiles diseñada para la Vista Táctica (`Tab`): reutiliza el pozo central `P1` en dos lanzamientos progresivos.",
+   "**Fling 1:** sube a mirador 1 (`fila 21`), abre azul en `P1` y naranja en `P2`, sal disparado y captura `K1` hasta el puente central (Checkpoint `C`).",
+   "**Fling 2:** sube a mirador 2 (`fila 12`), reubica naranja en `P3` (`x=28, y=22`) y cae 22 tiles al mismo pozo `P1` para volar hasta `K2`–`K3` y `T:16`.",
+   "**GEMA #5 (desvío experto):** desde el puente central, salta al oeste sobre `D`, haz Wall-Bounce en `W` por la gema sobre pinchos y regresa al puente."
+  ],
+  "tiempo_s": 70,
+  "checkpoints": 2,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 13,
+    "r0": 13,
+    "c1": 19,
+    "r1": 13,
+    "speed": 3.6,
+    "phase": 0.0
+   },
+   {
+    "c0": 12,
+    "r0": 5,
+    "c1": 16,
+    "r1": 5,
+    "speed": 3.6,
+    "phase": 0.9
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      26,
+      24
+     ],
+     [
+      27,
+      24
+     ],
+     [
+      28,
+      24
+     ],
+     [
+      29,
+      24
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      23,
+      9
+     ],
+     [
+      24,
+      9
+     ],
+     [
+      25,
+      9
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.6
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "###############....###############",
+   "###############....###############",
+   "##..............................##",
+   "##..............................##",
+   "##...............K..............##",
+   "##..G.......O........K..........##",
+   "##W.............................##",
+   "##W....^^^...............K......##",
+   "##W....###......................##",
+   "##W....................EEE......##",
+   "##W.............................##",
+   "##W.DDD.........................##",
+   "##W.............................##",
+   "##...........O......====........##",
+   "##........................PPPP..##",
+   "##.......K.....C..........####..##",
+   "##..........#########...........##",
+   "##..............................##",
+   "##.............................W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##......................======.W##",
+   "##.............................W##",
+   "##...PPPP......................W##",
+   "##...####.................EEEE.W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##.............................W##",
+   "##..........................===W##",
+   "##..............................##",
+   "##.....................DDD........",
+   "##................................",
+   "##............................C...",
+   "##..........................######",
+   "##~~~~~~~~~~~~~~PPPPPPP~~~~~######",
+   "##~~~~~~~~~~~~~~#######~~~~~######"
+  ],
+  "verificada": {
+   "t": 11.08,
+   "teleports": 2,
+   "craneos_destruidos": 4,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "10",
+  "nombre": "Aguja de la Bóveda",
+  "zona": "B",
+  "zona_nombre": "Torreón de Conductos",
+  "tipo": "Clímax Torreón · 5 Cráneos + Cañón Portal + 3E/2O",
+  "ancho": 38,
+  "alto": 32,
+  "originX": 181,
+  "originTop": 165,
+  "entrada": [
+   "B",
+   19
+  ],
+  "salida": [
+   "L",
+   10
+  ],
+  "habilidad": "Clímax de Zona B: escalera vertical de 4 Cráneos K entre E1/E2 → Wall-Bounce → cañón portal oeste → K5 + D entre E3 y 2 Orbes O",
+  "notas": [
+   "Prueba final del Torreón de Conductos: combina una escalera aérea de 4 Cráneos verticales entre haces pulsantes y un cañón portal horizontal hacia Zona C.",
+   "Tras subir con `K1`–`K4` y Wall-Bounce al mirador alto (`fila 9`), abre azul en `P1` (`x=25, y=15`) y naranja en el muro cañón este (`x=35, y=25`).",
+   "Lánzate al pozo para volar sobre la lava oeste atravesando `K5`, `E3` y los 2 Orbes hasta `L:10`.",
+   "**GEMA #6 (desvío experto):** desde el mirador alto, salta a la losa `D` derecha, recoge la gema con dash `↗` en el techo y vuelve al mirador."
+  ],
+  "tiempo_s": 62,
+  "checkpoints": 1,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 15,
+    "r0": 12,
+    "c1": 15,
+    "r1": 5,
+    "speed": 3.8,
+    "phase": 0.0
+   },
+   {
+    "c0": 8,
+    "r0": 5,
+    "c1": 8,
+    "r1": 12,
+    "speed": 3.8,
+    "phase": 0.7
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      26,
+      22
+     ],
+     [
+      27,
+      22
+     ],
+     [
+      28,
+      22
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      27,
+      15
+     ],
+     [
+      28,
+      15
+     ],
+     [
+      29,
+      15
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.8
+   },
+   {
+    "celdas": [
+     [
+      17,
+      7
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.3
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "######################################",
+   "######################################",
+   "....................................##",
+   "................................G...##",
+   "....................................##",
+   "........O...................DDD....P##",
+   "...................................P##",
+   ".................E........K........P##",
+   ".................E.................P##",
+   ".................E..K...=====.......##",
+   "#####.......DDD....................W##",
+   "#####..............................W##",
+   "#####..........O...................W##",
+   "#####~~~~~~~~~~~~..................W##",
+   "#################..................W##",
+   "#################..........EEE.....W##",
+   "#################..................W##",
+   "#################...PPPP#.....=====W##",
+   "#################...#####..........W##",
+   "#################...........K......W##",
+   "#################...................##",
+   "#################.........K.........##",
+   "#################.........EEE.......##",
+   "#################...................##",
+   "#################..........K........##",
+   "#################...................##",
+   "#################...................##",
+   "#################.......K...........##",
+   "#################...................##",
+   "#################...................##",
+   "##################.C..#~~~~~~~~~~~~~##",
+   "##################====#~~~~~~~~~~~~~##"
+  ],
+  "verificada": {
+   "t": 8.22,
+   "teleports": 1,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "11",
+  "nombre": "Puente del Acelerador",
+  "zona": "C",
+  "zona_nombre": "Crisol de la Inercia",
+  "tipo": "Maratón 60t · 6 Cráneos + Doble Portal + E/O",
+  "ancho": 60,
+  "alto": 24,
+  "originX": 121,
+  "originTop": 176,
+  "entrada": [
+   "R",
+   21
+  ],
+  "salida": [
+   "L",
+   21
+  ],
+  "habilidad": "Maratón de 60 tiles: Wavedash + 4 Cráneos K → cañón portal por pasillo con pinchos y E1 → Checkpoint → D1/D2 + 2.º portal + K5–K6",
+  "notas": [
+   "Inicia Zona C (Crisol de la Inercia): 60 tiles sobre lava con Checkpoint intermedio en la isla central.",
+   "Tramo 1: Wavedash oeste + `K1`–`K4` → sube al mirador `=` (`fila 12`), abre azul en `P1` y naranja en el cañón `P2` (`x=39`) para atravesar el túnel de pinchos y `E1`.",
+   "Tramo 2: sprint sobre `D1`–`D2` evitando `O2`/`E2`, abre el 2.º par de portales sobre la muralla y remata con `K5`–`K6` hasta `L:21`.",
+   "**GEMA #7 (desvío experto):** desde el Checkpoint central, escala el muro `W` izquierdo, salta a `D` y haz dash `↗` por la gema sobre el túnel antes de bajar al Checkpoint."
+  ],
+  "tiempo_s": 72,
+  "checkpoints": 2,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 43,
+    "r0": 20,
+    "c1": 43,
+    "r1": 12,
+    "speed": 3.8,
+    "phase": 0.3
+   },
+   {
+    "c0": 15,
+    "r0": 17,
+    "c1": 15,
+    "r1": 9,
+    "speed": 3.6,
+    "phase": 0.5
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      28,
+      8
+     ],
+     [
+      28,
+      9
+     ],
+     [
+      28,
+      10
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      11,
+      10
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      11,
+      12
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.8
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "############################################################",
+   "############################################################",
+   ".....PPPP.................###...............................",
+   "..........................###...............................",
+   "....................W.....###...............................",
+   "....................W.....###..........##...................",
+   "....................W...G.vvv..........P#...................",
+   "....................W..................P#...................",
+   "....................W.......E..........P#...................",
+   "....................W.DDD...E..........P#...................",
+   "...........E........W.......E..........##...................",
+   "...........E........W..................##...................",
+   ".........^^E........W.....^^^..====....##...................",
+   ".........##.DDD.......C...###...............................",
+   ".......K.##.....DDD.#########...............................",
+   ".........##.........######.........====.....................",
+   ".........##..........................K.......K..............",
+   ".........##....O.........................K.......K..........",
+   "......K..##.......................====......................",
+   ".........##.................................................",
+   ".........##................................O..............C.",
+   "######...##PPPP...............PPPPP..................#######",
+   "######~~~~~####~~~~~~~~~~~~~~~#####~~~~~~~~~~~~~~~~~~#######",
+   "######~~~~~####~~~~~~~~~~~~~~~#####~~~~~~~~~~~~~~~~~~#######"
+  ],
+  "verificada": {
+   "t": 13.2,
+   "teleports": 2,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "12",
+  "nombre": "Pozo de la Caída Infinita",
+  "zona": "C",
+  "zona_nombre": "Crisol de la Inercia",
+  "tipo": "Caída Infinita Portal + 5 Cráneos + Descenso B",
+  "ancho": 40,
+  "alto": 36,
+  "originX": 81,
+  "originTop": 163,
+  "entrada": [
+   "R",
+   8
+  ],
+  "salida": [
+   "B",
+   12
+  ],
+  "habilidad": "Caída infinita entre portales (P1↔P2) + recolocación en el aire a cañón P3 (-24 u/s) → túnel con E1 + K1–K4 → descenso con D, O1, E2, K5–K6 → B:12",
+  "notas": [
+   "**Maniobra firma de Portal:** abre azul en `P1` (`x=31, y=20`) y naranja en el techo `P2` (`x=31, y=33`), salta al pozo para ganar velocidad terminal en caída libre.",
+   "En plena caída, recoloca naranja en el muro cañón `P3` (`x=37, y=24`) para salir disparado a `-24 u/s` por el túnel de pinchos y `E1` encadenando `K1`–`K4` hasta la cornisa oeste.",
+   "Desciende a la cámara inferior por `D1`–`D2` sorteando `O1` y `E2`, encadena `K5`–`K6` sobre lava y lánzate a alta velocidad por `B:12` hacia la Sala 13."
+  ],
+  "tiempo_s": 75,
+  "checkpoints": 1,
+  "gema": false,
+  "orbes": [
+   {
+    "c0": 8,
+    "r0": 25,
+    "c1": 18,
+    "r1": 25,
+    "speed": 3.8,
+    "phase": 0.0
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      22,
+      9
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      22,
+      11
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      19,
+      27
+     ],
+     [
+      19,
+      28
+     ],
+     [
+      19,
+      29
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.6
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "########################################",
+   "########################################",
+   "##.................######...PPPPPP....##",
+   "##.................######.............##",
+   "##.................######.............##",
+   "##.................######...............",
+   "##.................vvvvvv...............",
+   "##..................................C...",
+   "##................................######",
+   "##....................E...........######",
+   "##....................E..............P##",
+   "##..................K.E.K....K.......P##",
+   "##..............K....................P##",
+   "##...................................P##",
+   "##....................................##",
+   "##.................^^^^^^.............##",
+   "##########......~~~~~~~~~~~~PPPPPP....##",
+   "##########......########################",
+   "##..............########################",
+   "##....................................##",
+   "##....................................##",
+   "##....................................##",
+   "##........DDDD........................##",
+   "##....................................##",
+   "##....................................##",
+   "##......O........DDDD.................##",
+   "##....................................##",
+   "##.................E..................##",
+   "##.................E...K..............##",
+   "##.................E..................##",
+   "##................K...................##",
+   "##.............===....................##",
+   "##....................................##",
+   "##....................................##",
+   "##~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~##",
+   "##~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~##"
+  ],
+  "verificada": {
+   "t": 9.5,
+   "teleports": 2,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "13",
+  "nombre": "Crisol de los Portales",
+  "zona": "C",
+  "zona_nombre": "Crisol de la Inercia",
+  "tipo": "Maratón Mixto 56×30 · Doble Fling + 6 Cráneos + E/O",
+  "ancho": 56,
+  "alto": 30,
+  "originX": 51,
+  "originTop": 127,
+  "entrada": [
+   "T",
+   42
+  ],
+  "salida": [
+   "L",
+   27
+  ],
+  "habilidad": "Maratón mixto 56×30: entrada T:42 → Fling 1 + K1–K3 bajo E1 → Checkpoint + chimenea Wall-Bounce con O1 → Fling 2 + K4–K6 entre O2 y E2 → D → L:27",
+  "notas": [
+   "Gran cámara central del Crisol (`56×30`): aterriza desde `T:42`, abre azul en `P1` y naranja en el cañón este `P2` para cruzar el primer mar de lava con `K1`–`K3`.",
+   "Desde el Checkpoint central, trepa la chimenea `W` sorteando `O1` hasta el mirador superior (`fila 7`), salta al mirador oeste (`fila 14`) y ejecuta el 2.º fling (`P3`→`P4`) con `K4`–`K6` hasta `L:27`.",
+   "**GEMA #8 (desvío experto):** desde el mirador alto central (`fila 7`), salta al este sobre `D`, haz dash `↗` por la gema sobre pinchos y vuelve al mirador."
+  ],
+  "tiempo_s": 80,
+  "checkpoints": 2,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 25,
+    "r0": 12,
+    "c1": 29,
+    "r1": 12,
+    "speed": 3.2,
+    "phase": 0.0
+   },
+   {
+    "c0": 16,
+    "r0": 25,
+    "c1": 16,
+    "r1": 18,
+    "speed": 3.8,
+    "phase": 0.4
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      46,
+      12
+     ],
+     [
+      46,
+      13
+     ],
+     [
+      46,
+      14
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      12,
+      20
+     ],
+     [
+      12,
+      21
+     ],
+     [
+      12,
+      22
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.8
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "#########################################....###########",
+   "#########################################....###########",
+   "......................................................##",
+   "...................................G..................##",
+   "......................................................##",
+   "......................................................##",
+   "...............................DDD.^^^................##",
+   "........................W=====W....###................##",
+   "........................W.....W...........C...........##",
+   "........................W.....W........=======........##",
+   "........................W.....W.......................##",
+   "........................W.....W......................P##",
+   "........................WO....W...............E......P##",
+   "........................W.....................E......P##",
+   "...................====.W..........K...K...K..E......P##",
+   "........................W.............................##",
+   "........................W..C..........................##",
+   "........................#######.......................##",
+   "........................#######.......................##",
+   "........................P#............................##",
+   "............E...........P#............................##",
+   "............E.....K.....P#............................##",
+   "..........K.E.K.........P#............................##",
+   "........................##............................##",
+   ".......DD.............................................##",
+   "................O.....................................##",
+   "......................................................##",
+   "######..............PPPP.......................PPPP...##",
+   "######~~~~~~~~~~~~~~####~~~~~~~~~~~~~~~~~~~~~~~####~~~##",
+   "######~~~~~~~~~~~~~~####~~~~~~~~~~~~~~~~~~~~~~~####~~~##"
+  ],
+  "verificada": {
+   "t": 11.9,
+   "teleports": 2,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "14",
+  "nombre": "Corredor de la Inercia",
+  "zona": "C",
+  "zona_nombre": "Crisol de la Inercia",
+  "tipo": "Maratón en L 58t · 6 Cráneos + Wall-Bounce + Fling",
+  "ancho": 58,
+  "alto": 26,
+  "originX": -7,
+  "originTop": 123,
+  "entrada": [
+   "R",
+   23
+  ],
+  "salida": [
+   "T",
+   10
+  ],
+  "habilidad": "Cierre en L de Zona C (58 tiles): Wavedash + 5 Cráneos K entre E1 y O1 → D1/D2 bajo E2 → doble Wall-Bounce + Fling vertical + K6 ante O2 → T:10",
+  "notas": [
+   "Final maratón de Zona C: cruza 40 tiles de lava en cadena de 5 Cráneos (`K1`–`K5`) y dos losas `D` hasta la base del torreón oeste.",
+   "Sube por doble Wall-Bounce al mirador alto (`fila 10`), abre azul en `P1` (`x=6.5, y=3`) y naranja en `P2` (`x=14.8, y=12`), lánzate al pozo y remata con `K6` hacia `T:10`."
+  ],
+  "tiempo_s": 72,
+  "checkpoints": 1,
+  "gema": false,
+  "orbes": [
+   {
+    "c0": 37,
+    "r0": 22,
+    "c1": 37,
+    "r1": 14,
+    "speed": 3.8,
+    "phase": 0.0
+   },
+   {
+    "c0": 4,
+    "r0": 5,
+    "c1": 11,
+    "r1": 5,
+    "speed": 3.6,
+    "phase": 0.0
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      41,
+      17
+     ],
+     [
+      41,
+      18
+     ],
+     [
+      41,
+      19
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.6,
+    "fase_s": 0.4
+   },
+   {
+    "celdas": [
+     [
+      24,
+      17
+     ],
+     [
+      24,
+      18
+     ],
+     [
+      24,
+      19
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "#########....#############################################",
+   "#########....#############################################",
+   "##........................................................",
+   "##........K...............................................",
+   "##........................................................",
+   "##..O.....................................................",
+   "##........................................................",
+   "##...............##.......................................",
+   "##...............W#.......................................",
+   "##...............W#.......................................",
+   "##........=====..W#.......................................",
+   "##W..............W#.......................................",
+   "##W..............W#.......................................",
+   "##W..............W#.......................................",
+   "##W..........PPPPW#.......................................",
+   "##W.....=====....W#.......................................",
+   "##W..............W#.......................................",
+   "##W..............##.....E................E................",
+   "##W.....................E..........K.....E.K..............",
+   "##W.................DDD.E......K.......K.E.....K..........",
+   "##W..........######.......DDD.............................",
+   "##W..........######.......................................",
+   "##W..................................O..................C.",
+   "####PPPPP##........................................#######",
+   "###########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#######",
+   "###########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#######"
+  ],
+  "verificada": {
+   "t": 8.76,
+   "teleports": 1,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "15",
+  "nombre": "Bastión de la Sombra",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
+  "tipo": "Maestría Vertical 38t · Doble Fling + 6 Cráneos",
+  "ancho": 36,
+  "alto": 38,
+  "originX": -13,
+  "originTop": 161,
+  "entrada": [
+   "B",
+   16
   ],
   "salida": [
    "T",
    18
   ],
-  "habilidad": "Sala en L de 24 tiles: cruzar lava y orbe con cráneo, escalar entre conducto y orbe superior hacia T:18",
+  "habilidad": "Torreón definitivo de 38 tiles (Tab): K1–K3 + Wall-Bounce bajo E1 → Doble Fling en pozo P1 → Checkpoint + K4–K7 entre E2 y O1/O2 → T:18",
   "notas": [
-   "Giro de alta intensidad hacia el ala alta del Crisol Arcano."
+   "Inicia Zona D (Bastión del Villano): el ascenso más alto del juego (`38 tiles`) exige Vista Táctica (`Tab`) y dominio total de portales y cráneos.",
+   "Tramo 1: encadena `K1`–`K3` + Wall-Bounce bajo `E1` al mirador 1; Fling 1 (`P1`→`P2`) captura `K4` hacia el Checkpoint central.",
+   "Tramo 2: sube a mirador 2, reubica naranja en `P3`, cae 22 tiles al mismo pozo `P1` y remata `K5`–`K7` hasta `T:18`.",
+   "**GEMA #9 (desvío experto):** desde el puente central, salta al oeste sobre `D`, haz Wall-Bounce en `W` por la gema sobre los pinchos y regresa al puente."
   ],
-  "tiempo_s": 26,
-  "checkpoints": 1,
-  "gema": false,
+  "tiempo_s": 82,
+  "checkpoints": 2,
+  "gema": true,
   "orbes": [
    {
-    "c0": 12,
-    "r0": 16,
-    "c1": 12,
-    "r1": 11,
-    "speed": 4.0,
+    "c0": 13,
+    "r0": 14,
+    "c1": 19,
+    "r1": 14,
+    "speed": 3.6,
     "phase": 0.0
    },
    {
-    "c0": 16,
-    "r0": 3,
-    "c1": 21,
-    "r1": 3,
+    "c0": 12,
+    "r0": 6,
+    "c1": 17,
+    "r1": 6,
+    "speed": 3.8,
+    "phase": 0.4
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      28,
+      22
+     ],
+     [
+      29,
+      22
+     ],
+     [
+      30,
+      22
+     ],
+     [
+      31,
+      22
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      26,
+      10
+     ],
+     [
+      27,
+      10
+     ],
+     [
+      28,
+      10
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.5
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "#################....###############",
+   "#################....###############",
+   "##................................##",
+   "##................................##",
+   "##.................K..............##",
+   "##................................##",
+   "##W.........O..........K..........##",
+   "##W.G.............................##",
+   "##W........................K......##",
+   "##W....^^^........................##",
+   "##W....###................EEE.....##",
+   "##W...............................##",
+   "##W...............................##",
+   "##W..DDD..........................##",
+   "##W..........O.....====...........##",
+   "##................................##",
+   "##.............C............PPPP..##",
+   "##.......K..########........####..##",
+   "##...............................W##",
+   "##...............................W##",
+   "##...............................W##",
+   "##.......................======..W##",
+   "##..........................EEEE.W##",
+   "##...............................W##",
+   "##...PPPP........................W##",
+   "##...####........................W##",
+   "##...........................K===W##",
+   "##...............................W##",
+   "##................................##",
+   "##.......................K........##",
+   "##................................##",
+   "##................................##",
+   "##...................K............##",
+   "##................................##",
+   "##................................##",
+   "##................................##",
+   "##~~~~~~~~~~~~~.C..PPPPPP~~~~~~~~~##",
+   "##~~~~~~~~~~~~~====######~~~~~~~~~##"
+  ],
+  "verificada": {
+   "t": 10.46,
+   "teleports": 2,
+   "craneos_destruidos": 7,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "16",
+  "nombre": "Cámara de los Ejes",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
+  "tipo": "Cambio de Eje V↔H · Doble Cañón + 6 Cráneos",
+  "ancho": 44,
+  "alto": 36,
+  "originX": -5,
+  "originTop": 197,
+  "entrada": [
+   "B",
+   10
+  ],
+  "salida": [
+   "R",
+   12
+  ],
+  "habilidad": "Cambio de ejes V↔H: ascenso K1–K3 + Wall-Bounce → Fling 1 (+24 u/s) bajo E2 → Checkpoint → Fling 2 + escalera aérea K4–K6 entre 2 Orbes O → R:12",
+  "notas": [
+   "Cámara de cambio de eje (44×36): empieza en ascenso vertical puro (`K1`–`K3` + Wall-Bounce) y vira abruptamente a velocidad horizontal extrema.",
+   "Fling 1 (`P1`→`P2`): caída de 22 tiles para salir disparado al este a `+24 u/s` bajo `E2` hasta el Checkpoint central.",
+   "Fling 2 (`P3`→`P4`): caída de 20 tiles para catapultarte hacia `K4`–`K6` sorteando dos Orbes en contrafase hasta `R:12`."
+  ],
+  "tiempo_s": 78,
+  "checkpoints": 2,
+  "gema": false,
+  "orbes": [
+   {
+    "c0": 31,
+    "r0": 19,
+    "c1": 31,
+    "r1": 11,
+    "speed": 3.8,
+    "phase": 0.0
+   },
+   {
+    "c0": 35,
+    "r0": 11,
+    "c1": 35,
+    "r1": 19,
+    "speed": 3.8,
+    "phase": 0.8
+   }
+  ],
+  "conductos": [
+   {
+    "celdas": [
+     [
+      4,
+      17
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.0
+   },
+   {
+    "celdas": [
+     [
+      14,
+      7
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      14,
+      9
+     ]
+    ],
+    "on_s": 1.0,
+    "off_s": 1.5,
+    "fase_s": 0.6
+   }
+  ],
+  "boss_fases": [],
+  "filas": [
+   "############################################",
+   "############################################",
+   "##.........#####..........................##",
+   "##.........#####..........................##",
+   "##.........#####..........................##",
+   "##.........vvvvv..........................##",
+   "##P.......................................##",
+   "##P...........E...........................##",
+   "##P...........E...........................##",
+   "##P...........E.............................",
+   "##..........................................",
+   "##.................................O........",
+   "##..======.............................#####",
+   "##W..................C.................#####",
+   "##W...............#######.====.......K.#####",
+   "##W...............#######..............#####",
+   "##W....................#P........K.....#####",
+   "##W.EEE................#P...........DDD#####",
+   "##W....................#P....K.........#####",
+   "##W....................#P......O.......#####",
+   "##W....................##..............#####",
+   "##W....................................#####",
+   "##W......====..........................#####",
+   "##W....................................#####",
+   "##W....................................#####",
+   "##......K..............................#####",
+   "##.....................................#####",
+   "##.....................................#####",
+   "##.....K...............................#####",
+   "##.....................................#####",
+   "##......K..............................#####",
+   "##.....................................#####",
+   "##.....................................#####",
+   "##.....................................#####",
+   "#########.C.PPPP~~~~~~~~~~PPPP~~~~~~~~~#####",
+   "#########===####~~~~~~~~~~####~~~~~~~~~#####"
+  ],
+  "verificada": {
+   "t": 15.28,
+   "teleports": 2,
+   "craneos_destruidos": 6,
+   "boss_golpes": 0
+  }
+ },
+ {
+  "id": "17",
+  "nombre": "Santuario de la Precisión",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
+  "tipo": "Maestría 56t · Doble Portal + 6 Cráneos + Gema #10",
+  "ancho": 56,
+  "alto": 26,
+  "originX": 39,
+  "originTop": 205,
+  "entrada": [
+   "L",
+   20
+  ],
+  "salida": [
+   "R",
+   20
+  ],
+  "habilidad": "Santuario 56t: Wavedash + K1–K3 entre O1/E1 → Wall-Bounce + Fling 1 por rendija de pinchos → Checkpoint → D1/D2 + O2/E2 → Portal 2 + K4–K6",
+  "notas": [
+   "Penúltima prueba de maestría: combina Wavedash, cadenas aéreas de cráneos, Wall-Bounce, cañón portal por rendija de pinchos y descenso de reacción con 3 cráneos.",
+   "**GEMA #10 (desvío experto final):** desde el Checkpoint central, escala el muro `W` derecho por Wall-Bounce hasta la losa `D` aérea, haz dash `↑` por la 10.ª y última gema y regresa vivo al Checkpoint."
+  ],
+  "tiempo_s": 80,
+  "checkpoints": 2,
+  "gema": true,
+  "orbes": [
+   {
+    "c0": 13,
+    "r0": 21,
+    "c1": 13,
+    "r1": 13,
+    "speed": 3.8,
+    "phase": 0.2
+   },
+   {
+    "c0": 39,
+    "r0": 18,
+    "c1": 39,
+    "r1": 10,
     "speed": 3.8,
     "phase": 0.0
    }
@@ -2334,256 +1953,119 @@
     "celdas": [
      [
       17,
-      10
+      15
      ],
      [
-      18,
-      10
+      17,
+      16
      ],
      [
-      19,
-      10
+      17,
+      17
      ]
     ],
-    "on_s": 1.1,
+    "on_s": 1.0,
     "off_s": 1.5,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "#################....#######",
-   "#################....#######",
-   "..............W.......W...##",
-   "..............W.O.....W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W=======W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W..EEE..W...##",
-   "..............W.......W...##",
-   "..............W.......W...##",
-   "..............W=======W...##",
-   "......................W...##",
-   ".........K............W...##",
-   "............O.........W...##",
-   ".C....................W...##",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####.........##############",
-   "#####~~~~~~~~~##############",
-   "#####~~~~~~~~~##############"
-  ],
-  "verificada": {
-   "t": 9.34,
-   "teleports": 0,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "32",
-  "nombre": "Bóveda de Reacción",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Portal de Reacción (B→L)",
-  "ancho": 26,
-  "alto": 24,
-  "originX": 312,
-  "originTop": 228,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "L",
-   14
-  ],
-  "habilidad": "Lanzamiento por portal desde el flanco derecho hacia la izquierda encadenando dos cráneos aéreos",
-  "notas": [
-   "Abre azul en el suelo derecho (`x=19`) y naranja en el muro superior derecho (`x=23, y=15`); sal disparado hacia la izquierda encadenando ambos cráneos."
-  ],
-  "tiempo_s": 26,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [
+    "fase_s": 0.7
+   },
    {
     "celdas": [
      [
-      14,
-      15
+      43,
+      11
      ],
      [
-      15,
-      15
+      43,
+      12
      ],
      [
-      16,
-      15
+      43,
+      13
      ]
     ],
-    "on_s": 1.1,
+    "on_s": 1.0,
     "off_s": 1.5,
-    "fase_s": 0.0
+    "fase_s": 0.4
    }
   ],
   "boss_fases": [],
   "filas": [
-   "##########################",
-   "##########################",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##.....................P##",
-   "##.....................P##",
-   "##.....................P##",
-   "...............K.......P##",
-   ".........K..............##",
-   "........................##",
-   "........................##",
-   "######..................##",
-   "######........EEE.......##",
-   "######..................##",
-   "######..................##",
-   "######..................##",
-   "######..................##",
-   "######..................##",
-   "######........C.........##",
-   "###########....###PPP#####",
-   "###########====###########"
+   "########################################################",
+   "########################################################",
+   "..........................###.................PPPP......",
+   "..........................###...........................",
+   "..........................###.G...W.....................",
+   "..........................###.....W.....................",
+   "..................##......###.....W.....................",
+   "..................#P......vv#.....W.....................",
+   "..................#P........vDDD..W.....................",
+   "..................#P..............W.....................",
+   "..................#P.....W........W.....................",
+   "..................##.====W........W........E............",
+   "..................##.....W^^^..............E^^..........",
+   "..................##.....W###..C...........E##.K........",
+   ".........................W#########.DDD.DDD.##..........",
+   ".................E.......W...######.........##..........",
+   "...............K.E....===W..................##..........",
+   "...........K.....E.K.....W..................##..K.......",
+   ".........................W.............O....##..........",
+   ".C..........................................##...K......",
+   "#######.....................................##....######",
+   "#######......O..............................##....######",
+   "#######.....................................##....######",
+   "#######.............PPPP................PPPP##....######",
+   "#######~~~~~~~~~~~~~####~~~~~~~~~~~~~~~~####~~~~~~######",
+   "#######~~~~~~~~~~~~~####~~~~~~~~~~~~~~~~####~~~~~~######"
   ],
   "verificada": {
-   "t": 3.48,
-   "teleports": 1,
-   "craneos_destruidos": 2,
+   "t": 16.1,
+   "teleports": 2,
+   "craneos_destruidos": 6,
    "boss_golpes": 0
   }
  },
  {
-  "id": "33",
-  "nombre": "Puente del Crisol",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Portal + E + O + K + C",
-  "ancho": 34,
-  "alto": 18,
-  "originX": 278,
-  "originTop": 229,
+  "id": "18",
+  "nombre": "Antesala del Juicio",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
+  "tipo": "Examen Final · 3 Portales + 6 Cráneos + 2E/2O",
+  "ancho": 54,
+  "alto": 28,
+  "originX": 95,
+  "originTop": 210,
   "entrada": [
-   "R",
-   15
+   "L",
+   25
   ],
   "salida": [
-   "L",
-   15
+   "R",
+   25
   ],
-  "habilidad": "Carrera hacia la izquierda: conducto + cráneo + orbe hasta el checkpoint, luego portal sobre la barrera y remate con cráneo",
+  "habilidad": "Examen final (3 portales + 6 cráneos): Wavedash + K1–K3 + O1 → Wall-Bounce bajo E1 → Caída Infinita (P1↔P2→P3) por túnel E2 → Checkpoint → D1 + Portal 3 + K4–K6 ante O2",
   "notas": [
-   "Sala larga de 34 tiles con checkpoint intermedio en la isla central.",
-   "Desde la isla central, apunta sobre el dintel con pinchos hacia la bóveda izquierda `P` para teletransportarte sobre el segundo foso."
+   "La prueba más completa del juego antes del Jefe Final: exige 3 teletransportes, 6 Cráneos Flotantes, Wavedash, Wall-Bounce, Caída Infinita y precisión bajo Orbes y Conductos.",
+   "El último tramo culmina sobre la alfombra real con el **Checkpoint definitivo** que precede a la Sala 19 (Salón del Trono)."
   ],
-  "tiempo_s": 28,
-  "checkpoints": 2,
+  "tiempo_s": 88,
+  "checkpoints": 3,
   "gema": false,
   "orbes": [
    {
-    "c0": 21,
-    "r0": 13,
-    "c1": 21,
-    "r1": 7,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
+    "c0": 12,
+    "r0": 24,
+    "c1": 12,
+    "r1": 16,
+    "speed": 3.8,
+    "phase": 0.4
+   },
    {
-    "celdas": [
-     [
-      25,
-      10
-     ],
-     [
-      26,
-      10
-     ],
-     [
-      27,
-      10
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "##################################",
-   "##################################",
-   "........PPP.......................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   "..................................",
-   ".............^^..........EEE......",
-   ".......K.....##...................",
-   ".............##.........K.........",
-   ".............##....C.O............",
-   ".............##.PPP#............C.",
-   "#####........##.####.........#####",
-   "#####~~~~~~~~##~####~~~~~~~~~#####",
-   "#####~~~~~~~~##~####~~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 3.2,
-   "teleports": 1,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "34",
-  "nombre": "Pasillo de la Maestría",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Todas las Mecánicas · Gema 10",
-  "ancho": 32,
-  "alto": 20,
-  "originX": 246,
-  "originTop": 229,
-  "entrada": [
-   "R",
-   15
-  ],
-  "salida": [
-   "L",
-   15
-  ],
-  "habilidad": "Prueba de maestría total en horizontal: todas las mecánicas de la Fortaleza y la décima gema coleccionable",
-  "notas": [
-   "Alberga la **Gema #10** (última coleccionable del juego) en la bóveda superior sobre el checkpoint central.",
-   "Gema #10: desde la isla central, usa el muro escalable `W` (col 19) con wall-bounce/wall-jump para subir al balcón `=` (col 16, fila 6)."
-  ],
-  "tiempo_s": 30,
-  "checkpoints": 2,
-  "gema": true,
-  "orbes": [
-   {
-    "c0": 13,
-    "r0": 13,
-    "c1": 13,
-    "r1": 7,
-    "speed": 4.0,
-    "phase": 0.0
+    "c0": 45,
+    "r0": 22,
+    "c1": 45,
+    "r1": 14,
+    "speed": 3.8,
+    "phase": 0.2
    }
   ],
   "conductos": [
@@ -2591,391 +2073,123 @@
     "celdas": [
      [
       20,
-      10
+      18
      ],
      [
       21,
-      10
+      18
      ],
      [
       22,
-      10
+      18
      ]
     ],
-    "on_s": 1.1,
+    "on_s": 1.0,
     "off_s": 1.5,
     "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "################################",
-   "################################",
-   "................................",
-   "................................",
-   "................................",
-   "...................W............",
-   "...................W............",
-   "................G..W............",
-   "...................W............",
-   "..............=====W............",
-   "...................WEEE.........",
-   "................................",
-   ".......K...K...........K........",
-   ".............O..................",
-   "................C.............C.",
-   "#####..........####........#####",
-   "#####..........####........#####",
-   "#####..........####........#####",
-   "#####~~~~~~~~~~####~~~~~~~~#####",
-   "#####~~~~~~~~~~####~~~~~~~~#####"
-  ],
-  "verificada": {
-   "t": 5.58,
-   "teleports": 0,
-   "craneos_destruidos": 3,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "35",
-  "nombre": "Torre del Juicio",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Mixta (R→T) + W + E + K",
-  "ancho": 28,
-  "alto": 24,
-  "originX": 218,
-  "originTop": 232,
-  "entrada": [
-   "R",
-   18
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Giro vertical R→T: cruce sobre lava con cráneo y ascenso final entre conducto y orbe superior",
-  "notas": [
-   "Penúltima prueba del Crisol Arcano antes de la cúspide de la Fortaleza."
-  ],
-  "tiempo_s": 26,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 10,
-    "r0": 3,
-    "c1": 15,
-    "r1": 3,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
+   },
    {
     "celdas": [
      [
-      11,
+      30,
       10
      ],
      [
-      12,
-      10
+      30,
+      11
      ],
      [
-      13,
-      10
+      30,
+      12
      ]
     ],
-    "on_s": 1.1,
+    "on_s": 1.0,
     "off_s": 1.5,
-    "fase_s": 0.0
+    "fase_s": 0.6
    }
   ],
   "boss_fases": [],
   "filas": [
-   "###########....#############",
-   "###########....#############",
-   "##......W.......W...........",
-   "##......W.O.....W...........",
-   "##......W.......W...........",
-   "##......W.......W...........",
-   "##......W.......W...........",
-   "##......W=======W...........",
-   "##......W.......W...........",
-   "##......W.......W...........",
-   "##......W..EEE..W...........",
-   "##......W.......W...........",
-   "##......W.......W...........",
-   "##......W=======W...........",
-   "##......W...................",
-   "##......W..........K........",
-   "##......W...................",
-   "##......W.................C.",
-   "################.......#####",
-   "################.......#####",
-   "################.......#####",
-   "################.......#####",
-   "################~~~~~~~#####",
-   "################~~~~~~~#####"
+   "######################################################",
+   "######################################################",
+   ".......................PPPPP.###.............PPPP.....",
+   ".............................###......................",
+   ".............................###......................",
+   ".............................###......................",
+   ".............................###......................",
+   ".............................###......................",
+   ".............................vvv......................",
+   "..................#P..................................",
+   "..................#P..........E.......................",
+   "..................#P..........E.......................",
+   "..................#P..........E.......................",
+   "...................W.......................^^.........",
+   "...................W.........^^^...C.......##.........",
+   "...................W.........###.#####.DDD.##.K.......",
+   "...................W====.....###.#####.....##.........",
+   "...................W.......................##.........",
+   "...................WEEE....................##.........",
+   "...................W.......................##..K......",
+   "...................W.......................##.........",
+   "..............K............................##.........",
+   "..........K.......K.===....................##O..K.....",
+   "...........................................##.........",
+   ".C..........O..............................##......C..",
+   "######.................PPPPP...........PPPP##....#####",
+   "######~~~~~~~~~~~~~~~~~#####~~~~~~~~~~~####~~~~~~#####",
+   "######~~~~~~~~~~~~~~~~~#####~~~~~~~~~~~####~~~~~~#####"
   ],
   "verificada": {
-   "t": 8.88,
-   "teleports": 0,
-   "craneos_destruidos": 1,
+   "t": 11.76,
+   "teleports": 3,
+   "craneos_destruidos": 6,
    "boss_golpes": 0
   }
  },
  {
-  "id": "36",
-  "nombre": "Prueba Final del Crisol",
-  "zona": "E",
-  "zona_nombre": "El Crisol Arcano",
-  "tipo": "Ascenso Portal + K (B→R)",
-  "ancho": 26,
-  "alto": 24,
-  "originX": 218,
-  "originTop": 256,
+  "id": "19",
+  "nombre": "Salón del Trono (Jefe)",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
+  "tipo": "Boss Fight · 3 Fases (Portales + K + E/O)",
+  "ancho": 40,
+  "alto": 22,
+  "originX": 149,
+  "originTop": 204,
   "entrada": [
-   "B",
-   12
+   "L",
+   19
   ],
   "salida": [
    "R",
-   15
+   19
   ],
-  "habilidad": "Gran cierre del Crisol Arcano: portal lanzador + doble cráneo sorteando un orbe hacia el Salón del Trono",
+  "habilidad": "Jefe Final (3 fases · 40×22): 5 superficies PortalSurface + dash aéreo + combo con Cráneos K1/K2 esquivando 2 Orbes O, 2 Conductos E y losa D",
   "notas": [
-   "Última sala de plataformas intensas antes de la Zona F (Salón del Trono y Duelo contra el Villano)."
+   "Arena monumental de `40×22` tiles con la **Hechicera cautiva (`H`)** arriba del trono, fosos de lava en los bordes, estrado quebradizo `D` y 5 superficies `P`.",
+   "**Fase 1 (HP 3→2):** Villano en `(31, 10)`. Abre Azul en `P1` (piso oeste) y Naranja en `P4` (muro este), sal disparado a la izquierda y ejecuta **Dash `←`** (**Golpe 1**).",
+   "**Fase 2 (HP 2→1):** Villano se teletransporta a `(19, 6)` (bóveda central). Abre Azul en `P2` (piso este) y Naranja en `P5` (techo), cae en picada con **Dash `↓`** (**Golpe 2**), encadena el **Cráneo `K1`** debajo para recargar y escapa sobre `O1`.",
+   "**Fase 3 (HP 1→0):** Villano huye a `(11, 10)` tras el Cráneo escudo `K2`. Abre Azul en `P2` y Naranja en `P3` (muro oeste), sal catapultado a la derecha, atraviesa **`K2` con Dash `→`** y encadena inmediatamente **Dash `→`** contra el Villano (**Golpe 3 = Derrota**)!",
+   "Al derrotar al Villano se desbloquea el portón oriental (`R:19`) rumbo a la **Sala 20 (Cámara del Rescate)**."
   ],
-  "tiempo_s": 28,
+  "tiempo_s": 105,
   "checkpoints": 1,
   "gema": false,
   "orbes": [
    {
     "c0": 14,
-    "r0": 15,
-    "c1": 14,
-    "r1": 8,
-    "speed": 4.0,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "##########################",
-   "##########################",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##P.....................##",
-   "##P.....................##",
-   "##P.....................##",
-   "##P.......K.............##",
-   "##..............K.........",
-   "##........................",
-   "##........................",
-   "##........................",
-   "##............O.....######",
-   "##..................######",
-   "##..................######",
-   "##..................######",
-   "##..................######",
-   "##..................######",
-   "##............C.....######",
-   "#####PPP###....~~~~~######",
-   "###########====~~~~~######"
-  ],
-  "verificada": {
-   "t": 4.18,
-   "teleports": 1,
-   "craneos_destruidos": 2,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "37",
-  "nombre": "Calzada del Trono",
-  "zona": "F",
-  "zona_nombre": "Salón del Trono y Rescate",
-  "tipo": "Aproximación Dramática",
-  "ancho": 26,
-  "alto": 16,
-  "originX": 244,
-  "originTop": 254,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Último puente de tensión antes del trono: cráneo guardián, conducto pulsante y orbe oscuro",
-  "notas": [
-   "Inicia Zona F a la cúspide de la Fortaleza: la música y el fondo parallax anuncian el Salón del Trono."
-  ],
-  "tiempo_s": 18,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 17,
     "r0": 12,
-    "c1": 17,
-    "r1": 7,
-    "speed": 3.5,
-    "phase": 0.0
-   }
-  ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      16,
-      10
-     ],
-     [
-      17,
-      10
-     ],
-     [
-      18,
-      10
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.4,
-    "fase_s": 0.0
-   }
-  ],
-  "boss_fases": [],
-  "filas": [
-   "##########################",
-   "##########################",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "..........................",
-   "........K.......EEE.......",
-   "..........................",
-   ".C...............O........",
-   "######.....####.....######",
-   "######~~~~~####~~~~~######",
-   "######~~~~~####~~~~~######"
-  ],
-  "verificada": {
-   "t": 2.5,
-   "teleports": 0,
-   "craneos_destruidos": 1,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "38",
-  "nombre": "Antesala del Villano",
-  "zona": "F",
-  "zona_nombre": "Salón del Trono y Rescate",
-  "tipo": "Último Checkpoint",
-  "ancho": 22,
-  "alto": 16,
-  "originX": 270,
-  "originTop": 254,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Pausa dramática y último punto de guardado antes de cruzar el umbral del Jefe Final",
-  "notas": [
-   "Sala sin peligros letales diseñada para dar respiro emocional y asegurar respawn inmediato ante la Boss Fight (Sala 39)."
-  ],
-  "tiempo_s": 8,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [],
-  "conductos": [],
-  "boss_fases": [],
-  "filas": [
-   "######################",
-   "######################",
-   "......................",
-   "......................",
-   "......................",
-   "......................",
-   "......................",
-   "......................",
-   "......................",
-   ".......===..===.......",
-   "......................",
-   "......................",
-   "................C.....",
-   "######################",
-   "######################",
-   "######################"
-  ],
-  "verificada": {
-   "t": 2.44,
-   "teleports": 0,
-   "craneos_destruidos": 0,
-   "boss_golpes": 0
-  }
- },
- {
-  "id": "39",
-  "nombre": "Salón del Trono (Jefe)",
-  "zona": "F",
-  "zona_nombre": "Salón del Trono y Rescate",
-  "tipo": "Boss Fight · 3 Fases",
-  "ancho": 36,
-  "alto": 20,
-  "originX": 292,
-  "originTop": 258,
-  "entrada": [
-   "L",
-   17
-  ],
-  "salida": [
-   "R",
-   17
-  ],
-  "habilidad": "Jefe Final (3 fases): usar las 5 superficies PortalSurface + dash aéreo para golpear al Villano 3 veces esquivando O y E",
-  "notas": [
-   "Arena de 36×20 tiles con la Hechicera cautiva (`H`) suspendida en la bóveda central, fosos de lava en los bordes y 5 superficies `P`.",
-   "**Fase 1 (HP 3→2):** Villano en `(27, 9)` (flanco este). Abre portal azul en piso oeste (`x=10.5`) y naranja en muro este (`x=34`), sal disparado a la izquierda y golpea con dash `←`.",
-   "**Fase 2 (HP 2→1):** Villano se teletransporta (`Casteo_Portal`) a `(17, 6)` (bóveda central). Abre naranja en techo central (`x=18, y=17`) y azul en piso este (`x=25.5`), cae desde el techo y golpea con dash `↓`.",
-   "**Fase 3 (HP 1→0):** Villano huye a `(8, 9)` (flanco oeste). Abre naranja en muro oeste (`x=2`) y azul en piso este (`x=25.5`), sal catapultado a la derecha y remata con dash `→` (`Derrota`).",
-   "Al conectar el 3.er golpe, el Villano cae derrotado y se desbloquea el paso hacia la Sala 40 (Rescate de la Hechicera)."
-  ],
-  "tiempo_s": 90,
-  "checkpoints": 1,
-  "gema": false,
-  "orbes": [
-   {
-    "c0": 13,
-    "r0": 10,
-    "c1": 21,
-    "r1": 10,
+    "c1": 24,
+    "r1": 12,
     "speed": 4.0,
     "phase": 0.0
    },
    {
-    "c0": 11,
-    "r0": 15,
-    "c1": 15,
-    "r1": 15,
-    "speed": 3.2,
+    "c0": 12,
+    "r0": 17,
+    "c1": 16,
+    "r1": 17,
+    "speed": 3.4,
     "phase": 0.6
    }
   ],
@@ -2983,16 +2197,16 @@
    {
     "celdas": [
      [
-      16,
-      15
-     ],
-     [
-      17,
-      15
-     ],
-     [
       18,
-      15
+      17
+     ],
+     [
+      19,
+      17
+     ],
+     [
+      20,
+      17
      ]
     ],
     "on_s": 1.2,
@@ -3002,16 +2216,16 @@
    {
     "celdas": [
      [
-      22,
-      15
-     ],
-     [
-      23,
-      15
-     ],
-     [
       24,
-      15
+      17
+     ],
+     [
+      25,
+      17
+     ],
+     [
+      26,
+      17
      ]
     ],
     "on_s": 1.2,
@@ -3021,69 +2235,71 @@
   ],
   "boss_fases": [
    [
-    27,
-    9
+    31,
+    10
    ],
    [
-    17,
+    19,
     6
    ],
    [
-    8,
+    11,
     9
    ]
   ],
   "filas": [
-   "####################################",
-   "####################################",
-   "##..............PPPP..............##",
-   "##................................##",
-   "##....................H...........##",
-   "##................................##",
-   "#P................................P#",
-   "#P.......====..........====.......P#",
-   "#P................................P#",
-   "#P.........................V......P#",
-   "##...........O....................##",
-   "##................................##",
-   "##......======........======......##",
-   "...............======...............",
-   "....................................",
-   "...........O....EEE...EEE...........",
-   "......C.............................",
-   "###...###PPP############PPP###...###",
-   "###~~~########################~~~###",
-   "###~~~########################~~~###"
+   "########################################",
+   "########################################",
+   "##................PPPP................##",
+   "##....................................##",
+   "##.......................H............##",
+   "##....................................##",
+   "##....................................##",
+   "#P........DDDD............DDDD........P#",
+   "#P....................................P#",
+   "#P.....K..............................P#",
+   "#P.................K...........V......P#",
+   "##....................................##",
+   "##............O.......................##",
+   "##....................................##",
+   "##.......======..........======.......##",
+   ".................======.................",
+   "........................................",
+   "............O.....EEE...EEE.............",
+   "......C.................................",
+   "###...###PPPP##############PPPP###...###",
+   "###~~~############################~~~###",
+   "###~~~############################~~~###"
   ],
   "verificada": {
-   "t": 13.96,
+   "t": 16.92,
    "teleports": 3,
-   "craneos_destruidos": 0,
+   "craneos_destruidos": 2,
    "boss_golpes": 3
   }
  },
  {
-  "id": "40",
+  "id": "20",
   "nombre": "Cámara del Rescate",
-  "zona": "F",
-  "zona_nombre": "Salón del Trono y Rescate",
+  "zona": "D",
+  "zona_nombre": "Bastión del Villano y Rescate",
   "tipo": "Rescate + Meta Final (M)",
   "ancho": 26,
-  "alto": 16,
-  "originX": 328,
-  "originTop": 254,
+  "alto": 18,
+  "originX": 189,
+  "originTop": 200,
   "entrada": [
    "L",
-   13
+   15
   ],
   "salida": [
    "M",
    0
   ],
-  "habilidad": "Cierre triunfal: liberar a la Hechicera y tocar el Corazón/Altar final (M)",
+  "habilidad": "Cierre triunfal: liberar a la Hechicera (H) y tocar el Corazón/Altar final (M)",
   "notas": [
-   "Sala de cierre sin enemigos tras derrotar al Villano.",
-   "La Hechicera (`H`) se muestra libre sobre el altar junto a la meta final (`M`), completando Purr-tales."
+   "Sala de cierre dramático sin peligros letales tras derrotar al Villano en el Salón del Trono.",
+   "La Hechicera (`H`) se muestra libre sobre el altar ceremonial junto a la meta final (`M`), completando *Purr-tales*."
   ],
   "tiempo_s": 12,
   "checkpoints": 0,
@@ -3099,12 +2315,14 @@
    "........................##",
    "........................##",
    "........................##",
-   "................=====...##",
+   "........................##",
+   "...............=======..##",
+   "........................##",
    "........................##",
    "........................##",
    "................H...M...##",
-   "..............############",
-   "..........################",
+   ".............#############",
+   ".........#################",
    "##########################",
    "##########################",
    "##########################"

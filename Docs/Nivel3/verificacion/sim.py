@@ -7,7 +7,8 @@ y PortalManager/PortalGun, más las mecánicas exclusivas de la Fortaleza:
   - Cráneo flotante (K): tocarlo sin dash mata; atravesarlo con dash lo destruye y recarga el dash.
   - Orbe oscuro (O): peligro/proyectil móvil letal en patrulla lineal (mata incluso durante dash).
   - Conducto de energía (E): haz/trampa de energía fija o intermitente (ciclo ON/OFF configurable).
-  - Villano / Jefe Final (V): combate de 3 fases en Sala 39 (golpear con dash tras portales 3 veces).
+  - Plataforma que se desmorona (D): sólida al pisarla; tiembla 0.50 s, colapsa y reaparece en 2.50 s.
+  - Villano / Jefe Final (V): combate de 3 fases en Sala 19 (golpear con dash tras portales 3 veces).
   - Transiciones 2D en las 4 direcciones (L, R, B, T) y meta final (M).
 
 Mundo: x a la derecha, y hacia ARRIBA, 1 tile = 1 unidad. La sala ASCII (fila 0 = arriba)
@@ -67,6 +68,8 @@ ORB_R = 0.36
 BOSS_R = 0.95
 CONDUIT_ON_DEFAULT = 1.40
 CONDUIT_OFF_DEFAULT = 1.20
+CRUMBLE_SHAKE = 0.50
+CRUMBLE_RESPAWN = 2.50
 
 SOLID = set("#WP")
 HAZARD = set("^v<>~")
@@ -147,8 +150,16 @@ class EnergyConduit:
         return u < self.on_t
 
 
+class CrumbleGroup:
+    def __init__(self, gid, cells):
+        self.id = gid
+        self.cells = cells       # set de (cx, cy)
+        self.state = "intact"    # intact | shaking | gone
+        self.timer = 0.0
+
+
 class BossState:
-    """Jefe Final (Villano, Sala 39): 3 posiciones de vulnerabilidad, 3 golpes con dash."""
+    """Jefe Final (Villano, Sala 19): 3 posiciones de vulnerabilidad, 3 golpes con dash."""
     def __init__(self, phases):
         # phases: [(x, y), (x, y), (x, y)] en coordenadas de mundo
         self.phases = [(float(px), float(py)) for (px, py) in phases]
@@ -205,6 +216,10 @@ class Sim:
         self.portal_cd_until = -999.0
         self.prestep = (0.0, 0.0)
         self.teleports = 0
+        # plataformas que se desmoronan (agrupadas por tramo horizontal contiguo)
+        self.crumble_groups = []
+        self.crumble_by_cell = {}
+        self._init_crumbles()
         # entidades Nivel 3
         self.skulls = [[float(k[0]), float(k[1]), True] for k in skulls]
         self.orbs = [o if isinstance(o, DarkOrb) else DarkOrb(*o) for o in orbs]
@@ -216,9 +231,31 @@ class Sim:
         self.exited = False
         self.trace = []
 
+    def _init_crumbles(self):
+        gid = 0
+        for cy in range(self.room.h):
+            cx = 0
+            while cx < self.room.w:
+                if self.room.cell(cx, cy) == "D":
+                    cells = set()
+                    while cx < self.room.w and self.room.cell(cx, cy) == "D":
+                        cells.add((cx, cy))
+                        cx += 1
+                    grp = CrumbleGroup(gid, cells)
+                    self.crumble_groups.append(grp)
+                    for cell in cells:
+                        self.crumble_by_cell[cell] = grp
+                    gid += 1
+                else:
+                    cx += 1
+
     # ------------------------------------------------------------ geometría
     def aabb(self):
         return (self.x - PW / 2, self.y - PH / 2, self.x + PW / 2, self.y + PH / 2)
+
+    def is_crumble_solid(self, cx, cy):
+        grp = self.crumble_by_cell.get((cx, cy))
+        return grp is not None and grp.state != "gone"
 
     def overlaps(self, x0, y0, x1, y1, kinds):
         for cx in range(int(math.floor(x0)), int(math.floor(x1 - 1e-9)) + 1):
@@ -231,22 +268,33 @@ class Sim:
         c = self.room.cell(cx, cy)
         if c in SOLID:
             return True
+        if c == "D":
+            return self.is_crumble_solid(cx, cy)
         if c == "=" and moving_down_from is not None:
             return moving_down_from >= cy + 1 - 1e-6
         return False
 
-    def check_ground(self):
+    def check_ground(self, trigger_crumble=False):
         x0, y0, x1, y1 = self.aabb()
         w = PW * 0.9
         bx0, bx1, by0, by1 = self.x - w / 2, self.x + w / 2, y0 - GROUND_CHECK, y0
+        hit = False
         for cx in range(int(math.floor(bx0)), int(math.floor(bx1 - 1e-9)) + 1):
             for cy in range(int(math.floor(by0)), int(math.floor(by1 - 1e-9)) + 1):
                 c = self.room.cell(cx, cy)
                 if c in SOLID:
-                    return True
-                if c == "=" and y0 >= cy + 1 - 0.05:
-                    return True
-        return False
+                    hit = True
+                elif c == "D" and self.is_crumble_solid(cx, cy) and y0 >= cy + 1 - 0.12:
+                    hit = True
+                    if trigger_crumble:
+                        grp = self.crumble_by_cell[(cx, cy)]
+                        if grp.state == "intact":
+                            grp.state = "shaking"
+                            grp.timer = self.t + CRUMBLE_SHAKE
+                            self.trace.append(("desmorona", grp.id, round(self.t, 2)))
+                elif c == "=" and y0 >= cy + 1 - 0.05:
+                    hit = True
+        return hit
 
     def check_wall(self):
         x0, y0, x1, y1 = self.aabb()
@@ -293,8 +341,16 @@ class Sim:
         inp.dash_pressed = False
         inp.fire = None
 
+        # ---- Actualizar plataformas que se desmoronan ----
+        for grp in self.crumble_groups:
+            if grp.state == "shaking" and t >= grp.timer - 1e-9:
+                grp.state = "gone"
+                grp.timer = t + CRUMBLE_RESPAWN
+            elif grp.state == "gone" and t >= grp.timer - 1e-9:
+                grp.state = "intact"
+
         # ---- FixedUpdate de PlayerMovement ----
-        self.grounded = self.check_ground() and self.vy <= 0.1
+        self.grounded = self.check_ground(trigger_crumble=(self.vy <= 0.1)) and self.vy <= 0.1
         self.touch_wall, self.wall_side = self.check_wall()
         if self.grounded:
             self.last_grounded = t
@@ -622,7 +678,7 @@ class Sim:
                 cy += stepy
                 n = (0, -stepy)
             c = self.room.cell(cx, cy)
-            if c in SOLID or c in HAZARD:
+            if c in SOLID or c in HAZARD or (c == "D" and self.is_crumble_solid(cx, cy)):
                 return (cx, cy, n[0], n[1], ox + dx * tt, oy + dy * tt, c)
         return None
 

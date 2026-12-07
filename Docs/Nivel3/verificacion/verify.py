@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Verificador de rutas principales, Boss Fight (Sala 39) y geometría 2D del Nivel 3: La Fortaleza."""
+"""Verificador de rutas principales, Boss Fight (Sala 19) y geometría 2D del Nivel 3: La Fortaleza (20 salas)."""
 import sys
 import tas as T
 import salas  # noqa: F401

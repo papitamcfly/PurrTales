@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Generador de planos visuales y documentación completa del Nivel 3: La Fortaleza.
+Generador de planos visuales y documentación completa del Nivel 3: La Fortaleza (v2 · 20 salas · Máxima Dificultad).
 Usa EXCLUSIVAMENTE los sprites reales del proyecto (PPU = 16):
   - N3_Tileset_Fortaleza.png + N3_Tileset_Fortaleza_reglas.json
   - N3_Plataformas_Decoracion.png
   - Superficie_Portal_Universal.png + Superficie_Portal_Universal_reglas.json
   - N3_Lava_Arcana.png, N3_Craneo_Flotante.png, N3_Orbe_Oscuro.png, N3_Conducto_Energia.png
   - N2_Pinchos_Hierro.png (pinchos en muros/techos)
+  - N2_Plataforma_Desmorona.png (plataformas D que se desmoronan)
   - Villano.png, Hechicera.png
   - N3_Fondo_1_Salon_Lejano .. N3_Fondo_4_Particulas
   - N1_Gema, N1_Farol_Checkpoint, N1_Corazon_Meta, UI_Fuente_5x7, UI_Mapa_Gato
 
 Genera en Docs/Nivel3/:
   - Nivel3_Plano_General.png
-  - Nivel3_Zona_A.png .. Nivel3_Zona_F.png
-  - salas/sala_01.png .. sala_40.png
+  - Nivel3_Zona_A.png .. Nivel3_Zona_D.png
+  - salas/sala_01.png .. sala_20.png
   - Nivel3_Salas_ASCII.txt
   - Nivel3_Salas.json
   - Plano_Nivel3.md
@@ -45,12 +46,10 @@ ART_UI = os.path.join(REPO_ROOT, "Assets", "_Juego", "Art", "Purr-tales", "UI")
 os.makedirs(SALAS_PNG_DIR, exist_ok=True)
 
 ZONE_COLORS = {
-    "A": (255, 134, 92),    # Lava / Obsidiana cálida
-    "B": (184, 128, 255),   # Conductos arcanos violeta
-    "C": (102, 224, 248),   # Torreón interior cian
-    "D": (255, 212, 96),    # Galería de la inercia oro
-    "E": (255, 102, 178),   # Crisol arcano magenta
-    "F": (255, 236, 168),   # Salón del Trono real
+    "A": (255, 134, 92),    # Zona A · Puente de Obsidiana (lava cálida)
+    "B": (184, 128, 255),   # Zona B · Torreón de Conductos (violeta arcano)
+    "C": (102, 224, 248),   # Zona C · Crisol de la Inercia (cian eléctrico)
+    "D": (255, 224, 120),   # Zona D · Bastión del Villano y Rescate (oro real)
 }
 
 BG_DARK = (14, 9, 22, 255)
@@ -156,7 +155,7 @@ class ArtAssets:
         self.cond_v = cond_sheet.crop((16, 0, 32, 16))
         self.cond_spark = cond_sheet.crop((32, 0, 48, 16))
 
-        # 7. Pinchos de hierro (^ v > <) reutilizados de Nivel 2
+        # 7. Pinchos de hierro (^ v > <) y Plataforma que se desmorona (D) reutilizados de Nivel 2
         spikes = Image.open(os.path.join(ART_N2, "N2_Pinchos_Hierro.png")).convert("RGBA")
         self.spikes = {
             "^": spikes.crop((0, 0, 16, 16)),
@@ -164,6 +163,8 @@ class ArtAssets:
             ">": spikes.crop((32, 0, 48, 16)),
             "<": spikes.crop((48, 0, 64, 16)),
         }
+        crumble_raw = Image.open(os.path.join(ART_N2, "N2_Plataforma_Desmorona.png")).convert("RGBA").crop((0, 0, 16, 16))
+        self.crumble = self._accent_crumble(crumble_raw)
 
         # 8. Superficie Portal Universal (P)
         portal_sheet = Image.open(os.path.join(ART_PORTAL, "Superficie_Portal_Universal.png")).convert("RGBA")
@@ -221,6 +222,13 @@ class ArtAssets:
                 ng = min(255, int(g * 1.25 + 42))
                 nb = min(255, int(b * 1.38 + 56))
                 px[x, y] = (nr, ng, nb, a)
+        return out
+
+    @staticmethod
+    def _accent_crumble(tile):
+        out = tile.copy()
+        d = ImageDraw.Draw(out, "RGBA")
+        d.rectangle([0, 0, 15, 15], outline=(255, 194, 86, 210), width=1)
         return out
 
     @staticmethod
@@ -326,6 +334,8 @@ def render_room_native(room, sim_res, art, draw_grid=False):
                 else:
                     tile = art.plat_single
                 img.paste(tile, (px, py), tile)
+            elif ch == "D":
+                img.paste(art.crumble, (px, py), art.crumble)
             elif ch == "~":
                 above_lava = (r > 0 and room.g[r - 1][c] == "~")
                 tile = art.lava_deep if above_lava else art.lava_top
@@ -393,7 +403,7 @@ def render_room_native(room, sim_res, art, draw_grid=False):
                 img.paste(art.villano_idle, (px - 8, py - 8), art.villano_idle)
                 art.font.draw(img, px + 2, py - 18, "F1", color=(255, 130, 150), scale=1)
             elif ch == "H":
-                spr = art.hech_cautiva if room.id == "39" else art.hech_libre
+                spr = art.hech_cautiva if room.id == "19" else art.hech_libre
                 draw.ellipse([px - 10, py - 10, px + 26, py + 26], fill=(120, 220, 255, 55))
                 img.paste(spr, (px - 8, py - 16), spr)
             elif ch == "M":
@@ -523,12 +533,11 @@ def render_single_room_card(room, sim_res, art):
 
 
 # =============================================================================
-# Render por Zona (Nivel3_Zona_A..F.png) — 2 columnas limpias (1 col en Zona F)
+# Render por Zona (Nivel3_Zona_A..D.png) — 2 columnas limpias
 # =============================================================================
 
 def render_zone_sheet(zone_letter, zone_rooms, sims, art):
     zcol = ZONE_COLORS[zone_letter]
-    scale = 2 if zone_letter == "F" else 1  # Zona F a 2x (Boss Arena gigante nítida), A-E a 1x en 2 columnas? Mejor 2x en 2 columnas!
     scale = 2
     cards = []
     for r in zone_rooms:
@@ -555,7 +564,7 @@ def render_zone_sheet(zone_letter, zone_rooms, sims, art):
     banner_h = 56
     legend_h = 26
 
-    cols = 1 if zone_letter == "F" else 2
+    cols = 2
     rows_grid = [cards[i:i + cols] for i in range(0, len(cards), cols)]
     col_widths = [0] * cols
     for row_cards in rows_grid:
@@ -564,7 +573,7 @@ def render_zone_sheet(zone_letter, zone_rooms, sims, art):
     row_heights = [max(c.height for c in row_cards) for row_cards in rows_grid]
 
     content_w = sum(col_widths) + gap_x * (cols - 1)
-    total_w = max(content_w + pad_x * 2, 920)
+    total_w = max(content_w + pad_x * 2, 1080)
     total_h = banner_h + legend_h + pad_y + sum(row_heights) + gap_y * (len(rows_grid) - 1) + pad_y
 
     sheet = Image.new("RGBA", (total_w, total_h), BG_DARK)
@@ -582,6 +591,7 @@ def render_zone_sheet(zone_letter, zone_rooms, sims, art):
         ("K CRANEO", (255, 110, 178)),
         ("O ORBE", (210, 96, 255)),
         ("E CONDUCTO", (180, 92, 255)),
+        ("D DESMORONA", (255, 194, 86)),
         ("W ESCALABLE", (118, 226, 250)),
         ("G GEMA", (95, 235, 255)),
     ]
@@ -606,7 +616,7 @@ def render_zone_sheet(zone_letter, zone_rooms, sims, art):
 # =============================================================================
 
 def render_general_map(layout, sims, art):
-    px_per_tile = 5  # 354x274 -> 1770x1370 px + márgenes (ultra nítido!)
+    px_per_tile = 6  # 291x230 -> 1746x1380 px + márgenes (ultra nítido!)
     xs0 = [layout[r.id][0] for r in ROOMS]
     xs1 = [layout[r.id][0] + r.w for r in ROOMS]
     ys0 = [layout[r.id][1] - r.h for r in ROOMS]
@@ -624,16 +634,16 @@ def render_general_map(layout, sims, art):
 
     art.font.draw(
         canvas, pad, 12,
-        "NIVEL 3: LA FORTALEZA (MIXTO + JEFE FINAL)  -  40 SALAS  -  %dX%d TILES  -  0 TRASLAPES" % (
+        "NIVEL 3: LA FORTALEZA (V2 - MAXIMA DIFICULTAD)  -  20 SALAS  -  %dX%d TILES  -  0 TRASLAPES" % (
             max_x - min_x, max_y - min_y
         ),
         color=(255, 232, 168), scale=2
     )
     lx = pad
-    for z in ("A", "B", "C", "D", "E", "F"):
+    for z in ("A", "B", "C", "D"):
         col = ZONE_COLORS[z]
         draw.rectangle([lx, 44, lx + 10, 54], fill=col + (255,))
-        lx = art.font.draw(canvas, lx + 14, 43, "%s %s" % (z, ZONES[z]), color=col, scale=1) + 18
+        lx = art.font.draw(canvas, lx + 14, 43, "%s %s" % (z, ZONES[z]), color=col, scale=1) + 22
 
     for r in ROOMS:
         ox, otop = layout[r.id]
@@ -648,9 +658,9 @@ def render_general_map(layout, sims, art):
 
         zcol = ZONE_COLORS[r.zone]
         draw.rectangle([sx, sy, sx + rw - 1, sy + rh - 1], outline=zcol + (255,), width=2)
-        badge_w = 42 if r.id == "39" else 20
+        badge_w = 46 if r.id == "19" else 22
         draw.rectangle([sx + 2, sy + 2, sx + badge_w, sy + 15], fill=(12, 8, 22, 225))
-        lbl = "39 BOSS" if r.id == "39" else r.id
+        lbl = "19 BOSS" if r.id == "19" else r.id
         art.font.draw(canvas, sx + 4, sy + 3, lbl, color=zcol, scale=1)
 
     return canvas
@@ -672,20 +682,21 @@ def format_ascii_block(rows):
 
 def write_ascii_txt(layout, sims):
     lines = [
-        "LEYENDA NIVEL 3: LA FORTALEZA (1 carácter = 1 tile de 16 px = 1 unidad)",
+        "LEYENDA NIVEL 3: LA FORTALEZA v2 · 20 SALAS (1 carácter = 1 tile de 16 px = 1 unidad)",
         "  #  obsidiana / muro de fortaleza (Ground)      — NO se escala",
         "  W  muro escalable (Wall)                       — wall-slide / wall-jump / wall-bounce",
         "  P  superficie arcana universal (PortalSurface) — único lugar donde abre la pistola de portales",
         "  =  plataforma one-way (se atraviesa desde abajo; sello anti-bucle en entradas B)",
+        "  D  plataforma que se desmorona (N2_Plataforma_Desmorona) — tiembla 0.50 s, colapsa, reaparece 2.50 s",
         "  ~  lava arcana (N3_Lava_Arcana)                — letal al contacto",
         "  ^ v < >  pinchos de hierro (Hazard)            — hitbox de medio tile del lado de la base",
         "  K  cráneo flotante (N3_Craneo_Flotante)        — tocar sin dash mata; dash lo destruye y recarga dash",
         "  O  orbe oscuro (N3_Orbe_Oscuro)                — proyectil móvil letal incluso durante dash",
         "  E  conducto de energía (N3_Conducto_Energia)   — haz letal pulsante (ciclo ON/OFF especificado por sala)",
-        "  V  villano / Jefe Final (Sala 39, 3 fases)     — 3 golpes con portal + dash = derrota",
-        "  H  hechicera (cautiva en Sala 39, libre en 40)",
-        "  G  gema coleccionable (10 en total: 2 por zona A–E, todas verificadas con salida viva)",
-        "  C  checkpoint / farol de respawn               @  inicio (Sala 01)   M  meta final (Sala 40)   .  aire",
+        "  V  villano / Jefe Final (Sala 19, 3 fases)     — 3 golpes con portal + dash + combo K = derrota",
+        "  H  hechicera (cautiva en Sala 19, libre en 20)",
+        "  G  gema coleccionable (10 en total en Salas 01–18, todas verificadas con salida viva)",
+        "  C  checkpoint / farol de respawn               @  inicio (Sala 01)   M  meta final (Sala 20)   .  aire",
         "Filas de arriba hacia abajo (fila 0 = techo). En Unity: y_unity = alto - 1 - fila.",
         "Entrada/salida: ('L'|'R', fila_suelo) · ('B'|'T', col_ancla) · ('M', 0).",
         "",
@@ -785,19 +796,21 @@ def write_plano_md(layout, sims):
     ys1 = [layout[r.id][1] for r in ROOMS]
     tw, th = max(xs1) - min(xs0), max(ys1) - min(ys0)
     total_time = sum(r.time_est for r in ROOMS)
+    avg_tas = sum(sims[r.id].t for r in ROOMS[:18]) / 18.0
 
     lines = [
-        "# Nivel 3: La Fortaleza (\"Mixto · Máxima Velocidad + Jefe Final\") — Plano Completo (40 salas)",
+        "# Nivel 3: La Fortaleza (\"v2 · Mixto · Máxima Dificultad + Jefe Final\") — Plano Completo (20 salas)",
         "",
-        "Diseño verificado físicamente en `Docs/Nivel3/verificacion/` (réplica exacta de `PlayerMovement.cs`, `PlayerDash.cs` con Wavedash/Hyperdash/Wall-Bounce, `PortalManager.cs`, más las mecánicas exclusivas de La Fortaleza: Lava Arcana `~`, Cráneo Flotante `K`, Orbe Oscuro `O`, Conducto de Energía `E` y Duelo contra el Villano `V` de 3 fases).",
+        "Diseño recalibrado por encima del Nivel 1 (post-Buff) y del Nivel 2 (La Torre), verificado físicamente en `Docs/Nivel3/verificacion/` (réplica exacta de `PlayerMovement.cs`, `PlayerDash.cs` con Wavedash/Hyperdash/Wall-Bounce, `PortalManager.cs`, plataformas quebradizas `D`, Lava Arcana `~`, Cráneo Flotante `K`, Orbe Oscuro `O`, Conducto de Energía `E` y Duelo contra el Villano `V` de 3 fases).",
         "",
-        "- **Dimensiones totales de la fortaleza encadenada:** `%d × %d` tiles (`X: [%d, %d]`, `Y: [%d, %d]`), **40 salas**, **0 traslapes** de `RoomZone`." % (
+        "- **Dimensiones totales de la fortaleza encadenada:** `%d × %d` tiles (`X: [%d, %d]`, `Y: [%d, %d]`), **20 salas**, **4 zonas**, **0 traslapes** de `RoomZone`." % (
             tw, th, min(xs0), max(xs1), min(ys0), max(ys1)
         ),
-        "- **Encadenamiento real en 4 direcciones:** combina transiciones horizontales `R→L` / `L→R`, ascensos `T→B` (todos con sello `=` anti-bucle) y descenso de alta velocidad `B→T` (Salas `24 → 25`).",
-        "- **Portales activos desde la Sala 01** (`portalGunUnlockedAtStart = true`). Las salas amplias (26–36 tiles) aprovechan la **Vista Táctica (`Tab`)**.",
-        "- **10 Gemas coleccionables (`G`):** 2 por zona (Zonas A–E), todas verificadas `10/10` con ruta de recogida y salida viva en `verificacion/gemas.py`.",
-        "- **Tiempo estimado 1.ª partida:** ~%d min %02d s (%d s en 40 salas, incluyendo la Boss Fight)." % (total_time // 60, total_time % 60, total_time),
+        "- **Densidad y exigencia máxima (Salas 01–18):** TAS promedio **`%.2f s`** (`5.92 s – 16.10 s`), **18/18 salas de plataformeo** con cadenas aéreas obligatorias de **4 a 7 Cráneos Flotantes (`K`)** y portales encadenados (incluyendo Caída Infinita en `12` y `18`)." % avg_tas,
+        "- **Encadenamiento real en 4 direcciones:** combina corredores horizontales largos (`L→R` / `R→L`), ascensos técnicos (`T→B` con sello `=` anti-bucle en toda entrada `B`), salas mixtas en L (`L→T`, `B→L`, `R→T`, `B→R`) y descenso acelerador (`R→B→T→L` en Salas `12 → 13`).",
+        "- **Portales activos desde la Sala 01** (`portalGunUnlockedAtStart = true`). Las salas altas (`28–38` tiles) aprovechan la **Vista Táctica (`Tab`)**.",
+        "- **10 Gemas coleccionables (`G`):** repartidas en desvíos expertos en Salas `01, 03, 05, 07, 09, 10, 11, 13, 15, 17`, todas verificadas `10/10` (recogida + salida viva) en `verificacion/gemas.py`.",
+        "- **Tiempo estimado 1.ª partida:** ~%d min %02d s (%d s en 20 salas, incluyendo la Boss Fight)." % (total_time // 60, total_time % 60, total_time),
         "",
         "## Leyenda y Sprites Reales del Proyecto (PPU = 16)",
         "",
@@ -807,24 +820,26 @@ def write_plano_md(layout, sims):
         "| `W` | Muro escalable (`Wall`) | `N3_Tileset_Fortaleza.png` (tinte cian) | Permite Wall-Slide, Wall-Jump y Wall-Bounce |",
         "| `P` | Superficie arcana (`PortalSurface`) | `Superficie_Portal_Universal.png` | Única superficie válida para abrir portales azul/naranja |",
         "| `=` | Plataforma One-Way | `N3_Plataformas_Decoracion.png` | Se atraviesa desde abajo; sella las entradas `B` contra bucles |",
+        "| `D` | Plataforma que se desmorona | `N2_Plataforma_Desmorona.png` | Sólida al pisarla; tiembla `0.50 s`, colapsa y reaparece en `2.50 s` |",
         "| `~` | Lava arcana (`Hazard`) | `N3_Lava_Arcana.png` (16×32, 8 fr.) | Letal al contacto; cubre fosos y bordes de la arena |",
         "| `^ v < >` | Pinchos de hierro (`Hazard`) | `N2_Pinchos_Hierro.png` (64×16) | Hitbox letal de medio tile en muros/techos/dinteles |",
         "| `K` | Cráneo flotante | `N3_Craneo_Flotante.png` (11 fr.) | Tocarlo sin dash mata; atravesarlo con dash lo destruye y recarga dash |",
         "| `O` | Orbe oscuro | `N3_Orbe_Oscuro.png` (8 fr.) | Proyectil móvil en patrulla lineal; siempre letal (incluso con dash) |",
         "| `E` | Conducto de energía | `N3_Conducto_Energia.png` (48×16, 8 fr.) | Haz de energía de 3 tiles; letal en fase ON, seguro en fase OFF |",
-        "| `V` | Villano (Jefe Final) | `Villano.png` (32×32, 21 fr.) | Jefe de 3 fases en Sala 39; golpear con dash tras portales 3 veces |",
-        "| `H` | Hechicera | `Hechicera.png` (32×32, 10 fr.) | Cautiva al fondo/arriba en Sala 39; liberada en Sala 40 |",
-        "| `G` | Gema coleccionable | `N1_Gema.png` | 10 coleccionables opcionales (2 por zona A–E, `10/10` verificadas) |",
-        "| `C` | Checkpoint / Farol | `N1_Farol_Checkpoint.png` | Punto de respawn (incluye checkpoints intermedios en salas largas) |",
-        "| `@` / `M` | Inicio / Meta Final | `UI_Mapa_Gato.png` / `N1_Corazon_Meta.png` | Inicio del nivel (Sala 01) y cierre final (Sala 40) |",
+        "| `V` | Villano (Jefe Final) | `Villano.png` (32×32, 21 fr.) | Jefe de 3 fases en Sala 19; 3 golpes con portal + dash + combo `K` |",
+        "| `H` | Hechicera | `Hechicera.png` (32×32, 10 fr.) | Cautiva al fondo/arriba en Sala 19; liberada en Sala 20 |",
+        "| `G` | Gema coleccionable | `N1_Gema.png` | 10 coleccionables opcionales expertos (`10/10` verificadas) |",
+        "| `C` | Checkpoint / Farol | `N1_Farol_Checkpoint.png` | Punto de respawn (checkpoint intermedio solo en salas >10 s TAS) |",
+        "| `@` / `M` | Inicio / Meta Final | `UI_Mapa_Gato.png` / `N1_Corazon_Meta.png` | Inicio del nivel (Sala 01) y cierre final (Sala 20) |",
         "",
-        "## Tabla Resumen de las 40 Salas",
+        "## Tabla Resumen de las 20 Salas",
         "",
-        "| Sala | Nombre | Zona | Dim. | Dir. | Mecánica principal | Gemas | Checkpoints | Tiempo est. |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Sala | Nombre | Zona | Dim. | Dir. | TAS | Portales | Cráneos (`K`) | `O` / `E` | Gema | `C` |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     gem_idx = 0
     for r in ROOMS:
+        s = sims[r.id]
         has_g = r.count("G") > 0
         if has_g:
             gem_idx += 1
@@ -834,53 +849,54 @@ def write_plano_md(layout, sims):
         cp = r.count("C")
         cp_lbl = str(cp) if cp else "—"
         dir_short = "%s→%s" % (r.entry[0], r.exit[0])
-        lines.append("| `%s` | %s | %s · %s | `%d×%d` | `%s` | %s | %s | %s | ~%d s |" % (
-            r.id, r.name, r.zone, ZONES[r.zone], r.w, r.h, dir_short, r.kind, g_lbl, cp_lbl, r.time_est
+        skulls_k = sum(1 for k in s.skulls if not k[2])
+        k_lbl = "%d/%d" % (skulls_k, len(s.skulls)) if s.skulls else "—"
+        lines.append("| `%s` | %s | %s · %s | `%d×%d` | `%s` | `%.2f s` | `%d` | `%s` | `%d / %d` | %s | %s |" % (
+            r.id, r.name, r.zone, ZONES[r.zone], r.w, r.h, dir_short, s.t, s.teleports, k_lbl,
+            len(s.orbs), len(s.conduits), g_lbl, cp_lbl
         ))
     lines.append("")
 
-    # Sección dedicada de diseño de la Boss Fight (Sala 39)
+    # Sección dedicada de diseño de la Boss Fight (Sala 19)
     lines.extend([
-        "## Diseño de la Boss Fight — Sala 39: Salón del Trono (`36 × 20` tiles)",
+        "## Diseño de la Boss Fight — Sala 19: Salón del Trono (`40 × 22` tiles)",
         "",
-        "La **Sala 39** es el clímax de *Purr-tales*. Combina toda la maestría de portales, dash aéreo y lectura de peligros en una arena amplia con **5 superficies `PortalSurface` (`P`)** estratégicas, plataformas `OneWay` (`=`) en dos alturas, fosos de lava arcana (`~`) en los bordes y la **Hechicera cautiva (`H`)** suspendida en lo alto del fondo (`col 22, fila 4`) animando al jugador (`Idle_Cautiva` / `Pidiendo_Ayuda`).",
+        "La **Sala 19** es el clímax definitivo de *Purr-tales*. Combina portales, dash aéreo, combos de recarga con **Cráneos Flotantes (`K1`, `K2`)**, plataformas quebradizas (`D`), **2 Orbes Oscuros (`O1`, `O2`)** y **2 Conductos de Energía (`E1`, `E2`)** en una arena monumental con **5 superficies `PortalSurface` (`P`)** y la **Hechicera cautiva (`H`)** suspendida en la bóveda (`col 25, fila 4`).",
         "",
-        "### Anatomía de la Arena",
-        "- **Piso principal de obsidiana:** columnas `6..29` (fila `17`, `y = 3`).",
-        "- **Fosos de lava laterales:** columnas `3..5` y `30..32` (castigan el mal posicionamiento en los bordes).",
+        "### Anatomía de la Arena (`40 × 22`)",
+        "- **Piso principal de obsidiana:** columnas `6..33` (fila `19`, `y = 3`).",
+        "- **Fosos de lava laterales:** columnas `3..5` y `34..36` (castigan el mal posicionamiento en los bordes).",
         "- **5 Superficies de Portales (`P`):**",
-        "  1. `P` Piso Oeste (`cols 9..11`, fila `17`) — lanzadera hacia muro este o techo.",
-        "  2. `P` Piso Este (`cols 24..26`, fila `17`) — lanzadera hacia techo central o muro oeste.",
-        "  3. `P` Muro Oeste (`col 1`, filas `6..9`, normal `+X`) — cañón horizontal hacia el flanco oeste/centro.",
-        "  4. `P` Muro Este (`col 34`, filas `6..9`, normal `-X`) — cañón horizontal hacia el flanco este/centro.",
-        "  5. `P` Bóveda Techo (`cols 16..19`, fila `2`, normal `-Y`) — caída en picada directa sobre el centro.",
-        "- **Plataformas `OneWay` (`=`):** dos plataformas medias (`8..13` y `22..27`, fila `12`), estrado central (`15..20`, fila `13`) y dos galerías altas (`9..12` y `23..26`, fila `7`) para esquivar y reposicionarse.",
+        "  1. `P1` Piso Oeste (`cols 9..12`, fila `19`) — lanzadera hacia muro este o techo.",
+        "  2. `P2` Piso Este (`cols 27..30`, fila `19`) — lanzadera hacia bóveda techo o muro oeste.",
+        "  3. `P3` Muro Oeste (`col 1`, filas `7..10`, normal `+X`) — cañón horizontal hacia `K2` y Fase 3.",
+        "  4. `P4` Muro Este (`col 38`, filas `7..10`, normal `-X`) — cañón horizontal hacia Fase 1.",
+        "  5. `P5` Bóveda Techo (`cols 18..21`, fila `2`, normal `-Y`) — picada directa sobre Fase 2 y `K1`.",
+        "- **Plataformas tácticas:** nivel medio `=` (`9..14` y `25..30`, fila `14`), estrado central `=` (`17..22`, fila `15`, no bloquea líneas de tiro) y galerías altas quebradizas `D` (`10..13` y `26..29`, fila `7`).",
         "",
         "### Las 3 Fases del Villano (`Villano.png` — 21 frames de 32×32)",
         "",
-        "| Fase | HP | Posición del Villano | Animaciones usadas | Patrón de ataque (`O` + `E`) | Estrategia Portal + Dash (verificada) |",
-        "| --- | --- | --- | --- | --- | --- |",
-        "| **Fase 1** | `3 → 2` | Flanco aéreo Este `(col 27, fila 9)` · `(27.5, 10.5)` | `Idle_Flotando` (fr. 0–7) → `Casteo_Portal` (fr. 8–11) → `Dano` (fr. 12–15) | **Orbe Oscuro `O1`** barre el centro (`cols 13..21, fila 10`, `v=4.0 u/s`) + **Conducto `E1`** pulsa bajo el centro (`on 1.2s / off 1.6s`). | Abre **Azul** en `P` Piso Oeste (`x=10.5`) y **Naranja** en `P` Muro Este (`x=34, y=12`); cae al azul, sal lanzado a la izquierda y ejecuta **Dash `←`** directo al Villano (**Golpe 1**). |",
-        "| **Fase 2** | `2 → 1` | Bóveda Central Alta `(col 17, fila 6)` · `(17.5, 13.5)` | `Casteo_Portal` (teletransporte) → `Idle_Flotando` → `Dano` | Se activan **Conducto `E2`** (flanco bajo este, en contrafase `1.4s`) y **Orbe Oscuro `O2`** en la zona baja oeste (`cols 11..15, fila 15`, `v=3.2 u/s`), manteniendo `O1` en el centro. | Espera a que `O1` pase a la izquierda (`x < 14.5`). Abre **Azul** en `P` Piso Este (`x=25.5`) y **Naranja** en `P` Techo Central (`x=17.5, y=17`); cae desde el techo y ejecuta **Dash `↓`** sobre el Villano (**Golpe 2**), usando la recarga de dash para escapar a la derecha (`→`). |",
-        "| **Fase 3** | `1 → 0` | Flanco aéreo Oeste `(col 8, fila 9)` · `(8.5, 10.5)` | `Casteo_Portal` rápido → `Idle_Flotando` → `Dano` → `Derrota` (fr. 16–20) | Todos los peligros activos simultáneamente (`E1`, `E2` alternados + `O1`, `O2` cruzando la arena), presionando el piso central. | Desde el piso este, abre **Azul** en `P` Piso Este (`x=25.5`) y **Naranja** en `P` Muro Oeste (`x=2, y=12`); entra al azul, sal disparado a la derecha y remata con **Dash `→`** directo al Villano (**Golpe 3 = Derrota**). |",
+        "| Fase | HP | Posición del Villano | Peligros y Cráneos (`K`, `O`, `E`) | Estrategia Portal + Dash + Cráneo (verificada) |",
+        "| --- | --- | --- | --- | --- |",
+        "| **Fase 1** | `3 → 2` | Flanco aéreo Este `(col 31, fila 10)` · `(31.5, 11.5)` | `O1` barre el centro (`14..24, fila 12`, `v=4.0 u/s`) + `E1` bajo central (`on 1.2s / off 1.6s`). | Abre **Azul** en `P1` Piso Oeste (`x=10.5`) y **Naranja** en `P4` Muro Este (`x=38, y=13`); cae al azul, sal disparado a la izquierda y ejecuta **Dash `←`** (**Golpe 1**). |",
+        "| **Fase 2** | `2 → 1` | Bóveda Central Alta `(col 19, fila 6)` · `(19.5, 15.5)` | Se suma **Cráneo `K1`** `(19, 10)` debajo del jefe + `E2` en contrafase (`1.4s`) + `O2` bajo oeste (`12..16, fila 17`). | Espera a que `O1` pase a la izquierda (`x < 16`). Abre **Azul** en `P2` Piso Este (`x=28.5`) y **Naranja** en `P5` Techo (`x=19.5, y=19`); cae con **Dash `↓`** (**Golpe 2**), encadena **Dash `↓` sobre `K1`** (recarga extra) y escapa con **Dash `→`** a `=` este. |",
+        "| **Fase 3** | `1 → 0` | Flanco aéreo Oeste `(col 11, fila 9)` · `(11.5, 12.5)` | **Cráneo escudo `K2`** `(7, 9)` bloquea el frente + `O1`/`O2` y `E1`/`E2` activos en simultáneo. | Abre **Azul** en `P2` Piso Este (`x=28.5`) y **Naranja** en `P3` Muro Oeste (`x=2, y=13`); sal catapultado a la derecha, atraviesa **`K2` con Dash `→`** (recarga instantánea) y encadena **Dash `→`** directo al Villano (**Golpe 3 = Derrota**). |",
         "",
-        "### Ventana de Vulnerabilidad, Derrota y Secuencia de Rescate (Sala 40)",
-        "1. **Ventana de vulnerabilidad (`Dano`, fr. 12–15):** Al conectar cada golpe con dash, el Villano reproduce su flash blanco de daño, otorga `0.50 s` de invulnerabilidad, **recarga instantáneamente el dash del jugador** para permitir una salida limpia en el aire y se teletransporta (`Casteo_Portal`, fr. 8–11) a la posición de la siguiente fase.",
-        "2. **Derrota (`Derrota`, fr. 16–20):** Tras el 3.er golpe, el Villano se desintegra en partículas arcanas, se apagan los conductos/orbes, se rompe la prisión de la Hechicera y **se desbloquea el portón oriental (`R:17`)**.",
-        "3. **Sala 40 · Cámara del Rescate (`26 × 16`):** El jugador cruza el foso de lava derecho hacia la sala final sin peligros, asciende la escalinata ceremonial donde la **Hechicera liberada (`H`, `Hechicera.png` fr. 6–9)** lo recibe junto al altar y toca la **Meta Final (`M`)** para completar *Purr-tales*.",
+        "### Derrota y Secuencia de Rescate (Sala 20)",
+        "1. **Ventana de vulnerabilidad (`Dano`, fr. 12–15):** Al conectar cada golpe con dash, el Villano otorga `0.50 s` de invulnerabilidad, **recarga instantáneamente el dash del jugador** y se teletransporta (`Casteo_Portal`, fr. 8–11) a la siguiente fase.",
+        "2. **Derrota (`Derrota`, fr. 16–20):** Tras el 3.er golpe se desbloquea el portón oriental (`R:19`) cruzando sobre `=` y el foso de lava derecho.",
+        "3. **Sala 20 · Cámara del Rescate (`26 × 18`):** Cierre ceremonial sin peligros donde la **Hechicera liberada (`H`, `Hechicera.png` fr. 6–9)** recibe al gato junto al altar final (`M`).",
         "",
     ])
 
     zone_desc = {
-        "A": "Entrada horizontal de alta velocidad sobre lava arcana (`~`), portales activos desde la Sala 01, introducción a los Cráneos Flotantes (`K`) y giro vertical en L (`06`). **Gemas #1 (03) y #2 (06).**",
-        "B": "Recorrido mixto horizontal/vertical hacia el ala oeste; introduce los Conductos de Energía pulsantes (`E`) y los Orbes Oscuros (`O`). **Gemas #3 (09) y #4 (12).**",
-        "C": "Ascenso vertical técnico de 144 tiles por el Torreón Interior encadenando muros escalables `W`, cráneos aéreos `K`, portales de largo alcance (`Tab`) y un anexo lateral anti-fatiga (`17–18`). **Gemas #5 (15) y #6 (18).**",
-        "D": "Velocidad pura por la galería superior de la Fortaleza: wavedashes/hyperdashes sobre lava, cañón gravitatorio de portales (`22`), descenso real `B→T` (`24→25`) y cadenas de 4 cráneos (`26`). **Gemas #7 (22) y #8 (26).**",
-        "E": "Maestría total en 9 salas combinando todas las mecánicas (portales aéreos, `~`, `K`, `O`, `E`, `W`) con checkpoints intermedios en las salas largas (`30`, `33`, `34`). **Gemas #9 (30) y #10 (34).**",
-        "F": "Clímax final en la cúspide de la Fortaleza: Calzada del Trono (`37`), Antesala con último checkpoint (`38`), Duelo de 3 fases contra el Villano (`39`) y Cámara del Rescate de la Hechicera (`40`).",
+        "A": "Inicio intenso sin tutoriales: corredores largos de `42–56` tiles sobre lava arcana (`~`) exigiendo **Wavedash**, cadenas obligatorias de **4–6 Cráneos Flotantes (`K`)**, plataformas quebradizas (`D`), Wall-Bounce y primeros flings por portales hasta el Bastión de Acceso (`L→T`). **Gemas #1 (01), #2 (03) y #3 (05).**",
+        "B": "Ascenso técnico vertical y mixto en L/S (`28–36` tiles de alto, **Vista Táctica `Tab`**) combinando escaleras verticales de Cráneos (`K`), Wall-Bounce entre Conductos (`E`) y Orbes (`O`), cañones horizontales y doble fling reutilizando el mismo pozo (`09`). **Gemas #4 (07), #5 (09) y #6 (10).**",
+        "C": "Pantallas maratón mixtas (`40–60` tiles de ancho o `30–36` de alto): **Caída Infinita entre portales** con recolocación en pleno vuelo (`12`), transición en caída libre `B→T` (`12→13`), doble fling con 6 Cráneos (`11`, `13`) y corredor final de 58 tiles (`14`). Checkpoints intermedios solo en salas >10 s (`11`, `13`). **Gemas #7 (11) y #8 (13).**",
+        "D": "Clímax absoluto: las 4 pruebas más exigentes del juego (`15–18`, hasta `38` tiles de alto, `3` portales encadenados, cambios de eje `V↔H` y `6–7` Cráneos por sala), el **Duelo de 3 Fases contra el Villano (`19`, `40×22`)** con combos de `K`/`O`/`E` y la **Cámara del Rescate (`20`)**. **Gemas #9 (15) y #10 (17).**",
     }
 
-    for z in ("A", "B", "C", "D", "E", "F"):
+    for z in ("A", "B", "C", "D"):
         lines.append("## Zona %s · %s" % (z, ZONES[z]))
         lines.append("")
         lines.append(zone_desc[z])
@@ -891,10 +907,12 @@ def write_plano_md(layout, sims):
             s = sims[r.id]
             ox, otop = layout[r.id]
             extra_stat = ", boss: %d/%d golpes" % (s.boss.hits, len(s.boss.phases)) if s.boss else ""
+            skulls_k = sum(1 for k in s.skulls if not k[2])
             lines.append("### %s · %s" % (r.id, r.name))
             lines.append("")
-            lines.append("**%s** · %d × %d tiles · origen 2D `(%d, %d)` · entrada: %s · salida: %s · ~%d s *(TAS %.2f s, portales: %d%s)*" % (
-                r.kind, r.w, r.h, ox, otop, fmt_dir(r.entry), fmt_dir(r.exit), r.time_est, s.t, s.teleports, extra_stat
+            lines.append("**%s** · %d × %d tiles · origen 2D `(%d, %d)` · entrada: %s · salida: %s · ~%d s *(TAS %.2f s, portales: %d, K: %d/%d%s)*" % (
+                r.kind, r.w, r.h, ox, otop, fmt_dir(r.entry), fmt_dir(r.exit), r.time_est, s.t, s.teleports,
+                skulls_k, len(s.skulls), extra_stat
             ))
             lines.append("")
             lines.append("**Exige:** %s" % r.skill)
@@ -911,41 +929,43 @@ def write_plano_md(layout, sims):
         f.write("\n".join(lines))
 
 
-def write_readme_md(layout):
+def write_readme_md(layout, sims):
     xs0 = [layout[r.id][0] for r in ROOMS]
     xs1 = [layout[r.id][0] + r.w for r in ROOMS]
     ys0 = [layout[r.id][1] - r.h for r in ROOMS]
     ys1 = [layout[r.id][1] for r in ROOMS]
     tw, th = max(xs1) - min(xs0), max(ys1) - min(ys0)
+    avg_tas = sum(sims[r.id].t for r in ROOMS[:18]) / 18.0
 
-    txt = """# Nivel 3: La Fortaleza ("Mixto · Máxima Velocidad + Jefe Final") — Planos Verificados (40 salas)
+    txt = """# Nivel 3: La Fortaleza ("v2 · Mixto · Máxima Dificultad + Jefe Final") — Planos Verificados (20 salas)
 
-Planos visuales renderizados con los sprites reales del proyecto, mapas ASCII/JSON y simulación física completa del **Nivel 3: La Fortaleza** listos para revisión antes de construir `Nivel3_Fortaleza.unity` (Fase 2).
+Planos visuales renderizados con los sprites reales del proyecto, mapas ASCII/JSON y simulación física completa del **Nivel 3: La Fortaleza (v2)** — recalibrado a **20 pantallas largas, mixtas y de máxima exigencia** por encima del Nivel 1 (post-Buff) y del Nivel 2 (La Torre).
 
-- **Dimensiones totales de la fortaleza:** `{tw} × {th}` tiles (`40` salas, `6` zonas, **0 traslapes** de `RoomZone`).
-- **Recorrido mixto en 4 direcciones:** combina corredores horizontales de alta velocidad (`L→R` / `R→L`), ascensos verticales técnicos (`T→B` con sello `=` anti-bucle) y descenso acelerador (`B→T` en Salas `24 → 25`).
+- **Dimensiones totales de la fortaleza:** `{tw} × {th}` tiles (`20` salas, `4` zonas `A–D`, **0 traslapes** de `RoomZone`).
+- **Dificultad clímax (Salas 01–18):** TAS promedio **`{avg:.2f} s`** (`5.92 s – 16.10 s`), **18/18 salas de plataformeo** con cadenas aéreas de **4–7 Cráneos Flotantes (`K`)**, portales encadenados (`1–3` por sala, incluyendo Caída Infinita en `12` y `18`), plataformas quebradizas (`D`), Orbes Oscuros (`O`) y Conductos de Energía (`E`).
+- **Recorrido mixto en 4 direcciones:** combina corredores largos (`L→R` / `R→L`), ascensos verticales (`T→B` con sello `=` anti-bucle), salas en L (`L→T`, `B→L`, `R→T`, `B→R`) y descenso de alta velocidad (`B→T` en Salas `12 → 13`).
 - **Portales activos desde la Sala 01** (`portalGunUnlockedAtStart = true`).
-- **10 Gemas coleccionables (`G`):** 2 por cada Zona A–E (`03, 06, 09, 12, 15, 18, 22, 26, 30, 34`), todas verificadas `10/10` (recogida + salida viva).
-- **Boss Fight verificada (Sala 39):** arena de `36 × 20` tiles con 3 fases de combate usando portales + dash, esquivando `N3_Orbe_Oscuro` y `N3_Conducto_Energia`, culminando en el rescate de la Hechicera (`Sala 40`).
+- **10 Gemas coleccionables (`G`):** desvíos de dificultad experta en Salas `01, 03, 05, 07, 09, 10, 11, 13, 15, 17`, todas verificadas **`10/10`** (recogida + salida viva).
+- **Boss Fight verificada (Sala 19):** arena monumental de `40 × 22` tiles con 3 fases de combate usando 5 superficies `P`, dash aéreo y combos de recarga con Cráneos (`K1`, `K2`) esquivando `O1`/`O2` y `E1`/`E2`, culminando en el rescate de la Hechicera (`Sala 20`).
 
 ## Archivos entregados
 
-- `Nivel3_Plano_General.png` — Mapa completo 2D de las 40 salas encadenadas (silueta mixta horizontal + vertical sin traslapes).
-- `Nivel3_Zona_A.png` .. `Nivel3_Zona_F.png` — Hojas por zona renderizadas con `N3_Tileset_Fortaleza.png`, sprites reales y ruta TAS verificada (blanco = trayectoria, azul/naranja = portales).
-- `salas/sala_01.png` .. `salas/sala_40.png` — Imagen individual de cada sala a `32 px/tile` con rejilla y coordenadas fila/columna legibles.
-- `Plano_Nivel3.md` — Documento maestro: tabla resumen de las 40 salas, sección dedicada de la Boss Fight (Fases 1–3) y mapas ASCII numerados con notas.
-- `Nivel3_Salas_ASCII.txt` — Planos ASCII puros de las 40 salas con leyenda y ciclos de `E`/`O`.
+- `Nivel3_Plano_General.png` — Mapa completo 2D de las 20 salas encadenadas (silueta mixta horizontal + vertical sin traslapes).
+- `Nivel3_Zona_A.png` .. `Nivel3_Zona_D.png` — Hojas por zona renderizadas con `N3_Tileset_Fortaleza.png`, sprites reales y ruta TAS verificada (blanco = trayectoria, azul/naranja = portales).
+- `salas/sala_01.png` .. `salas/sala_20.png` — Imagen individual de cada sala a `32 px/tile` con rejilla y coordenadas fila/columna legibles.
+- `Plano_Nivel3.md` — Documento maestro: tabla resumen de las 20 salas con métricas TAS, sección dedicada de la Boss Fight (Fases 1–3) y mapas ASCII numerados con notas.
+- `Nivel3_Salas_ASCII.txt` — Planos ASCII puros de las 20 salas con leyenda y ciclos de `E`/`O`.
 - `Nivel3_Salas.json` / `Nivel3_Salas_Unity.json` — Exportación estructurada con `originX`, `originTop`, orbes, conductos y fases del jefe lista para el constructor de Unity en Fase 2.
 
 ## Reproducir la verificación física
 
 ```bash
-python3 Docs/Nivel3/verificacion/verify.py        # 40/40 salas + Boss Fight 3/3 + 0 traslapes
+python3 Docs/Nivel3/verificacion/verify.py        # 20/20 salas + Boss Fight 3/3 + 0 traslapes
 python3 Docs/Nivel3/verificacion/gemas.py         # 10/10 gemas (recogida + salida viva)
 python3 Docs/Nivel3/verificacion/export_unity.py  # regenera Nivel3_Salas_Unity.json
 python3 Docs/Nivel3/verificacion/render_docs.py   # regenera PNGs, ASCII, JSON y Markdown
 ```
-""".format(tw=tw, th=th)
+""".format(tw=tw, th=th, avg=avg_tas)
     with open(os.path.join(OUT_DIR, "README.md"), "w", encoding="utf-8") as f:
         f.write(txt)
 
@@ -959,7 +979,7 @@ def main():
     if errors:
         raise RuntimeError("Errores de geometría:\n" + "\n".join(errors))
 
-    print("Simulando 40 salas...")
+    print("Simulando %d salas..." % len(ROOMS))
     sims = {}
     for r in ROOMS:
         s = r.make_sim()
@@ -971,13 +991,13 @@ def main():
 
     art = ArtAssets()
 
-    print("Renderizando salas individuales (sala_01..40.png)...")
+    print("Renderizando salas individuales (sala_01..20.png)...")
     for r in ROOMS:
         card = render_single_room_card(r, sims[r.id], art)
         card.save(os.path.join(SALAS_PNG_DIR, "sala_%s.png" % r.id))
 
-    print("Renderizando hojas por zona (Nivel3_Zona_A..F.png)...")
-    for z in ("A", "B", "C", "D", "E", "F"):
+    print("Renderizando hojas por zona (Nivel3_Zona_A..D.png)...")
+    for z in ("A", "B", "C", "D"):
         zrooms = [r for r in ROOMS if r.zone == z]
         sheet = render_zone_sheet(z, zrooms, sims, art)
         sheet.save(os.path.join(OUT_DIR, "Nivel3_Zona_%s.png" % z))
@@ -990,7 +1010,7 @@ def main():
     write_ascii_txt(layout, sims)
     write_salas_json(layout, sims)
     write_plano_md(layout, sims)
-    write_readme_md(layout)
+    write_readme_md(layout, sims)
 
     print("LISTO: todos los entregables de Docs/Nivel3/ generados correctamente.")
 
