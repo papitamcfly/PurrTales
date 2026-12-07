@@ -232,46 +232,45 @@ def sol13(s):
 r.solution = sol13
 
 # -----------------------------------------------------------------------------
-r = room("14", "Rellano", "B", "Híbrido", 30, 22)
+r = room("14", "Rellano", "B", "Híbrido", 30, 30)
 r.legacy = "11"
 r.frame(top=2)
-r.rect(0, 8, 4, 21, "#")                     # repisa de entrada (alta)
-r.rect(5, 20, 13, 21, "#")                   # fondo del pozo
-r.rect(6, 20, 9, 20, "P")                    # piso claro del pozo
-r.rect(14, 12, 15, 21, "#")                  # pilar
-r.rect(14, 12, 15, 12, "P")                  # cima clara del pilar
-r.rect(16, 21, 26, 21, "^")
-r.rect(18, 7, 23, 8, "#")                    # rellano intermedio
-r.add("gear", a=(24, 7), b=(24, 3), w=3)
-r.rect(27, 3, 29, 21, "#")                   # salida
-r.put(17, 5, "o")
-r.put(13, 3, "G")
-r.put(1, 7, "C")
-r.entry = ("L", 8)
+r.rect(0, 20, 4, 29, "#")                    # repisa de entrada (alta)
+r.rect(5, 28, 13, 29, "#")                   # fondo del pozo
+r.rect(6, 28, 9, 28, "P")                    # piso claro del pozo
+r.rect(14, 26, 15, 29, "#")                  # pilar
+r.rect(14, 26, 15, 26, "P")                  # cima clara del pilar
+r.rect(16, 29, 26, 29, "^")
+r.rect(18, 15, 23, 16, "#")                  # rellano, 11 tiles sobre el pilar
+r.add("gear", a=(24, 15), b=(24, 3), w=3)
+r.rect(27, 3, 29, 29, "#")                   # salida, 12 tiles sobre el rellano
+r.put(12, 18, "G")
+r.put(1, 19, "C")
+r.entry = ("L", 20)
 r.exit = ("R", 3)
-r.skill = "Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; orbe y engrane para rematar"
-r.notes = ["Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta al pozo y se dispara el azul en plena caída.",
-           "Desde la repisa alta el gato cae 12 tiles y llega al portal a 24 u/s: sale por el pilar con la misma velocidad",
-           "y sube casi 10 tiles hasta el rellano. Sin el portal, el pilar y el rellano quedan fuera de alcance.",
-           "El engrane del rellano sube hasta la salida (ya sin prisa: aquí solo es elevador).",
-           "GEMA en el aire, sobre el pozo: al salir disparado hay que irse a la izquierda para tomarla; el regreso",
-           "al rellano ya no alcanza sin el dash ↗. El orbe sobre el hueco devuelve el dash a quien ya lo gastó."]
-r.time_est = 25
+r.skill = "Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; el engrane remata"
+r.notes = ["Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta",
+           "al pozo y se dispara el azul en plena caída.",
+           "La caída de 8 tiles llega al portal a 24 u/s: sale por el pilar y sube ~9.5 tiles; con el dash ↗ alcanza el",
+           "rellano (11 sobre el pilar). Sin el portal no hay forma: ni la repisa ni el pozo llegan al rellano.",
+           "El engrane del rellano sube 12 tiles hasta la salida: el salto + dash no llega.",
+           "GEMA en el aire, a la izquierda del vuelo: tomarla y regresar al rellano con el dash ↗."]
+r.time_est = 22
 
 
 def sol14(s):
     yield from settle(s, 4.4)
-    yield from T.fire(s, "orange", 14.9, 9.9)
+    yield from T.fire(s, "orange", 14.9, 3.9)
     yield from run_to(s, 5.0, 1)
-    yield from steer(s, 7.8, lambda q: q.y < 11.0, 2)
+    yield from steer(s, 7.8, lambda q: q.y < 8.0, 2)
     yield from T.fire(s, "blue", 7.8, 1.9)
     yield from steer(s, 7.8, lambda q: q.teleports > 0, 3)
-    yield from steer(s, 13.4, lambda q: q.gems[0][2], 1.5)
-    yield from T.until(s, lambda q: q.x > 15.0, 1, 0, 1.5)
+    yield from steer(s, 12.6, lambda q: q.gems[0][2], 1.5)
+    yield from T.until(s, rising_done, 0, 0, 1.5)
     yield from T.dash(s, 1, 1, 1)
     yield from steer(s, 20.5, gnd, 3)
     yield from settle(s, 25.4)
-    yield from T.until(s, lambda q: q.movers[0].state == "pause", 0, 0, 3)
+    yield from T.until(s, lambda q: q.movers[0].state == "pause", 0, 0, 4)
     yield from run_to(s, 31, 1)
 
 

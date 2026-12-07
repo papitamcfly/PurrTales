@@ -107,6 +107,15 @@ namespace PurrTales
             else StartCoroutine(RespawnRoutine());
         }
 
+        /// <summary>Reaparece en el checkpoint actual sin contar una muerte (para saltar de sala al probar).</summary>
+        public void WarpToCheckpoint()
+        {
+            if (IsDead) return;
+            if (dash != null) dash.CancelDash();
+            if (PortalManager.Instance != null) PortalManager.Instance.ClearAllPortals();
+            Respawn();
+        }
+
         IEnumerator RespawnRoutine()
         {
             yield return new WaitForSeconds(Mathf.Min(respawnDelay, 0.24f));

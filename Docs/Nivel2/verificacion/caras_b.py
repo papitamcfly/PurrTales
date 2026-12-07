@@ -4,6 +4,7 @@ from plano2 import (room, feet, gnd, run_to, jump_at, land, steer, settle, risin
                     climb_out, chimney, touching)
 import tas as T
 import sim as S
+import sim2 as S2
 
 
 def hyperdash(s, d=1, hold=0.6):
@@ -31,6 +32,7 @@ r.rect(18, 10, 21, 15, "#")
 r.rect(18, 10, 21, 10, ")")
 r.rect(22, 10, 33, 10, "k")                  # senda 2
 r.rect(38, 8, 49, 8, "k")                    # senda 3, dos tiles más arriba tras un foso
+r.rect(38, 8, 39, 8, ")")                    # runa al llegar: el salto pierde velocidad en el aire
 r.rect(50, 8, 57, 15, "#")                   # salida
 r.rect(6, 15, 17, 15, "^").rect(22, 15, 49, 15, "^")
 r.add("rush", pts=[(9, 9), (15, 9), (26, 9), (32, 9), (42, 7), (46, 7)], limit=2.6)
@@ -42,7 +44,8 @@ r.exit = ("R", 8)
 r.skill = "Seis campanillas fugaces sobre tres sendas de prisa: 2.6 s desde la primera, sin frenar nunca"
 r.notes = ["Se entra por un pasadizo detrás de los estandartes de la sala 06.",
            "Todo es senda de prisa sobre pinchos: frenar es caer. Las runas devuelven los 16 u/s entre senda y senda.",
-           "Al final de la senda 2, salto con la velocidad intacta a la senda 3, dos tiles más arriba.",
+           "Al final de la senda 2, salto CORTO a la senda 3 (dos tiles más arriba) para caer en su runa de entrada:",
+           "el salto largo pasa por encima de la runa y aterriza en la senda ya sin velocidad.",
            "Las campanillas van a ras de la senda: tocar la primera arranca 2.6 s; si no se juntan todas, se reinician.",
            "Premio: el cascabel de la zona A."]
 r.time_est = 10
@@ -50,7 +53,7 @@ r.time_est = 10
 
 def solAB(s):
     yield from run_to(s, 33.5, 1, 6)
-    yield from T.jump(s, 1, 0.6)
+    yield from T.jump(s, 1, 0.2)
     yield from T.until(s, lambda q: gnd(q) and q.x > 38.5, 1, 0, 2)
     yield from run_to(s, 59, 1)
 
@@ -184,41 +187,38 @@ def solDB(s):
 r.solution = solDB
 
 # -----------------------------------------------------------------------------
-r = bside("EB", "Ojo del Huracán", "E", "Cara B · aire", 40, 30, "37")
+r = bside("EB", "Ojo del Huracán", "E", "Cara B · aire", 48, 30, "37")
 r.frame(top=2)
 r.rect(0, 26, 7, 29, "#")                    # piso de entrada
 r.add("cannon", c=5, r=25, dir=(0, 1))
-r.add("lowgrav", rect=(0, 2, 29, 24))
-r.add("wind", rect=(8, 3, 29, 12), dx=1, speed=10.0, period=2.4, duty=2.4)
-r.rect(8, 29, 29, 29, "^")
-r.rect(30, 8, 39, 29, "#")                   # bloque de salida...
-r.rect(30, 9, 30, 25, "W")                   # ...con enredadera de este lado
-r.add("rush", pts=[(5, 14), (5, 5), (13, 4), (20, 6), (25, 8)], limit=2.4)
-r.put(27, 10, "G")
+r.add("lowgrav", rect=(0, 2, 33, 13))        # la levedad solo arriba: del piso no se llega a ella sin el cañón
+r.add("wind", rect=(8, 3, 33, 12), dx=-1, speed=6.0, period=2.4, duty=1.2, offset=1.2)   # ráfagas en contra
+r.rect(8, 29, 33, 29, "^")
+r.rect(34, 14, 47, 29, "#")                  # bloque de salida, 28 tiles más allá del cañón...
+r.rect(33, 15, 33, 28, "<")                  # ...con pinchos en la pared
+r.add("rush", pts=[(5, 14), (9, 4), (15, 5), (24, 3), (28, 6)], limit=3.6)
+r.put(31, 9, "G")
 r.put(1, 25, "C")
 r.entry = ("L", 26)
-r.exit = ("R", 8)
-r.skill = "Cañón ↑ en la levedad, corriente de viento hasta la enredadera y wall bounce para rematar"
+r.exit = ("R", 14)
+r.skill = "Cañón ↑ a la levedad y vuelo largo contra las ráfagas sobre 26 tiles de pinchos"
 r.notes = ["Se entra por la ventana rota de la sala 37.",
-           "El cañón dispara ↑ en el medio golpe: con la gravedad a un tercio, el gato sube hasta la bóveda y flota.",
-           "La corriente lo arrastra a 10 u/s hacia la enredadera; pegado a ella, dash ↑ + salto (wall bounce) y a la",
-           "cima. Cinco campanillas en 2.4 s a lo largo del vuelo.",
-           "Premio: el cascabel de la zona E."]
+           "Del piso no se alcanza la zona de levedad (empieza 12 tiles arriba): el cañón dispara ↑ y deja al gato flotando",
+           "bajo la bóveda. Sin la levedad no hay forma de cruzar los 26 tiles de pinchos: con ella el gato planea → y el",
+           "dash ↗ (recargado por el cañón) se estira muchísimo. Las ráfagas en contra (6 u/s, medio compás sí y medio no)",
+           "lo frenan. La pared de la salida tiene pinchos: hay que llegar por encima.",
+           "Cinco campanillas en 3.6 s a lo largo del vuelo. Premio: el cascabel de la zona E."]
 r.time_est = 10
 
 
 def solEB(s):
     yield from T.until(s, lambda q: q.captured is not None, 1, 0, 2)
     yield from T.until(s, lambda q: q.captured is None, 0, 0, 1)
-    yield from T.until(s, lambda q: q.y > 22.0, 0, 0, 3)
-    yield from T.until(s, lambda q: q.touch_wall and not gnd(q), 1, 0, 5)
-    yield from T.dash(s, 0, 1, 0)
-    yield from T.wait(s, 0.04)
-    yield from T.jump(s, None, 0.6)
-    s.inp.mx = 0
-    yield from T.wait(s, 0.2)
-    yield from T.until(s, lambda q: gnd(q) and q.x > 30.2, 1, 0, 3)
-    yield from run_to(s, 41, 1)
+    yield from T.until(s, lambda q: q.y > 22.0, 1, 0, 3)
+    yield from T.until(s, lambda q: q.vy < 0 and q.y < 20.8, 1, 0, 4)     # planear → y dash ↗ ya bajando
+    yield from T.dash(s, 1, 1, 1)
+    yield from T.until(s, lambda q: gnd(q) and q.x > 34.2, 1, 0, 6)
+    yield from run_to(s, 49, 1)
 
 
 r.solution = solEB

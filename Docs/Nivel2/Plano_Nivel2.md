@@ -7,7 +7,7 @@ punteada = ruta técnica opcional; línea clara punteada = rayo que rebota en es
 
 ![Plano general](Nivel2_Plano_General.png)
 
-Camino principal verificado: 253 s de solución exacta. Metas de speedrun del nivel: **oro 342 s · plata 571 s**
+Camino principal verificado: 264 s de solución exacta. Metas de speedrun del nivel: **oro 356 s · plata 590 s**
 (oro ≈ ruta más rápida verificada × 1.25; plata ≈ solución × 2).
 
 ## Elementos nuevos (valores del simulador, la especificación para Unity)
@@ -15,7 +15,7 @@ Camino principal verificado: 253 s de solución exacta. Metas de speedrun del ni
 | Elemento | Tile / entidad | Cómo funciona |
 | --- | --- | --- |
 | Runa de Impulso | `( )` | piso; al pisarla la velocidad en su dirección sube a 16 u/s y se sostiene 0.45 s sin frenar (salvo que presiones al lado contrario) |
-| Senda de Prisa | `k` | sólida solo si el gato va a ≥ 10 u/s en horizontal; encima no frena salvo que presiones al lado contrario |
+| Senda de Prisa | `k` | sólida solo si el gato va a ≥ 13 u/s en horizontal; encima no frena salvo que presiones al lado contrario |
 | Velo de Prisa | `V` | sólido salvo que se cruce a ≥ 23 u/s (fling de portal, hyperdash, cañón, burbuja); el dash (22) rebota |
 | Escarcha Lunar | `i` | piso sin fricción: aceleración ×0.25, frenado 3 u/s² sin input; conserva el hyperdash |
 | Espejo Arcano | `/ \` | sólido; desvía el rayo de la pistola 90° alineado con la rejilla (hasta 4 rebotes) |
@@ -44,7 +44,7 @@ Camino principal verificado: 253 s de solución exacta. Metas de speedrun del ni
 | 11 El Montacargas | B | presentar | Agilidad | 26×26 | Engrane elevador: saltar justo cuando frena para salir disparado hasta la cornisa |  | 1 | 5.0 / 9 s | 08 |
 | 12 Sala de Pesas | B | respiro | Puzle | 26×22 | Contrapeso: decidir hasta dónde bajar una plataforma para que la otra quede a la altura justa | sí | 1 | 12.5 / 20 s | 09 |
 | 13 Pozo de Aplastadores | B | presionar | Agilidad | 26×26 | Chimenea con muros de enredadera; dash bajo un aplastador y subirse a otro como elevador |  | 2 | 10.5 / 17 s | 10 |
-| 14 Rellano | B | combinar | Híbrido | 30×22 | Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; orbe y engrane para rematar | sí | 1 | 6.0 / 10 s | 11 |
+| 14 Rellano | B | combinar | Híbrido | 30×30 | Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; el engrane remata | sí | 1 | 7.0 / 11 s | 11 |
 | 15 Tiro de Burbujas | B | combinar | Híbrido | 40×24 | Cadena sin piso: burbuja → portal → orbe → burbuja |  | 1 | 5.5 / 9 s | nueva |
 | 16 Salón de Escarcha | C | presentar | Agilidad | 58×20 | Escuela del hyperdash: dash → en el piso + salto = 25 u/s; en la escarcha esa velocidad no se pierde |  | 1 | 5.5 / 10 s | nueva |
 | 17 Galería de la Guardia | C | presentar | Agilidad | 34×14 | La Armadura: se salta por encima con techo alto; en el pasillo bajo solo queda derribarla por la espalda |  | 1 | 5.0 / 9 s | 12 |
@@ -60,18 +60,18 @@ Camino principal verificado: 253 s de solución exacta. Metas de speedrun del ni
 | 27 Engranes del Reloj | D | combinar | Híbrido | 30×22 | La salida del portal va montada en un elevador rápido: entrar mientras sube suma su impulso |  | 1 | 8.5 / 14 s | 20 |
 | 28 Barrera Arcana | D | respiro | Puzle | 40×16 | Dos pares de portales separados por una barrera que los borra |  | 2 | 5.5 / 10 s | 21 |
 | 29 Puente Arcano | D | combinar | Híbrido | 50×30 | Fling horizontal: caer 22 tiles a un portal y salir de lado a 24 u/s, cruzar el Velo de Prisa y rematar con dash |  | 1 | 5.5 / 11 s | nueva |
-| 30 El Péndulo Mayor | D | presionar | Híbrido | 30×18 | Abrir el par de portales antes de que se caiga tu piso, con el péndulo cortando la salida |  | 1 | 5.5 / 9 s | 22 |
-| 31 Salida del Reloj | D | combinar | Híbrido | 34×22 | Bloques de campana sobre pinchos y doble dash: portal que redirige ↑, orbe y dash ↗ que vuelve a cambiar los bloques |  | 2 | 9.0 / 15 s | 23 |
-| 32 Muro Alto | E | presentar | Agilidad | 24×26 | Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash |  | 1 | 7.0 / 11 s | 24 |
+| 30 El Péndulo Mayor | D | presionar | Híbrido | 30×24 | Abrir el par de portales antes de que se caiga tu piso, con el péndulo cortando la salida |  | 1 | 8.0 / 13 s | 22 |
+| 31 Salida del Reloj | D | combinar | Híbrido | 40×28 | Bloques de campana sobre pinchos y doble dash: portal que redirige ↑, orbe y dash ↗ que vuelve a cambiar los bloques |  | 2 | 10.0 / 16 s | 23 |
+| 32 Las Almenas | E | presentar | Agilidad | 40×19 | Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash |  | 1 | 14.0 / 22 s | 24 |
 | 33 Ventanal del Norte | E | presionar | Agilidad | 32×24 | Corriente ascendente y ráfagas en contra; cruzar en la calma y rematar con wall bounce | sí | 1 | 15.5 / 25 s | 25 |
 | 34 Cámara Ingrávida | E | presentar | Agilidad | 46×26 | Zona de Levedad (gravedad × 0.35) y Cañón de Campana (dispara en el medio golpe a 26 u/s) |  | 2 | 8.5 / 14 s | nueva |
 | 35 Escalera de Virotes | E | presionar | Híbrido | 24×26 | Subir solo por virotes clavados y rematar con wall bounce en la enredadera de arriba |  | 1 | 10.0 / 16 s | 26 |
-| 36 Braseros del Viento | E | presionar | Agilidad | 26×24 | Subida a resortes cruzando flamas horizontales y una ráfaga en contra |  | 1 | 10.5 / 17 s | 27 |
+| 36 Braseros del Viento | E | presionar | Agilidad | 26×34 | Subida a resortes (+ dash) cruzando flamas horizontales y una ráfaga en contra |  | 1 | 11.0 / 18 s | 27 |
 | 37 El Tiro Recto | E | combinar | Híbrido | 26×26 | Portal + wall bounce: salir disparado hacia arriba pegado a la enredadera y rebotar para rematar | sí | 1 | 5.5 / 9 s | 28 |
-| 38 Campanario I | F | combinar | Híbrido largo | 40×22 | Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con orbe |  | 2 | 8.5 / 14 s | 29 |
-| 39 El Gong Mayor | F | combinar | Híbrido | 48×28 | Gong de Prisa: golpearlo a 23 u/s o más abre las rejas rúnicas 3 campanadas; fling de portal y cañón |  | 1 | 6.0 / 10 s | nueva |
-| 40 Campanario II | F | combinar | Híbrido largo | 40×22 | Síntesis II: armadura bajo el péndulo, bloques de campana y dash redirigido con el orden correcto de campanadas | sí | 2 | 11.0 / 18 s | 30 |
-| 41 La Niebla Maldita | F | persecución | Persecución | 28×26 | Persecución: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima |  | 2 | 8.0 / 13 s | 31 |
+| 38 Campanario I | F | combinar | Híbrido largo | 50×26 | Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con dash |  | 2 | 8.5 / 14 s | 29 |
+| 39 El Gong Mayor | F | combinar | Híbrido | 48×28 | Gong de Prisa: golpearlo a 23 u/s o más abre las rejas rúnicas 3 campanadas; fling de portal y cañón |  | 1 | 6.5 / 10 s | nueva |
+| 40 Campanario II | F | combinar | Híbrido largo | 40×26 | Síntesis II: armadura bajo el péndulo, bloques de campana y dash redirigido con el orden correcto de campanadas | sí | 2 | 11.0 / 18 s | 30 |
+| 41 La Niebla Maldita | F | persecución | Persecución | 28×40 | Persecución vertical: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima |  | 2 | 8.5 / 14 s | 31 |
 | 42 Azotea de la Torre | F | respiro | Descanso | 32×14 | Llegada: cielo estrellado, la Hechicera y el adelanto del villano de la Fortaleza |  | 1 | 5.0 / 9 s | 32 |
 
 ### Caras B
@@ -82,7 +82,7 @@ Camino principal verificado: 253 s de solución exacta. Metas de speedrun del ni
 | BB Chimenea del Éter | B | sala 15 | Chimenea de 30 tiles con paredes de pinchos: dos burbujas, un orbe doble y cuatro campanillas en 2.2 s | 5.5 / 9 s |
 | CB Pista de Escarcha | C | sala 22 | Hyperdash sin perder la velocidad: escarcha, salto a 25 u/s y un centinela derribado en pleno vuelo | 7.0 / 11 s |
 | DB El Reloj Roto | D | sala 31 | Periscopio de espejos, bloque de campana y superficie de campana: un portal con 1.2 s de vida | 6.0 / 10 s |
-| EB Ojo del Huracán | E | sala 37 | Cañón ↑ en la levedad, corriente de viento hasta la enredadera y wall bounce para rematar | 7.0 / 11 s |
+| EB Ojo del Huracán | E | sala 37 | Cañón ↑ a la levedad y vuelo largo contra las ráfagas sobre 26 tiles de pinchos | 10.0 / 16 s |
 | FB Huida por el Campanario | F | sala 41 | Persecución: la niebla sube y el portal es la única salida; el cañón hace sonar el gong que abre las rejas | 8.0 / 13 s |
 
 ## Leyenda
@@ -711,11 +711,11 @@ Verificada en el simulador: 7.9 s, 0 teletransportes, gemas 0/0. Metas: oro 10.5
 
 ### 14 · Rellano
 
-**Híbrido** · combinar · 30 × 22 tiles · entra por la izquierda (piso en la fila 8), sale por la derecha (fila 3) · ~25 s la primera vez
+**Híbrido** · combinar · 30 × 30 tiles · entra por la izquierda (piso en la fila 20), sale por la derecha (fila 3) · ~22 s la primera vez
 
 *Antes: sala 11 del plano de 32.*
 
-**Exige:** Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; orbe y engrane para rematar
+**Exige:** Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; el engrane remata
 
 ![Sala 14](salas/sala_14.png)
 
@@ -725,37 +725,45 @@ Verificada en el simulador: 7.9 s, 0 teletransportes, gemas 0/0. Metas: oro 10.5
  0  ##############################
  1  ##############################
  2  ..............................
- 3  .............G.............###
+ 3  ...........................###
  4  ...........................###
- 5  .................o.........###
+ 5  ...........................###
  6  ...........................###
- 7  .C................######...###
- 8  #####.............######...###
- 9  #####......................###
-10  #####......................###
-11  #####......................###
-12  #####.........PP...........###
-13  #####.........##...........###
-14  #####.........##...........###
-15  #####.........##...........###
-16  #####.........##...........###
-17  #####.........##...........###
-18  #####.........##...........###
-19  #####.........##...........###
-20  ######PPPP######...........###
-21  ################^^^^^^^^^^^###
+ 7  ...........................###
+ 8  ...........................###
+ 9  ...........................###
+10  ...........................###
+11  ...........................###
+12  ...........................###
+13  ...........................###
+14  ...........................###
+15  ..................######...###
+16  ..................######...###
+17  ...........................###
+18  ............G..............###
+19  .C.........................###
+20  #####......................###
+21  #####......................###
+22  #####......................###
+23  #####......................###
+24  #####......................###
+25  #####......................###
+26  #####.........PP...........###
+27  #####.........##...........###
+28  ######PPPP######...........###
+29  ################^^^^^^^^^^^###
 ```
 
-Entidades: engrane (24,7) → (24,3) ancho 3
+Entidades: engrane (24,15) → (24,3) ancho 3
 
-- Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta al pozo y se dispara el azul en plena caída.
-- Desde la repisa alta el gato cae 12 tiles y llega al portal a 24 u/s: sale por el pilar con la misma velocidad
-- y sube casi 10 tiles hasta el rellano. Sin el portal, el pilar y el rellano quedan fuera de alcance.
-- El engrane del rellano sube hasta la salida (ya sin prisa: aquí solo es elevador).
-- GEMA en el aire, sobre el pozo: al salir disparado hay que irse a la izquierda para tomarla; el regreso
-- al rellano ya no alcanza sin el dash ↗. El orbe sobre el hueco devuelve el dash a quien ya lo gastó.
+- Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta
+- al pozo y se dispara el azul en plena caída.
+- La caída de 8 tiles llega al portal a 24 u/s: sale por el pilar y sube ~9.5 tiles; con el dash ↗ alcanza el
+- rellano (11 sobre el pilar). Sin el portal no hay forma: ni la repisa ni el pozo llegan al rellano.
+- El engrane del rellano sube 12 tiles hasta la salida: el salto + dash no llega.
+- GEMA en el aire, a la izquierda del vuelo: tomarla y regresar al rellano con el dash ↗.
 
-Verificada en el simulador: 4.0 s, 1 teletransportes, gemas 1/1. Metas: oro 6.0 s, plata 10 s.
+Verificada en el simulador: 4.9 s, 1 teletransportes, gemas 1/1. Metas: oro 7.0 s, plata 11 s.
 
 ### 15 · Tiro de Burbujas
 
@@ -1462,7 +1470,7 @@ Verificada en el simulador: 5.0 s, 1 teletransportes, gemas 0/0. Metas: oro 5.5 
 
 ### 30 · El Péndulo Mayor
 
-**Híbrido** · presionar · 30 × 18 tiles · entra por la izquierda (piso en la fila 8), sale por la derecha (fila 6) · ~22 s la primera vez
+**Híbrido** · presionar · 30 × 24 tiles · entra por la izquierda (piso en la fila 8), sale por la derecha (fila 4) · ~22 s la primera vez
 
 *Antes: sala 22 del plano de 32.*
 
@@ -1477,34 +1485,41 @@ Verificada en el simulador: 5.0 s, 1 teletransportes, gemas 0/0. Metas: oro 5.5 
  1  ##############################
  2  ..............................
  3  ..............................
- 4  ..............................
- 5  ..............................
- 6  ........................######
- 7  .C......................######
- 8  #####...XXX.............######
- 9  #####...................######
-10  #####...................######
-11  #####...................######
-12  #####..............PP...######
-13  #####..............##...######
-14  #####..............##...######
-15  #####^^^...^^^^^^^^##...######
-16  ########PPP##########...######
-17  #####################^^^######
+ 4  .........................#####
+ 5  .........................#####
+ 6  .........................#####
+ 7  .C.......................#####
+ 8  ########XXX^^............#####
+ 9  ########...HH............#####
+10  ########...HH............#####
+11  ########...HH............#####
+12  ########...##............#####
+13  ########...##............#####
+14  ########...##............#####
+15  ########...##............#####
+16  ########...##............#####
+17  ########...##............#####
+18  ########...##......PP....#####
+19  ########...##......##....#####
+20  ########...##......##....#####
+21  ########...##......##....#####
+22  ########PPP##......##....#####
+23  #############^^^^^^##^^^^#####
 ```
 
 Entidades: péndulo colgado en (21,2), cadena 7.0, ±55°, desfase 0.0 s
 
-- El pilar claro solo se ve desde la piedra suelta: al pisarla hay medio segundo para disparar el naranja.
-- El fondo claro está justo debajo de la piedra: se ve recién cuando cae; azul en plena caída.
-- Se sale por el pilar a 19 u/s y el portal devuelve el dash para rematar ↗ a la salida.
-- El gran péndulo barre el aire sobre el pilar: hay que salir de la repisa en el compás correcto.
+- La piedra suelta es la tapa del tiro: es la única entrada al fondo claro (si no se desmoronara, no habría
+- forma de bajar). Al caer, dos disparos en plena caída: naranja al pilar claro entre las rejas (solo se ve
+- desde dentro del tiro) y azul al fondo claro (14 tiles → 24 u/s).
+- Se sale por el pilar a 24 u/s, ~10 tiles; el dash ↑ en la cima remata a la salida (14 sobre el pilar).
+- El gran péndulo barre el aire sobre el pilar: hay que pisar la piedra en el compás correcto.
 
-Verificada en el simulador: 3.7 s, 1 teletransportes, gemas 0/0. Metas: oro 5.5 s, plata 9 s.
+Verificada en el simulador: 5.9 s, 1 teletransportes, gemas 0/0. Metas: oro 8.0 s, plata 13 s.
 
 ### 31 · Salida del Reloj
 
-**Híbrido** · combinar · 34 × 22 tiles · entra por la izquierda (piso en la fila 13), sale por la derecha (fila 5) · ~28 s la primera vez
+**Híbrido** · combinar · 40 × 28 tiles · entra por la izquierda (piso en la fila 13), sale por la derecha (fila 8) · ~28 s la primera vez
 
 *Antes: sala 23 del plano de 32.*
 
@@ -1513,47 +1528,55 @@ Verificada en el simulador: 3.7 s, 1 teletransportes, gemas 0/0. Metas: oro 5.5 
 ![Sala 31](salas/sala_31.png)
 
 ```text
-    0         1         2         3   
-    0123456789012345678901234567890123
- 0  ##################################
- 1  ##################################
- 2  ..................................
- 3  ..................................
- 4  ..................................
- 5  ............................######
- 6  ............................######
- 7  .....................o......######
- 8  ............................######
- 9  ............................######
-10  ................C..uuuu.....######
-11  ..........uuu..###..........######
-12  .C...nnn.......###..........######
-13  ###............###..........######
-14  ###............###..........######
-15  ###............###........########
-16  ###............###........########
-17  ###............###........P#######
-18  ###............###........P#######
-19  ###............#####PP############
-20  ###............###################
-21  ###^^^^^^^^^^^^###################
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ...##################...##..............
+ 3  ...##################...##..............
+ 4  ...##################...##..............
+ 5  ...##################...##..............
+ 6  ...##################...##..............
+ 7  ...##################...##..............
+ 8  ........................##........######
+ 9  ........................##........######
+10  ........................##....o...######
+11  ............uuu.........##........######
+12  .C...nnn................##........######
+13  ###.....................##........######
+14  ###.....................##........######
+15  ###.....................##........######
+16  ###...............................######
+17  ###...................C...........######
+18  ###..................###..........######
+19  ###..................###........^^######
+20  ###..................###........P#######
+21  ###..................###........P#######
+22  ###..................###.uuuu...########
+23  ###..................###........########
+24  ###..................###........########
+25  ###..................#####PP############
+26  ###..................###################
+27  ###^^^^^^^^^^^^^^^^^^###################
 ```
 
-- Primera mitad sobre pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash en el aire;
-- luego lo mismo hacia la azul. Checkpoint en el descanso.
-- Segunda mitad: naranja en la cara clara, azul en el piso claro. El dash → hacia la cara hace sonar la campana
-- (el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el techo y por el orbe.
-- Con el dash del orbe, ↗ hasta la salida: ese dash vuelve a encender el techo azul, que queda debajo como red.
+- Primera mitad sobre 18 tiles de pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash
+- en el aire; luego lo mismo hacia la azul (cada dash cambia cuál está encendida: no se puede saltar una).
+- Checkpoint en el descanso, que queda bajo: la salida está 10 tiles más arriba.
+- Segunda mitad: naranja en la cara clara (a media altura), azul en el piso claro. Salto + dash → a la cara: hace
+- sonar la campana (el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el
+- techo. El portal devuelve el dash: ↗ en la cima hasta el orbe, y con el dash del orbe otro ↗ hasta la salida.
+- Sin el orbe el vuelo + un dash se queda 2 tiles corto.
 
-Verificada en el simulador: 6.5 s, 1 teletransportes, gemas 0/0. Metas: oro 9.0 s, plata 15 s.
+Verificada en el simulador: 7.3 s, 1 teletransportes, gemas 0/0. Metas: oro 10.0 s, plata 16 s.
 
 ## Zona E · Muros del Viento (Wall bounce, viento, levedad y cañones)
 
 ![Zona E](Nivel2_Zona_E.png)
 
-### 32 · Muro Alto
+### 32 · Las Almenas
 
-**Agilidad** · presentar · 24 × 26 tiles · entra por la izquierda (piso en la fila 23), sale por la derecha (fila 5) · ~15 s la primera vez
+**Agilidad** · presentar · 40 × 19 tiles · entra por la izquierda (piso en la fila 16), sale por la derecha (fila 5) · ~15 s la primera vez
 
 *Antes: sala 24 del plano de 32.*
 
@@ -1564,43 +1587,36 @@ Verificada en el simulador: 6.5 s, 1 teletransportes, gemas 0/0. Metas: oro 9.0 
 ![Sala 32](salas/sala_32.png)
 
 ```text
-    0         1         2   
-    012345678901234567890123
- 0  ########################
- 1  ########################
- 2  ####....................
- 3  ####....................
- 4  ####....................
- 5  ####..=====.......######
- 6  ####..............######
- 7  ####..............######
- 8  ####..............######
- 9  ####..............######
-10  ####..............######
-11  ####..............######
-12  ####..............######
-13  ####..............######
-14  ####..............######
-15  ...W..............######
-16  ...W..............######
-17  ...W..............######
-18  ...W..............######
-19  ...W..............######
-20  ...W..............######
-21  ..................######
-22  .C................######
-23  ########################
-24  ########################
-25  ########################
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ........................................
+ 3  ........................................
+ 4  ........................................
+ 5  ....................###........#########
+ 6  .........###........###........#########
+ 7  .........###........###........#########
+ 8  .........###........###........#########
+ 9  .........###........###........#########
+10  .........###........###........#########
+11  .........###........###........#########
+12  .........###........###........#########
+13  .........###........###........#########
+14  .........W##........W##........W########
+15  .C.......W##........W##........W########
+16  ########################################
+17  ########################################
+18  ########################################
 ```
 
 - Aviso de primer encuentro: PEGADO AL MURO, DASH ↑ Y SALTA: REBOTAS ALTÍSIMO Y RECUPERAS EL DASH.
-- El tramo de enredadera es corto (6 tiles) y arriba hay piedra lisa: trepando solo se llega a su borde.
-- La repisa está 10.5 tiles sobre ese borde. Salto de muro + dash ↑ desde ahí sube 9.3; wall bounce (+5.8)
-- y el dash que devuelve (+6) suben 11.8. La repisa es de un sentido: se atraviesa desde abajo.
-- Caer no mata: el piso ataja y se reintenta en dos segundos.
+- Tres almenas de piedra lisa con solo un pie de enredadera (2 tiles) abajo. Toda la sala cabe en pantalla.
+- Salto + dash o salto de muro + dash llegan ~9-10 tiles: se quedan cortos de cada cima (10-11 tiles).
+- Wall bounce desde la enredadera (+4.6) y el dash que devuelve (+6) pasan por encima.
+- Piso seguro entre almenas: caer no mata, se vuelve a intentar.
 
-Verificada en el simulador: 4.9 s, 0 teletransportes, gemas 0/0. Metas: oro 7.0 s, plata 11 s.
+Verificada en el simulador: 10.4 s, 0 teletransportes, gemas 0/0. Metas: oro 14.0 s, plata 22 s.
 
 ### 33 · Ventanal del Norte
 
@@ -1754,11 +1770,11 @@ Verificada en el simulador: 7.3 s, 0 teletransportes, gemas 0/0. Metas: oro 10.0
 
 ### 36 · Braseros del Viento
 
-**Agilidad** · presionar · 26 × 24 tiles · entra por la izquierda (piso en la fila 21), sale por la derecha (fila 5) · ~22 s la primera vez
+**Agilidad** · presionar · 26 × 34 tiles · entra por la izquierda (piso en la fila 31), sale por la derecha (fila 11) · ~18 s la primera vez
 
 *Antes: sala 27 del plano de 32.*
 
-**Exige:** Subida a resortes cruzando flamas horizontales y una ráfaga en contra
+**Exige:** Subida a resortes (+ dash) cruzando flamas horizontales y una ráfaga en contra
 
 ![Sala 36](salas/sala_36.png)
 
@@ -1770,35 +1786,44 @@ Verificada en el simulador: 7.3 s, 0 teletransportes, gemas 0/0. Metas: oro 10.0
  2  #.........................
  3  #.........................
  4  #.........................
- 5  #.....................####
- 6  #.....................####
- 7  #.....................####
- 8  #.....................####
- 9  #.................########
-10  #.....................####
-11  #.....................####
-12  #..............Y......####
-13  #............####.....####
-14  #.....................####
-15  #.....................####
-16  #.........Y...........####
-17  ........####..........####
-18  ......................####
-19  ......................####
-20  .C...Y................####
-21  ##########################
-22  ##########################
-23  ##########################
+ 5  #.........................
+ 6  #.........................
+ 7  #.........................
+ 8  #.........................
+ 9  #.........................
+10  #.........................
+11  #.............############
+12  #.............############
+13  #.............############
+14  #.............############
+15  #.............############
+16  #.............############
+17  #.............############
+18  #.............############
+19  #.............############
+20  #........Y....############
+21  #....######...############
+22  #.............############
+23  #.............############
+24  #.............############
+25  #.............############
+26  #.............############
+27  ..............############
+28  ..............############
+29  ..............############
+30  .C.Y..........############
+31  ##########################
+32  ##########################
+33  ##########################
 ```
 
-Entidades: brasero (0,15) hacia la derecha, 7 tiles, desfase 0.0 s; brasero (17,11) hacia la izquierda, 4 tiles, desfase 1.2 s; viento ← en (12,3)-(21,10), 1.2 s de cada 2.4 s (desfase 0.6)
+Entidades: brasero (0,25) hacia la derecha, 12 tiles, desfase 0.0 s; brasero (13,15) hacia la izquierda, 9 tiles, desfase 1.2 s; viento ← en (14,3)-(25,10), 1.2 s de cada 2.4 s (desfase 0.6)
 
-- Tres resortes en escalera (cada uno lanza 5.3 tiles). Una flama sale de la pared izquierda y cruza el
-- vuelo del primer resorte; otra, a contratiempo, sale de la columna de la repisa 2.
-- Arriba sopla una ráfaga en contra en el medio compás: el tercer salto se hace en la calma.
-- De la repisa 3, salto + dash a la salida.
+- Dos escalones de 10 tiles: el salto + dash no llega (≈9), el resorte + dash sí (≈11).
+- Una flama sale de la pared izquierda y cruza el vuelo del primer resorte; otra, a contratiempo, sale de la
+- torre y cruza el vuelo del segundo. Arriba de la torre sopla una ráfaga en contra en el medio compás.
 
-Verificada en el simulador: 7.7 s, 0 teletransportes, gemas 0/0. Metas: oro 10.5 s, plata 17 s.
+Verificada en el simulador: 8.2 s, 0 teletransportes, gemas 0/0. Metas: oro 11.0 s, plata 18 s.
 
 ### 37 · El Tiro Recto
 
@@ -1824,7 +1849,7 @@ Verificada en el simulador: 7.7 s, 0 teletransportes, gemas 0/0. Metas: oro 10.5
  8  ..........H.......W#######
  9  ..........H.......W#######
 10  ..........H.......W#######
-11  .C........H...o...W#######
+11  .C........H.......W#######
 12  #####.....H.......W#######
 13  #####.....H.......W#######
 14  #####.....H.......W#######
@@ -1845,7 +1870,7 @@ Verificada en el simulador: 7.7 s, 0 teletransportes, gemas 0/0. Metas: oro 10.5
 - se salta al pozo y en plena caída se disparan los dos (naranja entre los barrotes, azul al fondo claro).
 - 12 tiles de caída = 24 u/s de salida hacia arriba.
 - Subiendo junto a la enredadera: pegarse, wall bounce y el dash ↗ que devuelve llegan a la salida (18 tiles).
-- GEMA en lo alto, en el arco del dash final. El orbe sobre el tiro es el seguro si el rebote sale bajo.
+- GEMA en lo alto, en el arco del dash final.
 
 Verificada en el simulador: 4.0 s, 1 teletransportes, gemas 1/1. Metas: oro 5.5 s, plata 9 s.
 
@@ -1855,53 +1880,59 @@ Verificada en el simulador: 4.0 s, 1 teletransportes, gemas 1/1. Metas: oro 5.5 
 
 ### 38 · Campanario I
 
-**Híbrido largo** · combinar · 40 × 22 tiles · entra por la izquierda (piso en la fila 12), sale por la derecha (fila 10) · ~30 s la primera vez
+**Híbrido largo** · combinar · 50 × 26 tiles · entra por la izquierda (piso en la fila 16), sale por la derecha (fila 11) · ~30 s la primera vez
 
 *Antes: sala 29 del plano de 32.*
 
-**Exige:** Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con orbe
+**Exige:** Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con dash
 
 ![Sala 38](salas/sala_38.png)
 
 ```text
-    0         1         2         3         
-    0123456789012345678901234567890123456789
- 0  ########################################
- 1  ########################################
- 2  ........................................
- 3  ...................C....................
- 4  .................#####..................
- 5  .................#####..................
- 6  .................#####..................
- 7  .................#####..................
- 8  .................####P..................
- 9  .................####P..................
-10  .................#####.........o....####
-11  .C........XX.....#####..............####
-12  ####..XX.........#####..............####
-13  ####.............#####..............####
-14  ####.............#####..............####
-15  ####.............#####..............####
-16  ####.............#####..............####
-17  ####.............#####..............####
-18  ####.............#####..............####
-19  ####.............#####..............####
-20  ####.............######PPP##........####
-21  ####^^^^^^^^^^^^^###########^^^^^^^^####
+    0         1         2         3         4         
+    01234567890123456789012345678901234567890123456789
+ 0  ##################################################
+ 1  ##################################################
+ 2  ..................................................
+ 3  ........................C.........................
+ 4  ......................#####.......................
+ 5  ......................#####.......................
+ 6  ......................####P.......................
+ 7  ......................####P.......................
+ 8  ......................#####.......................
+ 9  ......................#####.......................
+10  ......................#####.......................
+11  ......................#####...................####
+12  ......................#####...................####
+13  ......................#####...................####
+14  ......................#####...................####
+15  .C....................#####...................####
+16  ####.......XX.........#####...................####
+17  ####..................#####...................####
+18  ####..................#####...................####
+19  ####..................#####...................####
+20  ####..................#####...................####
+21  ####..................#####...................####
+22  ####..................#####...................####
+23  ####..................#####...................####
+24  ####..................######PPP#..............####
+25  ####^^^^^^^^^^^^^^^^..##########^^^^^^^^^^^^^^####
 ```
 
-Entidades: engrane (14,11) → (14,4) ancho 3
+Entidades: engrane (19,15) → (19,4) ancho 3
 
-- Dos piedras sueltas sobre el vacío llevan al engrane, que sube 7 tiles hasta la cima del campanario intermedio
-- (checkpoint). De ahí, salto al pozo de la derecha: en plena caída azul al fondo claro y naranja en la cara
-- clara del campanario (mira a la derecha). 16 tiles de caída: se sale de la pared a 24 u/s hacia la derecha.
-- El tiro cae rápido: el orbe a medio camino devuelve el dash y un dash ↗ deja en la salida.
+- Una piedra suelta a medio vacío es el único apoyo hasta el engrane (16 tiles de pinchos).
+- El engrane sube 11 tiles hasta la cima del campanario intermedio (checkpoint): el salto + dash no llega.
+- De ahí, salto al pozo de la derecha: en plena caída azul al fondo claro y naranja en la cara clara del
+- campanario (mira a la derecha). 20 tiles de caída: se sale de la pared a 24 u/s hacia la derecha.
+- La salida está 19 tiles más allá: dejándose caer del campanario no se alcanza; el tiro sí, rematado con
+- el dash ↗ que devuelve el portal.
 
-Verificada en el simulador: 6.1 s, 1 teletransportes, gemas 0/0. Metas: oro 8.5 s, plata 14 s.
+Verificada en el simulador: 6.3 s, 1 teletransportes, gemas 0/0. Metas: oro 8.5 s, plata 14 s.
 
 ### 39 · El Gong Mayor
 
-**Híbrido** · combinar · 48 × 28 tiles · entra por la izquierda (piso en la fila 6), sale por la derecha (fila 16) · ~16 s la primera vez
+**Híbrido** · combinar · 48 × 28 tiles · entra por la izquierda (piso en la fila 6), sale por la derecha (fila 15) · ~16 s la primera vez
 
 *Sala nueva del rediseño.*
 
@@ -1927,38 +1958,39 @@ Verificada en el simulador: 6.1 s, 1 teletransportes, gemas 0/0. Metas: oro 8.5 
 10  #####P........................Q.................
 11  ######........................Q.................
 12  ######........................Q.................
-13  ######......#####)))))#.......Q.................
+13  ######......###########.......Q.................
 14  ######....#.###########.......Q.................
-15  ######....#.###########.......Q.................
-16  ######....#.###########...........##############
-17  ######....#.###########...........##############
-18  ######....#.###########...........##############
-19  ######....#.###########...........##############
-20  ######....#.###########...........##############
-21  ######....#.###########...........##############
-22  ######....#.###########...........##############
-23  ######....#.###########...........##############
-24  ######....#.###########...........##############
-25  ######....#.###########...........##############
-26  ######PPPP#.###########...........##############
-27  ###########.###########^^^^^^^^^^^##############
+15  ######....#.###########.......Q.......##########
+16  ######....#.###########.......Q.......##########
+17  ######....#.###########.......Q.......##########
+18  ######....#.###########.......Q.......##########
+19  ######....#.###########.......Q.......##########
+20  ######....#.###########.......Q.......##########
+21  ######....#.###########.......Q.......##########
+22  ######....#.###########.......Q.......##########
+23  ######....#.###########.......Q.......##########
+24  ######....#.###########.......Q.......##########
+25  ######....#.###########.......Q.......##########
+26  ######PPPP#.###########.......Q.......##########
+27  ###########.###########^^^^^^^^^^^^^^^##########
 ```
 
 Entidades: gong de prisa en (13,11); cañón de campana en (22,12) disparando →
 
 - El Gong de Prisa cuelga a la salida del pozo: solo suena si se le pega a 23 u/s o más (el dash no basta).
 - Bajando por el pozo: naranja en la cara clara de la pared, azul en el fondo. El fling sale a 24 u/s, golpea el
-- gong y las rejas rúnicas de la salida se abren durante 3 campanadas (3.6 s; tic-tac en la última).
-- La runa lleva al Cañón de Campana, que dispara → en el siguiente medio golpe por encima del foso y entre las
-- rejas abiertas. Ruta rápida: saltar el pozo y un hyperdash ← en la galería también hace sonar el gong.
+- gong y las rejas rúnicas se abren durante 3 campanadas (3.6 s; tic-tac en la última). Van de techo a pinchos.
+- El Cañón de Campana dispara → en el siguiente medio golpe entre las rejas abiertas; la salida está 15 tiles
+- más allá (el salto + dash no llega): el cañón recarga el dash y un dash ↗ al final del vuelo remata.
+- Ruta rápida: saltar el pozo y un hyperdash ← en la galería también hace sonar el gong.
 
-Verificada en el simulador: 4.3 s, 1 teletransportes, gemas 0/0. Metas: oro 6.0 s, plata 10 s.
+Verificada en el simulador: 4.4 s, 1 teletransportes, gemas 0/0. Metas: oro 6.5 s, plata 10 s.
 
-**Ruta técnica (opcional, línea dorada):** saltar el pozo y hacer sonar el gong con un hyperdash ← desde la galería — 4.9 s.
+**Ruta técnica (opcional, línea dorada):** saltar el pozo y hacer sonar el gong con un hyperdash ← desde la galería — 5.6 s.
 
 ### 40 · Campanario II
 
-**Híbrido largo** · combinar · 40 × 22 tiles · entra por la izquierda (piso en la fila 19), sale por la derecha (fila 6) · ~32 s la primera vez
+**Híbrido largo** · combinar · 40 × 26 tiles · entra por la izquierda (piso en la fila 23), sale por la derecha (fila 6) · ~32 s la primera vez
 
 *Antes: sala 30 del plano de 32.*
 
@@ -1971,46 +2003,52 @@ Verificada en el simulador: 4.3 s, 1 teletransportes, gemas 0/0. Metas: oro 6.0 
     0123456789012345678901234567890123456789
  0  ########################################
  1  ########################################
- 2  ...............####.u...................
- 3  ...............####.u...................
- 4  ...............####.u...................
- 5  ...............####.u...................
+ 2  ###################.u...................
+ 3  ###################.u...................
+ 4  ###################.u...................
+ 5  ###################.u...................
  6  ...............####.u...........########
- 7  ...............####.u......o....########
- 8  ...............####.u...........########
- 9  .........G.....####.u...........########
+ 7  ...............####.u...........########
+ 8  ...............####.u.........o.########
+ 9  ...............####.u...........########
 10  ...............####.u...........########
 11  ...............####.u...........########
-12  ...............####.u....nnnn...########
-13  ....................u...........########
-14  ....................u...........########
-15  ....................u.........##########
-16  ....................u.........##########
-17  ....................u.........P#########
-18  .C...............C..u.........P#########
-19  ##########################PP############
-20  ########################################
-21  ########################################
+12  ...............####.u...........########
+13  .........G.....####.u...........########
+14  ...............####.u...........########
+15  ...............####.u...........########
+16  ...............####.u...........########
+17  ....................u...........########
+18  ....................u.........^^########
+19  ....................u.........##########
+20  ....................u....nnnn.##########
+21  ....................u.........P#########
+22  .C...............C..u.........P#########
+23  ##########################PP############
+24  ########################################
+25  ########################################
 ```
 
-Entidades: armadura patrullando columnas 4-13; péndulo colgado en (9,2), cadena 15.6, ±35°, desfase 0.0 s
+Entidades: armadura patrullando columnas 4-13; péndulo colgado en (9,6), cadena 15.6, ±35°, desfase 0.0 s
 
 - Salón con una armadura que patrulla bajo un péndulo gigante: hay que seguirla y derribarla por la espalda
 - cuando la hoja va del otro lado. GEMA arriba del péndulo: salto + dash ↑ justo detrás de la hoja.
 - Checkpoint. El muro azul se cruza con un dash: esa campanada enciende el techo naranja sobre el piso claro.
 - Naranja en la cara clara, azul en el piso claro. El dash → hacia la cara apaga el techo naranja (segunda
-- campanada) y el portal lo convierte en dash ↑ que pasa por el orbe; dash ↗ a la salida.
+- campanada) y el portal lo convierte en dash ↑. El portal devuelve el dash: ↗ en la cima hasta el orbe y,
+- con el dash del orbe, otro ↗ a la salida (17 tiles sobre el piso: sin el orbe no llega).
 - Si se hace un dash de más antes, el techo queda encendido y el tiro choca: hay que contar las campanadas.
+- El techo naranja está bajo y la cima del pilar tiene pinchos: no sirven de escalón hacia la salida.
 
-Verificada en el simulador: 8.2 s, 1 teletransportes, gemas 1/1. Metas: oro 11.0 s, plata 18 s.
+Verificada en el simulador: 8.4 s, 1 teletransportes, gemas 1/1. Metas: oro 11.0 s, plata 18 s.
 
 ### 41 · La Niebla Maldita
 
-**Persecución** · persecución · 28 × 26 tiles · entra por la izquierda (piso en la fila 23), sale por la derecha (fila 4) · ~20 s la primera vez
+**Persecución** · persecución · 28 × 40 tiles · entra por la izquierda (piso en la fila 37), sale por la derecha (fila 5) · ~22 s la primera vez
 
 *Antes: sala 31 del plano de 32.*
 
-**Exige:** Persecución: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima
+**Exige:** Persecución vertical: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima
 
 **Pieza nueva:** Niebla Maldita, Orbe doble
 
@@ -2021,41 +2059,55 @@ Verificada en el simulador: 8.2 s, 1 teletransportes, gemas 1/1. Metas: oro 11.0
     0123456789012345678901234567
  0  ############################
  1  ############################
- 2  .................O..........
+ 2  ............................
  3  ............................
- 4  ........................####
- 5  ........................####
- 6  ............XXX.........####
- 7  ...................O....####
- 8  ........................####
- 9  ........................####
-10  ......................C.####
-11  .....................#######
-12  .....................#######
-13  .....................#######
-14  ................XXX..#######
-15  .....................#######
-16  .....................#######
-17  ...........XXX.......#######
-18  .....................#######
-19  .....................#######
-20  ......XXX............#######
-21  .....................#######
-22  .C...................#######
-23  ############################
-24  ############################
-25  ############################
+ 4  ............................
+ 5  .......................#####
+ 6  .......................#####
+ 7  .......................#####
+ 8  .......................#####
+ 9  .......................#####
+10  .......................#####
+11  ..................O....#####
+12  .......................#####
+13  .......................#####
+14  .......................#####
+15  ..............XXX......#####
+16  .......................#####
+17  .......................#####
+18  .......................#####
+19  .......................#####
+20  .......................#####
+21  ..................O....#####
+22  .......................#####
+23  .......................#####
+24  .....................C.#####
+25  ....................########
+26  ....................########
+27  ....................########
+28  ................XXX.########
+29  ....................########
+30  ....................########
+31  ...........XXX......########
+32  ....................########
+33  ....................########
+34  ......XXX...........########
+35  ....................########
+36  .C..................########
+37  ############################
+38  ############################
+39  ############################
 ```
 
-Entidades: niebla desde abajo a 2.5 u/s tras 1.0 s
+Entidades: niebla desde abajo a 3.5 u/s tras 1.0 s
 
-- La niebla morada empieza a subir un segundo después de entrar (2.5 u/s) y tocarla mata.
+- La niebla morada empieza a subir un segundo después de entrar (3.5 u/s) y tocarla mata.
 - Tres piedras sueltas en escalera hasta el descanso (checkpoint: la niebla vuelve a empezar desde abajo).
-- Del descanso hacia la izquierda: orbe doble (deja DOS dashes) y dash ↖ a la cuarta piedra suelta;
-- de ahí, salto al segundo orbe doble bajo el techo y dos dash → seguidos hasta la cornisa de salida.
-- No hay tiempo para pensar: es ejecución pura.
+- Cada tramo siguiente sube 10 tiles: el salto + dash (≈9) no alcanza; el orbe doble deja DOS dashes y sí.
+- Salto ← al orbe doble, dos dash ↑ y a la cuarta piedra suelta; salto al segundo orbe doble, dash ↑ y
+- dash ↗ a la cornisa de salida.
 
-Verificada en el simulador: 5.7 s, 0 teletransportes, gemas 0/0. Metas: oro 8.0 s, plata 13 s.
+Verificada en el simulador: 6.4 s, 0 teletransportes, gemas 0/0. Metas: oro 8.5 s, plata 14 s.
 
 ### 42 · Azotea de la Torre
 
@@ -2117,7 +2169,7 @@ Verificada en el simulador: 3.5 s, 0 teletransportes, gemas 0/0. Metas: oro 5.0 
  5  ..........................................................
  6  ..........................................................
  7  ....................................................G.....
- 8  ......................................kkkkkkkkkkkk########
+ 8  ......................................))kkkkkkkkkk########
  9  .C................................................########
 10  ##))))kkkkkkkkkkkk))))kkkkkkkkkkkk................########
 11  ######............####............................########
@@ -2131,11 +2183,12 @@ Entidades: 6 campanillas fugaces en 2.6 s: (9,9) → (15,9) → (26,9) → (32,9
 
 - Se entra por un pasadizo detrás de los estandartes de la sala 06.
 - Todo es senda de prisa sobre pinchos: frenar es caer. Las runas devuelven los 16 u/s entre senda y senda.
-- Al final de la senda 2, salto con la velocidad intacta a la senda 3, dos tiles más arriba.
+- Al final de la senda 2, salto CORTO a la senda 3 (dos tiles más arriba) para caer en su runa de entrada:
+- el salto largo pasa por encima de la runa y aterriza en la senda ya sin velocidad.
 - Las campanillas van a ras de la senda: tocar la primera arranca 2.6 s; si no se juntan todas, se reinician.
 - Premio: el cascabel de la zona A.
 
-Verificada en el simulador: 4.3 s, 0 teletransportes, gemas 1/1, campanillas completas. Metas: oro 6.0 s, plata 10 s.
+Verificada en el simulador: 4.0 s, 0 teletransportes, gemas 1/1, campanillas completas. Metas: oro 6.0 s, plata 10 s.
 
 ### BB · Chimenea del Éter  *(cara B)*
 
@@ -2294,58 +2347,59 @@ Verificada en el simulador: 4.3 s, 1 teletransportes, gemas 1/1. Metas: oro 6.0 
 
 ### EB · Ojo del Huracán  *(cara B)*
 
-**Cara B · aire** · cara B · 40 × 30 tiles · entra por la izquierda (piso en la fila 26), sale por la derecha (fila 8) · ~10 s la primera vez
+**Cara B · aire** · cara B · 48 × 30 tiles · entra por la izquierda (piso en la fila 26), sale por la derecha (fila 14) · ~10 s la primera vez
 
 **Acceso:** pasadizo secreto en la sala 37. Premio: cascabel de la zona E.
 
-**Exige:** Cañón ↑ en la levedad, corriente de viento hasta la enredadera y wall bounce para rematar
+**Exige:** Cañón ↑ a la levedad y vuelo largo contra las ráfagas sobre 26 tiles de pinchos
 
 ![Sala EB](salas/sala_EB.png)
 
 ```text
-    0         1         2         3         
-    0123456789012345678901234567890123456789
- 0  ########################################
- 1  ########################################
- 2  ........................................
- 3  ........................................
- 4  ........................................
- 5  ........................................
- 6  ........................................
- 7  ........................................
- 8  ..............................##########
- 9  ..............................W#########
-10  ...........................G..W#########
-11  ..............................W#########
-12  ..............................W#########
-13  ..............................W#########
-14  ..............................W#########
-15  ..............................W#########
-16  ..............................W#########
-17  ..............................W#########
-18  ..............................W#########
-19  ..............................W#########
-20  ..............................W#########
-21  ..............................W#########
-22  ..............................W#########
-23  ..............................W#########
-24  ..............................W#########
-25  .C............................W#########
-26  ########......................##########
-27  ########......................##########
-28  ########......................##########
-29  ########^^^^^^^^^^^^^^^^^^^^^^##########
+    0         1         2         3         4       
+    012345678901234567890123456789012345678901234567
+ 0  ################################################
+ 1  ################################################
+ 2  ................................................
+ 3  ................................................
+ 4  ................................................
+ 5  ................................................
+ 6  ................................................
+ 7  ................................................
+ 8  ................................................
+ 9  ...............................G................
+10  ................................................
+11  ................................................
+12  ................................................
+13  ................................................
+14  ..................................##############
+15  .................................<##############
+16  .................................<##############
+17  .................................<##############
+18  .................................<##############
+19  .................................<##############
+20  .................................<##############
+21  .................................<##############
+22  .................................<##############
+23  .................................<##############
+24  .................................<##############
+25  .C...............................<##############
+26  ########.........................<##############
+27  ########.........................<##############
+28  ########.........................<##############
+29  ########^^^^^^^^^^^^^^^^^^^^^^^^^^##############
 ```
 
-Entidades: cañón de campana en (5,25) disparando ↑; zona de levedad (0,2)-(29,24); viento → en (8,3)-(29,12), siempre; 5 campanillas fugaces en 2.4 s: (5,14) → (5,5) → (13,4) → (20,6) → (25,8)
+Entidades: cañón de campana en (5,25) disparando ↑; zona de levedad (0,2)-(33,13); viento ← en (8,3)-(33,12), 1.2 s de cada 2.4 s (desfase 1.2); 5 campanillas fugaces en 3.6 s: (5,14) → (9,4) → (15,5) → (24,3) → (28,6)
 
 - Se entra por la ventana rota de la sala 37.
-- El cañón dispara ↑ en el medio golpe: con la gravedad a un tercio, el gato sube hasta la bóveda y flota.
-- La corriente lo arrastra a 10 u/s hacia la enredadera; pegado a ella, dash ↑ + salto (wall bounce) y a la
-- cima. Cinco campanillas en 2.4 s a lo largo del vuelo.
-- Premio: el cascabel de la zona E.
+- Del piso no se alcanza la zona de levedad (empieza 12 tiles arriba): el cañón dispara ↑ y deja al gato flotando
+- bajo la bóveda. Sin la levedad no hay forma de cruzar los 26 tiles de pinchos: con ella el gato planea → y el
+- dash ↗ (recargado por el cañón) se estira muchísimo. Las ráfagas en contra (6 u/s, medio compás sí y medio no)
+- lo frenan. La pared de la salida tiene pinchos: hay que llegar por encima.
+- Cinco campanillas en 3.6 s a lo largo del vuelo. Premio: el cascabel de la zona E.
 
-Verificada en el simulador: 5.0 s, 0 teletransportes, gemas 1/1, campanillas completas. Metas: oro 7.0 s, plata 11 s.
+Verificada en el simulador: 7.3 s, 0 teletransportes, gemas 1/1, campanillas completas. Metas: oro 10.0 s, plata 16 s.
 
 ### FB · Huida por el Campanario  *(cara B)*
 

@@ -84,6 +84,7 @@ namespace PurrTales
         void Update()
         {
             if (busy || CurrentLevel <= 0) return;
+            if (PauseMenu.Exists) return;          // en los niveles Esc abre la pausa (que tiene "volver al mapa")
             if (LevelCatalog.LevelForScene(SceneManager.GetActiveScene().name) <= 0) return;
 
             bool back = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||

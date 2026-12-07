@@ -68,7 +68,10 @@ namespace PurrTales
             filter.useTriggers = false;
             int n = body.Cast(Vector2.down, filter, hits, max);
             float d = max;
-            for (int i = 0; i < n && i < hits.Count; i++) if (hits[i].collider != null) d = Mathf.Min(d, hits[i].distance);
+            // Solo cuenta lo que tiene una cara hacia arriba debajo: si el aplastador está pegado a una pared, el cast la
+            // "toca" a distancia 0 por el costado y antes eso lo dejaba clavado arriba.
+            for (int i = 0; i < n && i < hits.Count; i++)
+                if (hits[i].collider != null && hits[i].normal.y > 0.5f) d = Mathf.Min(d, hits[i].distance);
             return d;
         }
 

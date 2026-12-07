@@ -86,7 +86,12 @@ namespace PurrTales
             TowerPlayer p = TowerPlayer.Instance;
             if (Riding && p != null)
             {
-                if (delta.sqrMagnitude > 0f) p.body.position += delta;
+                // Horizontal: se lleva al gato con la plataforma (sin fricción no lo arrastraría la física).
+                if (Mathf.Abs(delta.x) > 0f) p.body.position += new Vector2(delta.x, 0f);
+                // Vertical: el gato se mueve con la velocidad de la plataforma (la física lo deja pegado a ella).
+                Vector2 v = p.body.linearVelocity;
+                v.y = Velocity.y;
+                p.body.linearVelocity = v;
                 p.movement.SetPlatformVelocity(Velocity);
             }
         }

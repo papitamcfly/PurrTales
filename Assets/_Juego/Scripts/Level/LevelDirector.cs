@@ -90,6 +90,25 @@ namespace PurrTales
             if (start != null) EnterRoom(start, true);
         }
 
+        /// <summary>
+        /// Salta a la entrada de una sala (para probar): la vuelve checkpoint y reaparece ahí sin contar muerte.
+        /// Lo usa el selector "IR A SALA" del menú de pausa.
+        /// </summary>
+        public bool WarpTo(RoomZone room)
+        {
+            if (room == null || room.entryCheckpoint == null || player == null || player.IsDead) return false;
+            if (CheckpointManager.Instance != null) CheckpointManager.Instance.SetCheckpoint(room.entryCheckpoint, false);
+            if (portalGun != null && room.index >= 10) portalGun.unlocked = true;
+            player.WarpToCheckpoint();
+            if (current != room) EnterRoom(room, true);
+            if (roomCamera != null)
+            {
+                roomCamera.SetRoom(room.bounds, true);
+                roomCamera.Snap();
+            }
+            return true;
+        }
+
         public RoomZone FindRoom(string id)
         {
             if (rooms == null) return null;
@@ -171,7 +190,7 @@ namespace PurrTales
 
         void Update()
         {
-            if (player == null || player.IsDead) return;
+            if (player == null || player.IsDead || PauseMenu.Paused) return;
             bool retry = (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) ||
                          (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
             if (retry) player.Die();

@@ -34,6 +34,17 @@ namespace PurrTales
             }
         }
 
+        /// <summary>Rapidez horizontal para el gong (se golpea de lado): la mayor entre la actual y la de antes del último choque.</summary>
+        public float HorizontalSpeed
+        {
+            get
+            {
+                float v = body != null ? Mathf.Abs(body.linearVelocity.x) : 0f;
+                if (traveler != null) v = Mathf.Max(v, Mathf.Abs(traveler.PreStepVelocity.x));
+                return v;
+            }
+        }
+
         readonly System.Collections.Generic.List<RaycastHit2D> castHits = new System.Collections.Generic.List<RaycastHit2D>(4);
         float runeFlashUntil;
 
@@ -182,6 +193,8 @@ namespace PurrTales
             for (int i = 0; i < n && i < castHits.Count; i++)
             {
                 if (castHits[i].collider == null || castHits[i].collider.isTrigger) continue;
+                // el piso o el techo que solo roza por un costado no frena el empuje
+                if (Vector2.Dot(castHits[i].normal, dir) > -0.5f) continue;
                 d = Mathf.Min(d, Mathf.Max(0f, castHits[i].distance - 0.02f));
             }
             if (d > 0f) body.position += dir * d;

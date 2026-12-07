@@ -902,45 +902,53 @@
   "tipo": "Híbrido",
   "ritmo": "combinar",
   "ancho": 30,
-  "alto": 22,
+  "alto": 30,
   "entrada": [
    "L",
-   8
+   20
   ],
   "salida": [
    "R",
    3
   ],
-  "habilidad": "Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; orbe y engrane para rematar",
+  "habilidad": "Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; el engrane remata",
   "notas": [
-   "Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta al pozo y se dispara el azul en plena caída.",
-   "Desde la repisa alta el gato cae 12 tiles y llega al portal a 24 u/s: sale por el pilar con la misma velocidad",
-   "y sube casi 10 tiles hasta el rellano. Sin el portal, el pilar y el rellano quedan fuera de alcance.",
-   "El engrane del rellano sube hasta la salida (ya sin prisa: aquí solo es elevador).",
-   "GEMA en el aire, sobre el pozo: al salir disparado hay que irse a la izquierda para tomarla; el regreso",
-   "al rellano ya no alcanza sin el dash ↗. El orbe sobre el hueco devuelve el dash a quien ya lo gastó."
+   "Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta",
+   "al pozo y se dispara el azul en plena caída.",
+   "La caída de 8 tiles llega al portal a 24 u/s: sale por el pilar y sube ~9.5 tiles; con el dash ↗ alcanza el",
+   "rellano (11 sobre el pilar). Sin el portal no hay forma: ni la repisa ni el pozo llegan al rellano.",
+   "El engrane del rellano sube 12 tiles hasta la salida: el salto + dash no llega.",
+   "GEMA en el aire, a la izquierda del vuelo: tomarla y regresar al rellano con el dash ↗."
   ],
-  "tiempo_s": 25,
+  "tiempo_s": 22,
   "filas": [
    "##############################",
    "##############################",
    "..............................",
-   ".............G.............###",
    "...........................###",
-   ".................o.........###",
    "...........................###",
-   ".C................######...###",
-   "#####.............######...###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "...........................###",
+   "..................######...###",
+   "..................######...###",
+   "...........................###",
+   "............G..............###",
+   ".C.........................###",
+   "#####......................###",
+   "#####......................###",
+   "#####......................###",
    "#####......................###",
    "#####......................###",
    "#####......................###",
    "#####.........PP...........###",
-   "#####.........##...........###",
-   "#####.........##...........###",
-   "#####.........##...........###",
-   "#####.........##...........###",
-   "#####.........##...........###",
-   "#####.........##...........###",
    "#####.........##...........###",
    "######PPPP######...........###",
    "################^^^^^^^^^^^###"
@@ -949,7 +957,7 @@
    {
     "a": [
      24,
-     7
+     15
     ],
     "b": [
      24,
@@ -963,11 +971,11 @@
   "acceso": "",
   "antes": "11",
   "metas": {
-   "oro": 6.0,
-   "plata": 10.0
+   "oro": 7.0,
+   "plata": 11.0
   },
   "verificada": {
-   "t": 4.04,
+   "t": 4.94,
    "teleports": 1,
    "ruta_tecnica": null
   }
@@ -2179,21 +2187,22 @@
   "tipo": "Híbrido",
   "ritmo": "presionar",
   "ancho": 30,
-  "alto": 18,
+  "alto": 24,
   "entrada": [
    "L",
    8
   ],
   "salida": [
    "R",
-   6
+   4
   ],
   "habilidad": "Abrir el par de portales antes de que se caiga tu piso, con el péndulo cortando la salida",
   "notas": [
-   "El pilar claro solo se ve desde la piedra suelta: al pisarla hay medio segundo para disparar el naranja.",
-   "El fondo claro está justo debajo de la piedra: se ve recién cuando cae; azul en plena caída.",
-   "Se sale por el pilar a 19 u/s y el portal devuelve el dash para rematar ↗ a la salida.",
-   "El gran péndulo barre el aire sobre el pilar: hay que salir de la repisa en el compás correcto."
+   "La piedra suelta es la tapa del tiro: es la única entrada al fondo claro (si no se desmoronara, no habría",
+   "forma de bajar). Al caer, dos disparos en plena caída: naranja al pilar claro entre las rejas (solo se ve",
+   "desde dentro del tiro) y azul al fondo claro (14 tiles → 24 u/s).",
+   "Se sale por el pilar a 24 u/s, ~10 tiles; el dash ↑ en la cima remata a la salida (14 sobre el pilar).",
+   "El gran péndulo barre el aire sobre el pilar: hay que pisar la piedra en el compás correcto."
   ],
   "tiempo_s": 22,
   "filas": [
@@ -2201,20 +2210,26 @@
    "##############################",
    "..............................",
    "..............................",
-   "..............................",
-   "..............................",
-   "........................######",
-   ".C......................######",
-   "#####...XXX.............######",
-   "#####...................######",
-   "#####...................######",
-   "#####...................######",
-   "#####..............PP...######",
-   "#####..............##...######",
-   "#####..............##...######",
-   "#####^^^...^^^^^^^^##...######",
-   "########PPP##########...######",
-   "#####################^^^######"
+   ".........................#####",
+   ".........................#####",
+   ".........................#####",
+   ".C.......................#####",
+   "########XXX^^............#####",
+   "########...HH............#####",
+   "########...HH............#####",
+   "########...HH............#####",
+   "########...##............#####",
+   "########...##............#####",
+   "########...##............#####",
+   "########...##............#####",
+   "########...##............#####",
+   "########...##............#####",
+   "########...##......PP....#####",
+   "########...##......##....#####",
+   "########...##......##....#####",
+   "########...##......##....#####",
+   "########PPP##......##....#####",
+   "#############^^^^^^##^^^^#####"
   ],
   "entidades": [
    {
@@ -2231,11 +2246,11 @@
   "acceso": "",
   "antes": "22",
   "metas": {
-   "oro": 5.5,
-   "plata": 9.0
+   "oro": 8.0,
+   "plata": 13.0
   },
   "verificada": {
-   "t": 3.72,
+   "t": 5.88,
    "teleports": 1,
    "ruta_tecnica": null
   }
@@ -2246,74 +2261,82 @@
   "zona": "D",
   "tipo": "Híbrido",
   "ritmo": "combinar",
-  "ancho": 34,
-  "alto": 22,
+  "ancho": 40,
+  "alto": 28,
   "entrada": [
    "L",
    13
   ],
   "salida": [
    "R",
-   5
+   8
   ],
   "habilidad": "Bloques de campana sobre pinchos y doble dash: portal que redirige ↑, orbe y dash ↗ que vuelve a cambiar los bloques",
   "notas": [
-   "Primera mitad sobre pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash en el aire;",
-   "luego lo mismo hacia la azul. Checkpoint en el descanso.",
-   "Segunda mitad: naranja en la cara clara, azul en el piso claro. El dash → hacia la cara hace sonar la campana",
-   "(el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el techo y por el orbe.",
-   "Con el dash del orbe, ↗ hasta la salida: ese dash vuelve a encender el techo azul, que queda debajo como red."
+   "Primera mitad sobre 18 tiles de pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash",
+   "en el aire; luego lo mismo hacia la azul (cada dash cambia cuál está encendida: no se puede saltar una).",
+   "Checkpoint en el descanso, que queda bajo: la salida está 10 tiles más arriba.",
+   "Segunda mitad: naranja en la cara clara (a media altura), azul en el piso claro. Salto + dash → a la cara: hace",
+   "sonar la campana (el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el",
+   "techo. El portal devuelve el dash: ↗ en la cima hasta el orbe, y con el dash del orbe otro ↗ hasta la salida.",
+   "Sin el orbe el vuelo + un dash se queda 2 tiles corto."
   ],
   "tiempo_s": 28,
   "filas": [
-   "##################################",
-   "##################################",
-   "..................................",
-   "..................................",
-   "..................................",
-   "............................######",
-   "............................######",
-   ".....................o......######",
-   "............................######",
-   "............................######",
-   "................C..uuuu.....######",
-   "..........uuu..###..........######",
-   ".C...nnn.......###..........######",
-   "###............###..........######",
-   "###............###..........######",
-   "###............###........########",
-   "###............###........########",
-   "###............###........P#######",
-   "###............###........P#######",
-   "###............#####PP############",
-   "###............###################",
-   "###^^^^^^^^^^^^###################"
+   "########################################",
+   "########################################",
+   "...##################...##..............",
+   "...##################...##..............",
+   "...##################...##..............",
+   "...##################...##..............",
+   "...##################...##..............",
+   "...##################...##..............",
+   "........................##........######",
+   "........................##........######",
+   "........................##....o...######",
+   "............uuu.........##........######",
+   ".C...nnn................##........######",
+   "###.....................##........######",
+   "###.....................##........######",
+   "###.....................##........######",
+   "###...............................######",
+   "###...................C...........######",
+   "###..................###..........######",
+   "###..................###........^^######",
+   "###..................###........P#######",
+   "###..................###........P#######",
+   "###..................###.uuuu...########",
+   "###..................###........########",
+   "###..................###........########",
+   "###..................#####PP############",
+   "###..................###################",
+   "###^^^^^^^^^^^^^^^^^^###################"
   ],
   "entidades": [],
   "cara_b": false,
   "acceso": "",
   "antes": "23",
   "metas": {
-   "oro": 9.0,
-   "plata": 15.0
+   "oro": 10.0,
+   "plata": 16.0
   },
   "verificada": {
-   "t": 6.52,
+   "t": 7.28,
    "teleports": 1,
    "ruta_tecnica": null
   }
  },
  {
   "id": "32",
-  "nombre": "Muro Alto",
+  "nombre": "Las Almenas",
   "zona": "E",
   "tipo": "Agilidad",
   "ritmo": "presentar",
-  "ancho": 24,
-  "alto": 26,
+  "ancho": 40,
+  "alto": 19,
   "entrada": [
    "L",
-   23
+   16
   ],
   "salida": [
    "R",
@@ -2322,50 +2345,43 @@
   "habilidad": "Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash",
   "notas": [
    "Aviso de primer encuentro: PEGADO AL MURO, DASH ↑ Y SALTA: REBOTAS ALTÍSIMO Y RECUPERAS EL DASH.",
-   "El tramo de enredadera es corto (6 tiles) y arriba hay piedra lisa: trepando solo se llega a su borde.",
-   "La repisa está 10.5 tiles sobre ese borde. Salto de muro + dash ↑ desde ahí sube 9.3; wall bounce (+5.8)",
-   "y el dash que devuelve (+6) suben 11.8. La repisa es de un sentido: se atraviesa desde abajo.",
-   "Caer no mata: el piso ataja y se reintenta en dos segundos."
+   "Tres almenas de piedra lisa con solo un pie de enredadera (2 tiles) abajo. Toda la sala cabe en pantalla.",
+   "Salto + dash o salto de muro + dash llegan ~9-10 tiles: se quedan cortos de cada cima (10-11 tiles).",
+   "Wall bounce desde la enredadera (+4.6) y el dash que devuelve (+6) pasan por encima.",
+   "Piso seguro entre almenas: caer no mata, se vuelve a intentar."
   ],
   "tiempo_s": 15,
   "filas": [
-   "########################",
-   "########################",
-   "####....................",
-   "####....................",
-   "####....................",
-   "####..=====.......######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "####..............######",
-   "...W..............######",
-   "...W..............######",
-   "...W..............######",
-   "...W..............######",
-   "...W..............######",
-   "...W..............######",
-   "..................######",
-   ".C................######",
-   "########################",
-   "########################",
-   "########################"
+   "########################################",
+   "########################################",
+   "........................................",
+   "........................................",
+   "........................................",
+   "....................###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........###........###........#########",
+   ".........W##........W##........W########",
+   ".C.......W##........W##........W########",
+   "########################################",
+   "########################################",
+   "########################################"
   ],
   "entidades": [],
   "cara_b": false,
   "acceso": "",
   "antes": "24",
   "metas": {
-   "oro": 7.0,
-   "plata": 11.0
+   "oro": 14.0,
+   "plata": 22.0
   },
   "verificada": {
-   "t": 4.94,
+   "t": 10.44,
    "teleports": 0,
    "ruta_tecnica": null
   }
@@ -2643,45 +2659,54 @@
   "tipo": "Agilidad",
   "ritmo": "presionar",
   "ancho": 26,
-  "alto": 24,
+  "alto": 34,
   "entrada": [
    "L",
-   21
+   31
   ],
   "salida": [
    "R",
-   5
+   11
   ],
-  "habilidad": "Subida a resortes cruzando flamas horizontales y una ráfaga en contra",
+  "habilidad": "Subida a resortes (+ dash) cruzando flamas horizontales y una ráfaga en contra",
   "notas": [
-   "Tres resortes en escalera (cada uno lanza 5.3 tiles). Una flama sale de la pared izquierda y cruza el",
-   "vuelo del primer resorte; otra, a contratiempo, sale de la columna de la repisa 2.",
-   "Arriba sopla una ráfaga en contra en el medio compás: el tercer salto se hace en la calma.",
-   "De la repisa 3, salto + dash a la salida."
+   "Dos escalones de 10 tiles: el salto + dash no llega (≈9), el resorte + dash sí (≈11).",
+   "Una flama sale de la pared izquierda y cruza el vuelo del primer resorte; otra, a contratiempo, sale de la",
+   "torre y cruza el vuelo del segundo. Arriba de la torre sopla una ráfaga en contra en el medio compás."
   ],
-  "tiempo_s": 22,
+  "tiempo_s": 18,
   "filas": [
    "##########################",
    "##########################",
    "#.........................",
    "#.........................",
    "#.........................",
-   "#.....................####",
-   "#.....................####",
-   "#.....................####",
-   "#.....................####",
-   "#.................########",
-   "#.....................####",
-   "#.....................####",
-   "#..............Y......####",
-   "#............####.....####",
-   "#.....................####",
-   "#.....................####",
-   "#.........Y...........####",
-   "........####..........####",
-   "......................####",
-   "......................####",
-   ".C...Y................####",
+   "#.........................",
+   "#.........................",
+   "#.........................",
+   "#.........................",
+   "#.........................",
+   "#.........................",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#........Y....############",
+   "#....######...############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "#.............############",
+   "..............############",
+   "..............############",
+   "..............############",
+   ".C.Y..........############",
    "##########################",
    "##########################",
    "##########################"
@@ -2689,19 +2714,19 @@
   "entidades": [
    {
     "c": 0,
-    "r": 15,
+    "r": 25,
     "dir": "right",
-    "len": 7,
+    "len": 12,
     "period": 2.4,
     "duty": 1.2,
     "offset": 0.0,
     "type": "flame"
    },
    {
-    "c": 17,
-    "r": 11,
+    "c": 13,
+    "r": 15,
     "dir": "left",
-    "len": 4,
+    "len": 9,
     "period": 2.4,
     "duty": 1.2,
     "offset": 1.2,
@@ -2709,9 +2734,9 @@
    },
    {
     "rect": [
-     12,
+     14,
      3,
-     21,
+     25,
      10
     ],
     "dx": -1,
@@ -2726,11 +2751,11 @@
   "acceso": "",
   "antes": "27",
   "metas": {
-   "oro": 10.5,
-   "plata": 17.0
+   "oro": 11.0,
+   "plata": 18.0
   },
   "verificada": {
-   "t": 7.72,
+   "t": 8.18,
    "teleports": 0,
    "ruta_tecnica": null
   }
@@ -2757,7 +2782,7 @@
    "se salta al pozo y en plena caída se disparan los dos (naranja entre los barrotes, azul al fondo claro).",
    "12 tiles de caída = 24 u/s de salida hacia arriba.",
    "Subiendo junto a la enredadera: pegarse, wall bounce y el dash ↗ que devuelve llegan a la salida (18 tiles).",
-   "GEMA en lo alto, en el arco del dash final. El orbe sobre el tiro es el seguro si el rebote sale bajo."
+   "GEMA en lo alto, en el arco del dash final."
   ],
   "tiempo_s": 22,
   "filas": [
@@ -2772,7 +2797,7 @@
    "..........H.......W#######",
    "..........H.......W#######",
    "..........H.......W#######",
-   ".C........H...o...W#######",
+   ".C........H.......W#######",
    "#####.....H.......W#######",
    "#####.....H.......W#######",
    "#####.....H.......W#######",
@@ -2808,56 +2833,62 @@
   "zona": "F",
   "tipo": "Híbrido largo",
   "ritmo": "combinar",
-  "ancho": 40,
-  "alto": 22,
+  "ancho": 50,
+  "alto": 26,
   "entrada": [
    "L",
-   12
+   16
   ],
   "salida": [
    "R",
-   10
+   11
   ],
-  "habilidad": "Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con orbe",
+  "habilidad": "Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con dash",
   "notas": [
-   "Dos piedras sueltas sobre el vacío llevan al engrane, que sube 7 tiles hasta la cima del campanario intermedio",
-   "(checkpoint). De ahí, salto al pozo de la derecha: en plena caída azul al fondo claro y naranja en la cara",
-   "clara del campanario (mira a la derecha). 16 tiles de caída: se sale de la pared a 24 u/s hacia la derecha.",
-   "El tiro cae rápido: el orbe a medio camino devuelve el dash y un dash ↗ deja en la salida."
+   "Una piedra suelta a medio vacío es el único apoyo hasta el engrane (16 tiles de pinchos).",
+   "El engrane sube 11 tiles hasta la cima del campanario intermedio (checkpoint): el salto + dash no llega.",
+   "De ahí, salto al pozo de la derecha: en plena caída azul al fondo claro y naranja en la cara clara del",
+   "campanario (mira a la derecha). 20 tiles de caída: se sale de la pared a 24 u/s hacia la derecha.",
+   "La salida está 19 tiles más allá: dejándose caer del campanario no se alcanza; el tiro sí, rematado con",
+   "el dash ↗ que devuelve el portal."
   ],
   "tiempo_s": 30,
   "filas": [
-   "########################################",
-   "########################################",
-   "........................................",
-   "...................C....................",
-   ".................#####..................",
-   ".................#####..................",
-   ".................#####..................",
-   ".................#####..................",
-   ".................####P..................",
-   ".................####P..................",
-   ".................#####.........o....####",
-   ".C........XX.....#####..............####",
-   "####..XX.........#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............#####..............####",
-   "####.............######PPP##........####",
-   "####^^^^^^^^^^^^^###########^^^^^^^^####"
+   "##################################################",
+   "##################################################",
+   "..................................................",
+   "........................C.........................",
+   "......................#####.......................",
+   "......................#####.......................",
+   "......................####P.......................",
+   "......................####P.......................",
+   "......................#####.......................",
+   "......................#####.......................",
+   "......................#####.......................",
+   "......................#####...................####",
+   "......................#####...................####",
+   "......................#####...................####",
+   "......................#####...................####",
+   ".C....................#####...................####",
+   "####.......XX.........#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................#####...................####",
+   "####..................######PPP#..............####",
+   "####^^^^^^^^^^^^^^^^..##########^^^^^^^^^^^^^^####"
   ],
   "entidades": [
    {
     "a": [
-     14,
-     11
+     19,
+     15
     ],
     "b": [
-     14,
+     19,
      4
     ],
     "w": 3,
@@ -2872,7 +2903,7 @@
    "plata": 14.0
   },
   "verificada": {
-   "t": 6.1,
+   "t": 6.3,
    "teleports": 1,
    "ruta_tecnica": null
   }
@@ -2891,15 +2922,16 @@
   ],
   "salida": [
    "R",
-   16
+   15
   ],
   "habilidad": "Gong de Prisa: golpearlo a 23 u/s o más abre las rejas rúnicas 3 campanadas; fling de portal y cañón",
   "notas": [
    "El Gong de Prisa cuelga a la salida del pozo: solo suena si se le pega a 23 u/s o más (el dash no basta).",
    "Bajando por el pozo: naranja en la cara clara de la pared, azul en el fondo. El fling sale a 24 u/s, golpea el",
-   "gong y las rejas rúnicas de la salida se abren durante 3 campanadas (3.6 s; tic-tac en la última).",
-   "La runa lleva al Cañón de Campana, que dispara → en el siguiente medio golpe por encima del foso y entre las",
-   "rejas abiertas. Ruta rápida: saltar el pozo y un hyperdash ← en la galería también hace sonar el gong."
+   "gong y las rejas rúnicas se abren durante 3 campanadas (3.6 s; tic-tac en la última). Van de techo a pinchos.",
+   "El Cañón de Campana dispara → en el siguiente medio golpe entre las rejas abiertas; la salida está 15 tiles",
+   "más allá (el salto + dash no llega): el cañón recarga el dash y un dash ↗ al final del vuelo remata.",
+   "Ruta rápida: saltar el pozo y un hyperdash ← en la galería también hace sonar el gong."
   ],
   "tiempo_s": 16,
   "filas": [
@@ -2916,21 +2948,21 @@
    "#####P........................Q.................",
    "######........................Q.................",
    "######........................Q.................",
-   "######......#####)))))#.......Q.................",
+   "######......###########.......Q.................",
    "######....#.###########.......Q.................",
-   "######....#.###########.......Q.................",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######....#.###########...........##############",
-   "######PPPP#.###########...........##############",
-   "###########.###########^^^^^^^^^^^##############"
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######....#.###########.......Q.......##########",
+   "######PPPP#.###########.......Q.......##########",
+   "###########.###########^^^^^^^^^^^^^^^##########"
   ],
   "entidades": [
    {
@@ -2952,13 +2984,13 @@
   "acceso": "",
   "antes": "",
   "metas": {
-   "oro": 6.0,
+   "oro": 6.5,
    "plata": 10.0
   },
   "verificada": {
-   "t": 4.34,
+   "t": 4.42,
    "teleports": 1,
-   "ruta_tecnica": 4.94
+   "ruta_tecnica": 5.62
   }
  },
  {
@@ -2968,10 +3000,10 @@
   "tipo": "Híbrido largo",
   "ritmo": "combinar",
   "ancho": 40,
-  "alto": 22,
+  "alto": 26,
   "entrada": [
    "L",
-   19
+   23
   ],
   "salida": [
    "R",
@@ -2983,28 +3015,34 @@
    "cuando la hoja va del otro lado. GEMA arriba del péndulo: salto + dash ↑ justo detrás de la hoja.",
    "Checkpoint. El muro azul se cruza con un dash: esa campanada enciende el techo naranja sobre el piso claro.",
    "Naranja en la cara clara, azul en el piso claro. El dash → hacia la cara apaga el techo naranja (segunda",
-   "campanada) y el portal lo convierte en dash ↑ que pasa por el orbe; dash ↗ a la salida.",
-   "Si se hace un dash de más antes, el techo queda encendido y el tiro choca: hay que contar las campanadas."
+   "campanada) y el portal lo convierte en dash ↑. El portal devuelve el dash: ↗ en la cima hasta el orbe y,",
+   "con el dash del orbe, otro ↗ a la salida (17 tiles sobre el piso: sin el orbe no llega).",
+   "Si se hace un dash de más antes, el techo queda encendido y el tiro choca: hay que contar las campanadas.",
+   "El techo naranja está bajo y la cima del pilar tiene pinchos: no sirven de escalón hacia la salida."
   ],
   "tiempo_s": 32,
   "filas": [
    "########################################",
    "########################################",
-   "...............####.u...................",
-   "...............####.u...................",
-   "...............####.u...................",
-   "...............####.u...................",
+   "###################.u...................",
+   "###################.u...................",
+   "###################.u...................",
+   "###################.u...................",
    "...............####.u...........########",
-   "...............####.u......o....########",
+   "...............####.u...........########",
+   "...............####.u.........o.########",
+   "...............####.u...........########",
+   "...............####.u...........########",
+   "...............####.u...........########",
    "...............####.u...........########",
    ".........G.....####.u...........########",
    "...............####.u...........########",
    "...............####.u...........########",
-   "...............####.u....nnnn...########",
+   "...............####.u...........########",
    "....................u...........########",
-   "....................u...........########",
+   "....................u.........^^########",
    "....................u.........##########",
-   "....................u.........##########",
+   "....................u....nnnn.##########",
    "....................u.........P#########",
    ".C...............C..u.........P#########",
    "##########################PP############",
@@ -3016,12 +3054,12 @@
     "xmin": 4,
     "xmax": 13,
     "start": 6,
-    "r": 19,
+    "r": 23,
     "type": "armor"
    },
    {
     "c": 9,
-    "r": 2,
+    "r": 6,
     "L": 15.6,
     "amp": 35,
     "period": 2.4,
@@ -3037,7 +3075,7 @@
    "plata": 18.0
   },
   "verificada": {
-   "t": 8.18,
+   "t": 8.38,
    "teleports": 1,
    "ruta_tecnica": null
   }
@@ -3049,56 +3087,70 @@
   "tipo": "Persecución",
   "ritmo": "persecución",
   "ancho": 28,
-  "alto": 26,
+  "alto": 40,
   "entrada": [
    "L",
-   23
+   37
   ],
   "salida": [
    "R",
-   4
+   5
   ],
-  "habilidad": "Persecución: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima",
+  "habilidad": "Persecución vertical: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima",
   "notas": [
-   "La niebla morada empieza a subir un segundo después de entrar (2.5 u/s) y tocarla mata.",
+   "La niebla morada empieza a subir un segundo después de entrar (3.5 u/s) y tocarla mata.",
    "Tres piedras sueltas en escalera hasta el descanso (checkpoint: la niebla vuelve a empezar desde abajo).",
-   "Del descanso hacia la izquierda: orbe doble (deja DOS dashes) y dash ↖ a la cuarta piedra suelta;",
-   "de ahí, salto al segundo orbe doble bajo el techo y dos dash → seguidos hasta la cornisa de salida.",
-   "No hay tiempo para pensar: es ejecución pura."
+   "Cada tramo siguiente sube 10 tiles: el salto + dash (≈9) no alcanza; el orbe doble deja DOS dashes y sí.",
+   "Salto ← al orbe doble, dos dash ↑ y a la cuarta piedra suelta; salto al segundo orbe doble, dash ↑ y",
+   "dash ↗ a la cornisa de salida."
   ],
-  "tiempo_s": 20,
+  "tiempo_s": 22,
   "filas": [
    "############################",
    "############################",
-   ".................O..........",
    "............................",
-   "........................####",
-   "........................####",
-   "............XXX.........####",
-   "...................O....####",
-   "........................####",
-   "........................####",
-   "......................C.####",
-   ".....................#######",
-   ".....................#######",
-   ".....................#######",
-   "................XXX..#######",
-   ".....................#######",
-   ".....................#######",
-   "...........XXX.......#######",
-   ".....................#######",
-   ".....................#######",
-   "......XXX............#######",
-   ".....................#######",
-   ".C...................#######",
+   "............................",
+   "............................",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   "..................O....#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   "..............XXX......#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   ".......................#####",
+   "..................O....#####",
+   ".......................#####",
+   ".......................#####",
+   ".....................C.#####",
+   "....................########",
+   "....................########",
+   "....................########",
+   "................XXX.########",
+   "....................########",
+   "....................########",
+   "...........XXX......########",
+   "....................########",
+   "....................########",
+   "......XXX...........########",
+   "....................########",
+   ".C..................########",
    "############################",
    "############################",
    "############################"
   ],
   "entidades": [
    {
-    "row": 26,
-    "speed": 2.5,
+    "row": 40,
+    "speed": 3.5,
     "delay": 1.0,
     "type": "fog"
    }
@@ -3107,11 +3159,11 @@
   "acceso": "",
   "antes": "31",
   "metas": {
-   "oro": 8.0,
-   "plata": 13.0
+   "oro": 8.5,
+   "plata": 14.0
   },
   "verificada": {
-   "t": 5.66,
+   "t": 6.4,
    "teleports": 0,
    "ruta_tecnica": null
   }
@@ -3189,7 +3241,8 @@
   "notas": [
    "Se entra por un pasadizo detrás de los estandartes de la sala 06.",
    "Todo es senda de prisa sobre pinchos: frenar es caer. Las runas devuelven los 16 u/s entre senda y senda.",
-   "Al final de la senda 2, salto con la velocidad intacta a la senda 3, dos tiles más arriba.",
+   "Al final de la senda 2, salto CORTO a la senda 3 (dos tiles más arriba) para caer en su runa de entrada:",
+   "el salto largo pasa por encima de la runa y aterriza en la senda ya sin velocidad.",
    "Las campanillas van a ras de la senda: tocar la primera arranca 2.6 s; si no se juntan todas, se reinician.",
    "Premio: el cascabel de la zona A."
   ],
@@ -3203,7 +3256,7 @@
    "..........................................................",
    "..........................................................",
    "....................................................G.....",
-   "......................................kkkkkkkkkkkk########",
+   "......................................))kkkkkkkkkk########",
    ".C................................................########",
    "##))))kkkkkkkkkkkk))))kkkkkkkkkkkk................########",
    "######............####............................########",
@@ -3252,7 +3305,7 @@
    "plata": 10.0
   },
   "verificada": {
-   "t": 4.3,
+   "t": 4.04,
    "teleports": 0,
    "ruta_tecnica": null
   }
@@ -3531,7 +3584,7 @@
   "zona": "E",
   "tipo": "Cara B · aire",
   "ritmo": "cara B",
-  "ancho": 40,
+  "ancho": 48,
   "alto": 30,
   "entrada": [
    "L",
@@ -3539,48 +3592,49 @@
   ],
   "salida": [
    "R",
-   8
+   14
   ],
-  "habilidad": "Cañón ↑ en la levedad, corriente de viento hasta la enredadera y wall bounce para rematar",
+  "habilidad": "Cañón ↑ a la levedad y vuelo largo contra las ráfagas sobre 26 tiles de pinchos",
   "notas": [
    "Se entra por la ventana rota de la sala 37.",
-   "El cañón dispara ↑ en el medio golpe: con la gravedad a un tercio, el gato sube hasta la bóveda y flota.",
-   "La corriente lo arrastra a 10 u/s hacia la enredadera; pegado a ella, dash ↑ + salto (wall bounce) y a la",
-   "cima. Cinco campanillas en 2.4 s a lo largo del vuelo.",
-   "Premio: el cascabel de la zona E."
+   "Del piso no se alcanza la zona de levedad (empieza 12 tiles arriba): el cañón dispara ↑ y deja al gato flotando",
+   "bajo la bóveda. Sin la levedad no hay forma de cruzar los 26 tiles de pinchos: con ella el gato planea → y el",
+   "dash ↗ (recargado por el cañón) se estira muchísimo. Las ráfagas en contra (6 u/s, medio compás sí y medio no)",
+   "lo frenan. La pared de la salida tiene pinchos: hay que llegar por encima.",
+   "Cinco campanillas en 3.6 s a lo largo del vuelo. Premio: el cascabel de la zona E."
   ],
   "tiempo_s": 10,
   "filas": [
-   "########################################",
-   "########################################",
-   "........................................",
-   "........................................",
-   "........................................",
-   "........................................",
-   "........................................",
-   "........................................",
-   "..............................##########",
-   "..............................W#########",
-   "...........................G..W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   "..............................W#########",
-   ".C............................W#########",
-   "########......................##########",
-   "########......................##########",
-   "########......................##########",
-   "########^^^^^^^^^^^^^^^^^^^^^^##########"
+   "################################################",
+   "################################################",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "...............................G................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "................................................",
+   "..................................##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".................................<##############",
+   ".C...............................<##############",
+   "########.........................<##############",
+   "########.........................<##############",
+   "########.........................<##############",
+   "########^^^^^^^^^^^^^^^^^^^^^^^^^^##############"
   ],
   "entidades": [
    {
@@ -3596,8 +3650,8 @@
     "rect": [
      0,
      2,
-     29,
-     24
+     33,
+     13
     ],
     "type": "lowgrav"
    },
@@ -3605,13 +3659,14 @@
     "rect": [
      8,
      3,
-     29,
+     33,
      12
     ],
-    "dx": 1,
-    "speed": 10.0,
+    "dx": -1,
+    "speed": 6.0,
     "period": 2.4,
-    "duty": 2.4,
+    "duty": 1.2,
+    "offset": 1.2,
     "type": "wind"
    },
    {
@@ -3621,23 +3676,23 @@
       14
      ],
      [
-      5,
-      5
-     ],
-     [
-      13,
+      9,
       4
      ],
      [
-      20,
-      6
+      15,
+      5
      ],
      [
-      25,
-      8
+      24,
+      3
+     ],
+     [
+      28,
+      6
      ]
     ],
-    "limit": 2.4,
+    "limit": 3.6,
     "type": "rush"
    }
   ],
@@ -3645,11 +3700,11 @@
   "acceso": "37",
   "antes": "",
   "metas": {
-   "oro": 7.0,
-   "plata": 11.0
+   "oro": 10.0,
+   "plata": 16.0
   },
   "verificada": {
-   "t": 5.0,
+   "t": 7.26,
    "teleports": 0,
    "ruta_tecnica": null
   }

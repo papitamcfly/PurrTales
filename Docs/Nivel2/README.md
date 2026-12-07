@@ -27,6 +27,10 @@ python3 prueba_piezas.py    # pruebas de cada uno de los 12 elementos nuevos
 python3 verify2.py          # las 48 salas (y las rutas técnicas): cada solución llega viva a la salida
 python3 verify2.py C 22     # solo la zona C y la sala 22
 python3 bypass2.py          # quita la mecánica de cada sala y comprueba que ya no se pasa; barrido de hyperdash en los puzles
+python3 busca.py            # buscador de rutas: quita cada pieza de ayuda y prueba si la sala se pasa igual (2 núcleos, lento)
+python3 busca.py 36 41      # solo esas salas
+python3 uso.py              # cada pieza se usa en la solución y cada peligro amenaza el camino (< 3 tiles)
+python3 ver.py 36 "resortes" # dibuja la sala y, si existe, la ruta que se pasa sin esa pieza
 python3 dbg.py 25           # dibuja la ruta en ASCII y la línea de tiempo de una sala
 python3 export3.py          # regenera los PNG, el ASCII, el markdown y el JSON de Unity
 cd ../arte && python3 genera_arte_torre.py   # regenera el arte de Nivel2_Torre/Interior y Nivel2_Torre/Piezas_v2
@@ -45,6 +49,14 @@ cerrar los bordes izquierdo y derecho de cada sala salvo los huecos de entrada y
 - La técnica avanzada (hyperdash/wavedash, wall bounce) se enseña en una sala segura (16 Salón de Escarcha, 32 Muro Alto),
   se usa como herramienta (22, cara C) y deja **rutas técnicas** verificadas en salas de agilidad (01, 05, 29, 39).
   Las salas de **puzle** no tienen atajos: `bypass2.py` barre hyperdash + dash desde cada punto del piso sin portales.
+- **Cada pieza tiene que hacer falta.** `busca.py` prueba la sala con movimientos básicos (caminar, saltar, salto + dash
+  en 6 direcciones y 3 momentos, dash en la cima del vuelo, salto de pared, apuntar burbuja) sin cada pieza de ayuda
+  (orbes, resortes, rieles, engranes, contrapesos, eco, viento, levedad, burbujas, cañones, runas, senda, escarcha,
+  piedra suelta, bloques de campana). Si sale sin ella con lo básico, la sala se rediseña. Se permite que la salte
+  solo un hyperdash/wavedash (ruta de speedrun). El viento en contra y los bloques de campana que estorban son
+  obstáculos, no ayudas. Las salas de portal no las resuelve el buscador sin disparar: eso prueba que el portal hace
+  falta; lo que viene después del tiro (orbe tras el portal, engrane del rellano) se prueba desde ese punto.
+- El portal **devuelve el dash** al salir: un orbe después del tiro solo hace falta si el remate pide dos dashes.
 - Checkpoints agresivos: toda sala con dos fases tiene farol a la mitad.
 - Metas de speedrun por sala: oro ≈ ruta más rápida verificada × 1.25; plata ≈ solución × 2 (en `Plano_Nivel2.md`).
 
@@ -93,7 +105,7 @@ volver a verificar.
 | Burbuja de Éter | `bubble` | radio 0.6; atrapa 0.2 s (la dirección sostenida es la del disparo, 8 direcciones); sale a 24 u/s sin gravedad 0.3 s y conserva la velocidad; recarga el dash; reaparece en 1 s; chocar termina el vuelo; los portales lo redirigen | burbuja que respira; se aprieta al atrapar y estalla al disparar |
 | Cañón de Campana | `cannon` | atrapa y dispara en el siguiente medio golpe (0.6 s, mínimo 0.12 s adentro) a 26 u/s en su dirección fija, sin gravedad 0.35 s; recarga el dash; listo otra vez 0.6 s después de salir | la campana trasera se enciende al compás antes del disparo |
 | Bloque de Eco | `echo` | sólido en un riel; cada dash del gato lo desliza 3 tiles a 18 u/s en la dirección del dash (si la componente sobre el riel es > 0.3); topa en los extremos; puede llevar superficie clara | runa de ondas y pulso al deslizarse |
-| Gong de Prisa + rejas rúnicas | `gong` + `Q` | golpearlo a ≥ 23 u/s abre todas las `Q` 3.6 s (3 campanadas); si el gato está dentro al cerrarse, esperan a que salga | brilla esperando; al sonar suelta ondas; las rejas hacen tic-tac en la última campanada |
+| Gong de Prisa + rejas rúnicas | `gong` + `Q` | golpearlo de lado a ≥ 23 u/s (rapidez horizontal) abre todas las `Q` 3.6 s (3 campanadas); si el gato está dentro al cerrarse, esperan a que salga | brilla esperando; al sonar suelta ondas; las rejas hacen tic-tac en la última campanada |
 | Llave de Bronce + cerradura | `key` + `K` | se recoge a 1.1 tiles; sigue al gato (también por portales); abre todas las `K` de la sala al tocarlas; al morir vuelve a su sitio | llave flotando; la cerradura brilla y se hunde |
 | Zona de Levedad | `lowgrav` | gravedad × 0.35 y caída máxima 8 u/s; el dash no cambia (el salto sube ~9 tiles) | motas moradas que suben despacio y borde punteado |
 | Campanillas Fugaces | `rush` | radio 0.6; tocar la primera arranca el tiempo (`limit`); todas a tiempo dan el premio; si no, se reinician | campanillas que se mecen y una línea punteada que marca el orden |

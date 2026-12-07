@@ -195,82 +195,91 @@ def sol28(s):
 r.solution = sol28
 
 # -----------------------------------------------------------------------------
-r = room("30", "El Péndulo Mayor", "D", "Híbrido", 30, 18)
+r = room("30", "El Péndulo Mayor", "D", "Híbrido", 30, 24)
 r.legacy = "22"
 r.frame(top=2)
-r.rect(0, 8, 4, 17, "#")                     # repisa de entrada
-r.rect(8, 8, 10, 8, "X")                     # piedra suelta sobre el pozo
-r.rect(5, 16, 18, 17, "#")
-r.rect(5, 15, 18, 15, "^")
-r.rect(8, 15, 10, 15, ".")
-r.rect(8, 16, 10, 16, "P")                   # fondo claro (escondido bajo la piedra)
-r.rect(19, 12, 20, 17, "#")
-r.rect(19, 12, 20, 12, "P")                  # pilar claro
-r.rect(21, 17, 23, 17, "^")
-r.rect(24, 6, 29, 17, "#")                   # salida
+r.rect(0, 8, 7, 23, "#")                     # repisa de entrada
+r.rect(8, 8, 10, 8, "X")                     # piedra suelta: la tapa del tiro
+r.rect(11, 12, 12, 23, "#")                  # pared derecha del tiro
+r.rect(11, 9, 12, 11, "H")                   # rejas: el rayo pasa, el gato no
+r.rect(11, 8, 12, 8, "^")
+r.rect(8, 22, 10, 23, "#")
+r.rect(8, 22, 10, 22, "P")                   # fondo claro del tiro (escondido bajo la piedra)
+r.rect(13, 23, 18, 23, "^")
+r.rect(19, 18, 20, 23, "#")
+r.rect(19, 18, 20, 18, "P")                  # pilar claro
+r.rect(21, 23, 24, 23, "^")
+r.rect(25, 4, 29, 23, "#")                   # salida, 14 tiles sobre el pilar
 r.add("pendulum", c=21, r=2, L=7.0, amp=55, period=2.4, offset=0.0)
 r.put(1, 7, "C")
 r.entry = ("L", 8)
-r.exit = ("R", 6)
+r.exit = ("R", 4)
 r.skill = "Abrir el par de portales antes de que se caiga tu piso, con el péndulo cortando la salida"
-r.notes = ["El pilar claro solo se ve desde la piedra suelta: al pisarla hay medio segundo para disparar el naranja.",
-           "El fondo claro está justo debajo de la piedra: se ve recién cuando cae; azul en plena caída.",
-           "Se sale por el pilar a 19 u/s y el portal devuelve el dash para rematar ↗ a la salida.",
-           "El gran péndulo barre el aire sobre el pilar: hay que salir de la repisa en el compás correcto."]
+r.notes = ["La piedra suelta es la tapa del tiro: es la única entrada al fondo claro (si no se desmoronara, no habría",
+           "forma de bajar). Al caer, dos disparos en plena caída: naranja al pilar claro entre las rejas (solo se ve",
+           "desde dentro del tiro) y azul al fondo claro (14 tiles → 24 u/s).",
+           "Se sale por el pilar a 24 u/s, ~10 tiles; el dash ↑ en la cima remata a la salida (14 sobre el pilar).",
+           "El gran péndulo barre el aire sobre el pilar: hay que pisar la piedra en el compás correcto."]
 r.time_est = 22
 
 
 def sol30(s):
-    yield from settle(s, 3.4)
+    yield from settle(s, 6.6)
     yield from T.until(s, lambda q: _p22_ok(q), 0, 0, 5)
-    yield from hop(s, 4.2, 10.5, 0.4)
+    yield from run_to(s, 9.0, 1)
+    yield from settle(s, 9.5)
+    yield from T.until(s, lambda q: q.y < 15.5, 0, 0, 1.5)      # cae la piedra: naranja entre las rejas
     yield from T.fire(s, "orange", 19.9, 5.9)
-    yield from T.until(s, lambda q: not gnd(q), 0, 0, 1.5)
-    yield from T.until(s, lambda q: q.y < 8.0, 0, 0, 1.5)
-    yield from T.fire(s, "blue", 9.0, 1.9)
-    yield from steer(s, 9.0, lambda q: q.teleports > 0, 2)
-    yield from T.wait(s, 0.16)
-    yield from T.until(s, lambda q: q.vy < 6.0, 1, 0, 2)
-    yield from T.dash(s, 1, 1, 1)
-    yield from T.until(s, lambda q: gnd(q) and q.x > 24.2, 1, 0, 3)
+    yield from T.until(s, lambda q: q.y < 11.0, 0, 0, 1.5)
+    yield from T.fire(s, "blue", 9.5, 1.9)
+    yield from steer(s, 9.5, lambda q: q.teleports > 0, 2)
+    yield from T.until(s, lambda q: q.x > 23.0 or q.vy < 1.0, 1, 0, 2)
+    yield from T.until(s, rising_done, 0, 0, 1)
+    yield from T.dash(s, 0, 1, 1)
+    yield from T.until(s, lambda q: gnd(q) and q.x > 25.2, 1, 0, 3)
     yield from run_to(s, 31, 1)
 
 
-def _p22_ok(s):
-    # la hoja estará del lado izquierdo y subiendo cuando el gato salga por el pilar (~1.2 s después)
+def _p22_ok(s, lead=1.25):
+    # la hoja estará del lado izquierdo y subiendo cuando el gato salga por el pilar
     p = s.pendulums[0]
-    a = p["amp"] * math.sin(2 * math.pi * (s.t + 1.25 + p["offset"]) / p["period"])
+    a = p["amp"] * math.sin(2 * math.pi * (s.t + lead + p["offset"]) / p["period"])
     return a < -40
 
 
 r.solution = sol30
 
 # -----------------------------------------------------------------------------
-r = room("31", "Salida del Reloj", "D", "Híbrido", 34, 22)
+r = room("31", "Salida del Reloj", "D", "Híbrido", 40, 28)
 r.legacy = "23"
 r.frame(top=2)
-r.rect(0, 13, 2, 21, "#")                    # repisa de entrada
+r.rect(0, 13, 2, 27, "#")                    # repisa de entrada
 r.rect(5, 12, 7, 12, "n")                    # plataforma naranja (apagada al entrar)
-r.rect(10, 11, 12, 11, "u")                  # plataforma azul
-r.rect(15, 11, 17, 21, "#")                  # descanso (checkpoint)
-r.rect(3, 21, 14, 21, "^")
-r.rect(18, 19, 33, 21, "#")
-r.rect(20, 19, 21, 19, "P")                  # piso claro
-r.rect(26, 15, 27, 18, "#")
-r.rect(26, 17, 26, 18, "P")                  # cara clara (mira a la izquierda)
-r.rect(19, 10, 22, 10, "u")                  # techo azul sobre el piso claro
-r.put(21, 7, "o")
-r.rect(28, 5, 33, 18, "#")                   # salida
-r.put(16, 10, "C")
+r.rect(12, 11, 14, 11, "u")                  # plataforma azul
+r.rect(21, 18, 23, 27, "#")                  # descanso (checkpoint), bajo: de aquí no se llega a la salida
+r.rect(3, 27, 20, 27, "^")                   # 18 tiles de pinchos: sin las plataformas no se cruzan
+r.rect(3, 2, 20, 7, "#")                     # techo bajo sobre los pinchos: no hay salto largo que valga
+r.rect(24, 2, 25, 15, "#")                   # muro colgante: de la primera mitad no se ve el orbe
+r.rect(24, 25, 39, 27, "#")
+r.rect(26, 25, 27, 25, "P")                  # piso claro
+r.rect(32, 20, 33, 24, "#")
+r.rect(32, 20, 32, 21, "P")                  # cara clara (mira a la izquierda), a la altura de un salto
+r.rect(32, 19, 33, 19, "^")
+r.rect(25, 22, 28, 22, "u")                  # techo azul sobre el piso claro
+r.put(30, 10, "o")                           # orbe al final del primer dash: el segundo remata
+r.rect(34, 8, 39, 24, "#")                   # salida, 10 tiles sobre el descanso y 17 sobre el piso
+r.put(22, 17, "C")
 r.put(1, 12, "C")
 r.entry = ("L", 13)
-r.exit = ("R", 5)
+r.exit = ("R", 8)
 r.skill = "Bloques de campana sobre pinchos y doble dash: portal que redirige ↑, orbe y dash ↗ que vuelve a cambiar los bloques"
-r.notes = ["Primera mitad sobre pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash en el aire;",
-           "luego lo mismo hacia la azul. Checkpoint en el descanso.",
-           "Segunda mitad: naranja en la cara clara, azul en el piso claro. El dash → hacia la cara hace sonar la campana",
-           "(el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el techo y por el orbe.",
-           "Con el dash del orbe, ↗ hasta la salida: ese dash vuelve a encender el techo azul, que queda debajo como red."]
+r.notes = ["Primera mitad sobre 18 tiles de pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash",
+           "en el aire; luego lo mismo hacia la azul (cada dash cambia cuál está encendida: no se puede saltar una).",
+           "Checkpoint en el descanso, que queda bajo: la salida está 10 tiles más arriba.",
+           "Segunda mitad: naranja en la cara clara (a media altura), azul en el piso claro. Salto + dash → a la cara: hace",
+           "sonar la campana (el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el",
+           "techo. El portal devuelve el dash: ↗ en la cima hasta el orbe, y con el dash del orbe otro ↗ hasta la salida.",
+           "Sin el orbe el vuelo + un dash se queda 2 tiles corto."]
 r.time_est = 28
 
 
@@ -279,25 +288,29 @@ def sol31(s):
     yield from T.jump(s, 1, 0.6)
     yield from T.until(s, lambda q: q.x > 3.6, 1, 0, 1)
     yield from T.dash(s, 1, 0, 1)
-    yield from steer(s, 6.2, gnd, 2)
-    yield from settle(s, 6.2, 1)
+    yield from steer(s, 6.4, gnd, 2)
+    yield from settle(s, 6.4, 1)
     yield from T.jump(s, 1, 0.6)
-    yield from T.until(s, lambda q: q.x > 8.4, 1, 0, 1)
+    yield from T.until(s, lambda q: q.x > 9.0, 1, 0, 1)
     yield from T.dash(s, 1, 0, 1)
-    yield from steer(s, 11.2, gnd, 2)
-    yield from settle(s, 11.2, 1)
-    yield from hop(s, 12.0, 16.0, 0.5)
-    yield from run_to(s, 18.5, 1)
-    yield from steer(s, 23.5, gnd, 3)
-    yield from settle(s, 24.6)
-    yield from T.fire(s, "orange", 26.0, 3.8)
-    yield from T.fire(s, "blue", 20.9, 2.9)
+    yield from steer(s, 13.2, gnd, 2)
+    yield from settle(s, 13.2, 1)
+    yield from hop(s, 14.0, 22.0, 0.5)
+    yield from settle(s, 22.4, 1.5)
+    yield from steer(s, 30.6, gnd, 3)
+    yield from settle(s, 30.6)
+    yield from T.fire(s, "orange", 32.0, 7.0)
+    yield from T.fire(s, "blue", 26.9, 2.9)
+    yield from T.jump(s, 0, 0.6)
+    yield from T.until(s, rising_done, 0, 0, 1)
     yield from T.dash(s, 1, 0, 1)
     yield from T.until(s, lambda q: q.teleports > 0, 1, 0, 1)
-    yield from T.until(s, lambda q: q.charges > 0 and not q.dashing and q.vy < 4.0, 0, 0, 2)
+    yield from T.until(s, lambda q: q.charges > 0 and not q.dashing and q.vy < 1.0, 0, 0, 2)
     yield from T.dash(s, 1, 1, 1)
-    yield from T.until(s, lambda q: gnd(q) and q.x > 28.2, 1, 0, 3)
-    yield from run_to(s, 35, 1)
+    yield from T.until(s, lambda q: q.charges > 0 and not q.dashing, 1, 0, 1.5)   # orbe
+    yield from T.dash(s, 1, 1, 1)
+    yield from T.until(s, lambda q: gnd(q) and q.x > 34.2, 1, 0, 3)
+    yield from run_to(s, 41, 1)
 
 
 r.solution = sol31

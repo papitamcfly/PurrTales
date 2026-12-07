@@ -526,7 +526,9 @@ namespace PurrTales
             Vector2 groundCenter = new Vector2(b.center.x, b.min.y - groundCheckDepth * 0.5f);
             Vector2 groundSize = new Vector2(b.size.x * 0.9f, groundCheckDepth);
             bool groundHit = Physics2D.OverlapBox(groundCenter, groundSize, 0f, groundMask) != null;
-            IsGrounded = groundHit && rb.linearVelocity.y <= 0.1f;
+            // Sobre una plataforma que sube, la velocidad del gato es la de la plataforma: sigue en el piso.
+            float lift = Time.time - platformVelocityTime <= Time.fixedDeltaTime * 1.5f ? Mathf.Max(0f, platformVelocity.y) : 0f;
+            IsGrounded = groundHit && rb.linearVelocity.y <= 0.1f + lift;
 
             Vector2 wallSize = new Vector2(wallCheckDistance, b.size.y * 0.7f);
             Vector2 rightCenter = new Vector2(b.max.x + wallCheckDistance * 0.5f, b.center.y);

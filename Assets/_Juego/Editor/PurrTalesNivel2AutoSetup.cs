@@ -14,17 +14,21 @@ namespace PurrTales.EditorTools
     /// abierta para dar Play. Espera a que terminen las integraciones del Nivel 1 (comparten la escena base).
     /// Deja el resultado en Logs/PurrTales_Integracion_Nivel2.txt.
     /// v5: senda de prisa y escarcha detectan al gato por su cuenta; la senda no frena salvo al presionar al lado contrario.
+    /// v6: revisión de jugabilidad sala por sala (14, 30, 31, 36, 38, 39, 40, 41, AB, EB rediseñadas para que cada pieza
+    ///     sea necesaria), engrane que sí empuja hacia arriba y menú de pausa.
+    /// v7: el aplastador pegado a una pared ya cae (el cast lo daba por apoyado en la pared).
+    /// v8: sala 32 nueva (Las Almenas: tres muros que solo se pasan con wall bounce, toda la sala en pantalla).
     /// v4: piezas limitadas a su sala (la niebla mataba en todo el nivel) y aplastamiento solo con sólidos móviles.
     /// v3: cada pieza en su propio archivo (Unity no guardaba en la escena las que compartían archivo) y runa propia.
     /// v2: sala 05 rediseñada (ráfaga obligatoria, riel a salida alta) y runas con impulso sostenido.
-    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel2_v5.txt o usa "Purr-tales / Construir Nivel 2 (Torre)".
+    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel2_v8.txt o usa "Purr-tales / Construir Nivel 2 (Torre)".
     /// </summary>
     [InitializeOnLoad]
     static class PurrTalesNivel2AutoSetup
     {
-        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel2_v5.txt";
+        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel2_v8.txt";
         const string ReportPath = "Logs/PurrTales_Integracion_Nivel2.txt";
-        const string SessionKey = "PurrTales.Nivel2.v5.Attempted";
+        const string SessionKey = "PurrTales.Nivel2.v8.Attempted";
 
         // Integraciones del Nivel 1 que deben ir antes (marca en disco o ya intentadas en esta sesión).
         static readonly string[,] Before =

@@ -14,7 +14,7 @@ Simulador de la Torre v3 (Nivel 2 rediseñado). Extiende sim2.py con los 12 elem
     bubble   Burbuja de Éter       te atrapa 0.2 s, eliges dirección (8) y sales a 24 u/s sin gravedad 0.3 s; recarga el dash
     cannon   Cañón de Campana      dispara en el siguiente medio golpe (0.6 s) a 26 u/s en su dirección fija; recarga el dash
     echo     Bloque de Eco         sólido en riel; cada dash del gato lo desliza 3 tiles (18 u/s) en la dirección del dash
-    gong     Gong de Prisa         golpearlo a >= 23 u/s abre las rejas rúnicas Q durante 3.6 s
+    gong     Gong de Prisa         golpearlo de lado a >= 23 u/s (horizontal) abre las rejas rúnicas Q durante 3.6 s
     key      Llave de Bronce       te sigue (también por los portales) y abre las cerraduras K al tocarlas
     lowgrav  Zona de Levedad       gravedad × 0.35 y caída máxima 8 u/s
     rush     Campanillas Fugaces   al tocar la primera, hay que tocar todas antes de que termine el tiempo
@@ -30,7 +30,7 @@ from sim2 import BEAT, HALF, boxes, circle_box, Mover
 # ---- valores de los elementos nuevos ----
 RUNE_V = 16.0
 RUNE_KEEP = 0.45          # la runa sostiene esa velocidad (sin frenado en el piso) este tiempo
-HASTE_MIN = 10.0          # Senda de Prisa: sólida a partir de esta rapidez
+HASTE_MIN = 13.0          # Senda de Prisa: sólida a partir de esta rapidez (más que el final de un dash: 12.1)
 VEIL_MIN = 23.0           # Velo y Gong: rapidez mínima para cruzar / golpear
 FROST_ACC = 0.25          # Escarcha: fracción de la aceleración normal
 FROST_DEC = 3.0           # Escarcha: frenado sin input (u/s²)
@@ -446,7 +446,7 @@ class Sim3(S2.Sim2):
                     if c["ready_t"] > t + CANNON_RESPAWN and not boxes(box, (c["x"] - 0.6, c["y"] - 0.6, c["x"] + 0.6, c["y"] + 0.6)):
                         c["ready_t"] = t + CANNON_RESPAWN
         # gong de prisa
-        sp = max(self.speed(), math.hypot(*self.prestep))
+        sp = max(abs(self.vx), abs(self.prestep[0]))      # el gong se golpea de lado: cuenta la rapidez horizontal
         for g in self.gongs:
             if boxes(box, (g["x"] - 0.5, g["y"] - 0.75, g["x"] + 0.5, g["y"] + 0.75)):
                 if sp >= VEIL_MIN - 1e-6:

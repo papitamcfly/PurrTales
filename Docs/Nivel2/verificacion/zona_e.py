@@ -22,25 +22,26 @@ def grab(s, side, timeout=3.0):
 
 
 # -----------------------------------------------------------------------------
-r = room("32", "Muro Alto", "E", "Agilidad", 24, 26)
+r = room("32", "Las Almenas", "E", "Agilidad", 40, 19)
 r.legacy = "24"
 r.frame(top=2)
-r.rect(0, 23, 23, 25, "#")
-r.rect(0, 2, 3, 14, "#")                     # piedra lisa arriba del muro
-r.rect(3, 15, 3, 20, "W")                    # tramo corto de enredadera (6 tiles)
-r.rect(6, 5, 10, 5, "=")                     # repisa alta (solo con wall bounce + dash)
-r.rect(18, 5, 23, 22, "#")                   # salida
-r.put(1, 22, "C")
-
-r.entry = ("L", 23)
+r.rect(0, 16, 39, 18, "#")
+r.rect(9, 6, 11, 15, "#")                    # almena 1: 10 tiles
+r.rect(9, 14, 9, 15, "W")                    # con un pie de enredadera (2 tiles)
+r.rect(20, 5, 22, 15, "#")                   # almena 2: 11 tiles
+r.rect(20, 14, 20, 15, "W")
+r.rect(31, 5, 39, 15, "#")                   # muralla de salida: 11 tiles
+r.rect(31, 14, 31, 15, "W")
+r.put(1, 15, "C")
+r.entry = ("L", 16)
 r.exit = ("R", 5)
 r.skill = "Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash"
 r.new = ["Wall bounce (técnica)"]
 r.notes = ["Aviso de primer encuentro: PEGADO AL MURO, DASH ↑ Y SALTA: REBOTAS ALTÍSIMO Y RECUPERAS EL DASH.",
-           "El tramo de enredadera es corto (6 tiles) y arriba hay piedra lisa: trepando solo se llega a su borde.",
-           "La repisa está 10.5 tiles sobre ese borde. Salto de muro + dash ↑ desde ahí sube 9.3; wall bounce (+5.8)",
-           "y el dash que devuelve (+6) suben 11.8. La repisa es de un sentido: se atraviesa desde abajo.",
-           "Caer no mata: el piso ataja y se reintenta en dos segundos."]
+           "Tres almenas de piedra lisa con solo un pie de enredadera (2 tiles) abajo. Toda la sala cabe en pantalla.",
+           "Salto + dash o salto de muro + dash llegan ~9-10 tiles: se quedan cortos de cada cima (10-11 tiles).",
+           "Wall bounce desde la enredadera (+4.6) y el dash que devuelve (+6) pasan por encima.",
+           "Piso seguro entre almenas: caer no mata, se vuelve a intentar."]
 r.time_est = 15
 
 
@@ -56,22 +57,23 @@ def kick_to(s, side, top_feet, max_kicks=12):
     raise RuntimeError("kick_to sin terminar")
 
 
-def sol32(s):
-    yield from settle(s, 5.0)
-    yield from T.jump(s, -1, 0.6)
-    yield from kick_to(s, -1, 9.6)
-    yield from T.until(s, lambda q: q.vy <= 0.5 or not touching(q), -1, 0, 1)
-    yield from bounce(s, 0)
-    yield from T.until(s, lambda q: q.vy <= 1.0, 0, 0, 1)
-    yield from T.dash(s, 0, 1)
-    yield from T.until(s, lambda q: not q.dashing, 0, 0, 0.5)
-    yield from steer(s, 8.0, gnd, 2)
-    yield from settle(s, 9.6, 1)
+def almena(s, wall_x, land_x):
+    yield from settle(s, wall_x - 2.2, 2)
     yield from T.jump(s, 1, 0.6)
-    yield from T.until(s, rising_done, 1)
-    yield from T.dash(s, 1, 0, 1)
-    yield from T.until(s, lambda q: gnd(q) and q.x > 18.2, 1, 0, 3)
-    yield from run_to(s, 25, 1)
+    yield from grab(s, 1, 2)
+    yield from bounce(s, 1)
+    yield from T.until(s, lambda q: q.vy <= 1.0, 1, 0, 1)
+    yield from T.dash(s, 0, 1, 1)
+    yield from T.until(s, lambda q: not q.dashing, 1, 0, 0.5)
+    yield from steer(s, land_x, gnd, 2)
+    yield from settle(s, land_x, 1)
+
+
+def sol32(s):
+    yield from almena(s, 9.0, 10.5)
+    yield from almena(s, 20.0, 21.5)
+    yield from almena(s, 31.0, 33.0)
+    yield from run_to(s, 41, 1)
 
 
 r.solution = sol32
@@ -190,67 +192,49 @@ def sol35(s):
 r.solution = sol35
 
 # -----------------------------------------------------------------------------
-r = room("36", "Braseros del Viento", "E", "Agilidad", 26, 24)
+r = room("36", "Braseros del Viento", "E", "Agilidad", 26, 34)
 r.legacy = "27"
 r.frame(top=2)
-r.rect(0, 21, 25, 23, "#")
-r.put(5, 20, "Y")                            # resorte 1 (piso)
-r.rect(8, 17, 11, 17, "#")                   # repisa 1
-r.put(10, 16, "Y")
-r.rect(13, 13, 16, 13, "#")                  # repisa 2
-r.put(15, 12, "Y")
-r.rect(18, 9, 21, 9, "#")                    # repisa 3
-r.rect(22, 5, 25, 20, "#")                   # salida
-r.rect(0, 2, 0, 16, "#")
-r.add("flame", c=0, r=15, dir="right", len=7, period=2.4, duty=1.2, offset=0.0)
-r.add("flame", c=17, r=11, dir="left", len=4, period=2.4, duty=1.2, offset=1.2)
-r.add("wind", rect=(12, 3, 21, 10), dx=-1, speed=8.0, period=2.4, duty=1.2, offset=0.6)
-r.put(1, 20, "C")
-r.entry = ("L", 21)
-r.exit = ("R", 5)
-r.skill = "Subida a resortes cruzando flamas horizontales y una ráfaga en contra"
-r.notes = ["Tres resortes en escalera (cada uno lanza 5.3 tiles). Una flama sale de la pared izquierda y cruza el",
-           "vuelo del primer resorte; otra, a contratiempo, sale de la columna de la repisa 2.",
-           "Arriba sopla una ráfaga en contra en el medio compás: el tercer salto se hace en la calma.",
-           "De la repisa 3, salto + dash a la salida."]
-r.time_est = 22
+r.rect(0, 31, 25, 33, "#")
+r.rect(0, 2, 0, 26, "#")
+r.put(3, 30, "Y")                            # resorte 1 (piso): sin él no se llega a la repisa
+r.rect(5, 21, 10, 21, "#")                   # repisa 1, 10 tiles arriba del piso
+r.put(9, 20, "Y")                            # resorte 2
+r.rect(14, 11, 25, 30, "#")                  # torre de salida, 10 tiles arriba de la repisa
+r.add("flame", c=0, r=25, dir="right", len=12, period=2.4, duty=1.2, offset=0.0)
+r.add("flame", c=13, r=15, dir="left", len=9, period=2.4, duty=1.2, offset=1.2)
+r.add("wind", rect=(14, 3, 25, 10), dx=-1, speed=8.0, period=2.4, duty=1.2, offset=0.6)
+r.put(1, 30, "C")
+r.entry = ("L", 31)
+r.exit = ("R", 11)
+r.skill = "Subida a resortes (+ dash) cruzando flamas horizontales y una ráfaga en contra"
+r.notes = ["Dos escalones de 10 tiles: el salto + dash no llega (≈9), el resorte + dash sí (≈11).",
+           "Una flama sale de la pared izquierda y cruza el vuelo del primer resorte; otra, a contratiempo, sale de la",
+           "torre y cruza el vuelo del segundo. Arriba de la torre sopla una ráfaga en contra en el medio compás."]
+r.time_est = 18
 
-
-def flame_on27(s, i, dt=0.0):
+def _off36(s, i, a, b):
+    """La flama i está apagada entre t+a y t+b (el tramo en que el vuelo cruza su altura)."""
     f = s.flames[i]
-    return S2.phase_on(s.t + dt, f["period"], f["duty"], f["offset"])
+    return all(not S2.phase_on(s.t + a + k * 0.05, f["period"], f["duty"], f["offset"]) for k in range(int((b - a) / 0.05) + 1))
 
 
 def sol36(s):
-    yield from settle(s, 3.6)
-    yield from T.until(s, lambda q: not flame_on27(q, 0) and not flame_on27(q, 0, 0.7), 0, 0, 4)
-    yield from run_to(s, 5.3, 1)
-    s.inp.mx = 0
-    yield from T.until(s, lambda q: any(e[0] == "resorte" for e in q.events), 0, 0, 1)
-    yield from steer(s, 9.0, gnd, 3)
-    yield from settle(s, 9.2, 1.5)
-    yield from T.until(s, lambda q: not flame_on27(q, 1) and not flame_on27(q, 1, 0.8), 0, 0, 4)
-    yield from run_to(s, 10.3, 1)
-    s.inp.mx = 0
-    yield from T.until(s, lambda q: sum(1 for e in q.events if e[0] == "resorte") >= 2, 0, 0, 1)
-    yield from steer(s, 14.0, gnd, 3)
-    yield from settle(s, 14.2, 1.5)
-    yield from T.until(s, lambda q: _calm27(q), 0, 0, 4)
-    yield from run_to(s, 15.3, 1)
-    s.inp.mx = 0
-    yield from T.until(s, lambda q: sum(1 for e in q.events if e[0] == "resorte") >= 3, 0, 0, 1)
-    yield from steer(s, 19.5, gnd, 3)
-    yield from settle(s, 20.0, 1.5)
-    yield from T.jump(s, 1, 0.6)
-    yield from T.until(s, rising_done, 1)
-    yield from T.dash(s, 1, 1, 1)
-    yield from T.until(s, lambda q: gnd(q) and q.x > 22.2, 1, 0, 3)
-    yield from run_to(s, 27, 1)
-
-
-def _calm27(s):
-    w = s.winds[0]
-    return all(not S2.phase_on(s.t + k * 0.1, w["period"], w["duty"], w["offset"]) for k in range(0, 9))
+    yield from settle(s, 1.5)
+    yield from T.until(s, lambda q: _off36(q, 0, 0.3, 1.0), 0, 0, 4)
+    yield from run_to(s, 3.2, 1)                  # al resorte 1
+    yield from T.until(s, lambda q: q.vy > 5, 0, 0, 1)
+    yield from T.until(s, rising_done, -1, 0, 1)  # frena para no pegar con la repisa
+    yield from T.dash(s, 0, 1, 1)                # dash ↑ en la cima del vuelo, y a la repisa
+    yield from steer(s, 6.5, gnd, 3)
+    yield from settle(s, 6.5)
+    yield from T.until(s, lambda q: _off36(q, 1, 0.3, 1.0), 0, 0, 4)
+    yield from run_to(s, 9.2, 1)                 # al resorte 2, sin soltar →
+    yield from T.until(s, lambda q: q.vy > 5, 1, 0, 1)
+    yield from T.until(s, rising_done, 1, 0, 1)
+    yield from T.dash(s, 0, 1, 1)
+    yield from T.until(s, lambda q: gnd(q) and q.x > 14.3, 1, 0, 3)
+    yield from run_to(s, 27, 1, 8)
 
 
 r.solution = sol36
@@ -267,7 +251,6 @@ r.rect(13, 24, 15, 24, "P")                  # piso claro del tiro
 r.rect(18, 7, 18, 20, "W")                   # enredadera
 r.rect(18, 21, 18, 23, "#")
 r.rect(19, 6, 25, 23, "#")                   # salida
-r.put(14, 11, "o")
 r.put(16, 4, "G")
 r.put(1, 11, "C")
 r.entry = ("L", 12)
@@ -277,7 +260,7 @@ r.notes = ["Detrás de las rejas, un piso claro al pie de un muro de enredadera 
            "se salta al pozo y en plena caída se disparan los dos (naranja entre los barrotes, azul al fondo claro).",
            "12 tiles de caída = 24 u/s de salida hacia arriba.",
            "Subiendo junto a la enredadera: pegarse, wall bounce y el dash ↗ que devuelve llegan a la salida (18 tiles).",
-           "GEMA en lo alto, en el arco del dash final. El orbe sobre el tiro es el seguro si el rebote sale bajo."]
+           "GEMA en lo alto, en el arco del dash final."]
 r.time_est = 22
 
 

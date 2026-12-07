@@ -103,6 +103,12 @@ namespace PurrTales
             completedTime = g.ReachedAtTime;
         }
 
+        void Awake()
+        {
+            // Menú de pausa en todos los niveles (no hace falta reconstruir las escenas).
+            if (GetComponent<PauseMenu>() == null) gameObject.AddComponent<PauseMenu>();
+        }
+
         float Scale()
         {
             return Mathf.Max(1f, Mathf.Round(Screen.height / Mathf.Max(100f, referenceHeight)));
@@ -137,7 +143,7 @@ namespace PurrTales
             DrawText("MUERTES " + deaths, x, y + 20 * s, s, Dim, PixelTextAlign.Left);
 
             // ---- Ayuda fija
-            DrawText("R REINTENTAR - TAB VISTA - ESC MAPA", x, Screen.height - 16 * s, s, new Color(Dim.r, Dim.g, Dim.b, 0.6f), PixelTextAlign.Left);
+            DrawText("R REINTENTAR - TAB VISTA - ESC PAUSA", x, Screen.height - 16 * s, s, new Color(Dim.r, Dim.g, Dim.b, 0.6f), PixelTextAlign.Left);
 
             // ---- Título de sala
             float ta = Fade(now - titleAt, 0.25f, 1.8f, 0.45f);
@@ -214,7 +220,7 @@ namespace PurrTales
             return c;
         }
 
-        void DrawText(string text, float x, float y, float scale, Color color, PixelTextAlign align)
+        public void DrawText(string text, float x, float y, float scale, Color color, PixelTextAlign align)
         {
             if (string.IsNullOrEmpty(text)) return;
             float w = font.MeasureWidthPx(text) * scale;
