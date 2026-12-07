@@ -70,7 +70,6 @@ OBJETOS = {
     ],
     "15": [
         {"type": "BounceCrystal", "x": 9, "y": 10, "dir": "upright", "speed": 13},             # sobre el primer pilar: hop suave hacia la baba
-        {"type": "Slime", "x": 15, "y": 10},                                                  # baba estática: rebote que recarga el dash
         {"type": "AcidTide", "mode": "cycle", "x": 4, "w": 18, "low": 13, "high": 9.4, "floor": 16,
          "idle": 2.2, "warn": 1.0, "rise": 0.5, "hold": 1.6, "fall": 1.8, "offset": 4.2},
     ],
