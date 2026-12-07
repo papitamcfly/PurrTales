@@ -14,9 +14,14 @@ namespace PurrTales
 
         bool On { get { return TowerLevel.PhaseOn(period, duty, offset); } }
 
+        bool wasOn;
+
         void FixedUpdate()
         {
-            if (!On) return;
+            bool on = On;
+            if (on && !wasOn && PlayerInRoom()) GameAudio.PlayAt("brazier_flame", flameRect.center);
+            wasOn = on;
+            if (!on) return;
             PlayerDeathHandler p = HazardUtil.LivePlayer;
             if (p != null && HazardUtil.RectHitsPlayer(flameRect, 0f)) p.Die();
         }

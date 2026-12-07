@@ -42,6 +42,7 @@ namespace PurrTales
         void Fire()
         {
             firedAt = Time.time;
+            if (PlayerInRoom()) GameAudio.PlayAt("crossbow_fire", new Vector2(cell.x + 0.5f, cell.y + 0.5f));
             var go = new GameObject("Virote");
             go.transform.SetParent(transform.parent, false);
             go.transform.position = new Vector3(cell.x + 0.5f + dir * 0.6f, cell.y + 0.5f, 0f);

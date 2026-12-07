@@ -39,6 +39,7 @@ namespace PurrTales
         {
             stuck = true;
             stuckAt = Time.time;
+            GameAudio.PlayAt("bolt_stick", front);
             float face = dir > 0 ? Mathf.Floor(front.x) : Mathf.Floor(front.x) + 1f;
             float x0 = dir > 0 ? face - 0.8f : face;
             Vector3 p = transform.position;

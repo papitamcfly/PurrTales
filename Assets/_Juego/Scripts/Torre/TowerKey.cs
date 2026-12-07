@@ -35,6 +35,7 @@ namespace PurrTales
                 if (Vector2.Distance(c, transform.position) <= S.keyRadius)
                 {
                     held = true;
+                    GameAudio.Play("key_pickup");
                     TowerLevel.Toast("LLAVE DE BRONCE", "LLÉVALA HASTA LA CERRADURA", 3f);
                 }
                 return;
@@ -52,6 +53,7 @@ namespace PurrTales
                 if (l == null || l.IsOpen || !grown.Overlaps(l.rect)) continue;
                 for (int j = 0; j < locks.Length; j++) if (locks[j] != null) locks[j].Open();
                 used = true;
+                GameAudio.Play("lock_open");
                 if (sprite != null) sprite.enabled = false;
                 break;
             }

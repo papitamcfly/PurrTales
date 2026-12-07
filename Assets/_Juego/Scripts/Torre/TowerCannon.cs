@@ -38,6 +38,7 @@ namespace PurrTales
                     firedAt = Time.time;
                     if (p.dash != null) p.dash.GiveCharges(1);
                     p.movement.Launch(direction.normalized * S.cannonSpeed, S.cannonFly);
+                    GameAudio.PlayAt("cannon_fire", home);
                     HazardUtil.Shake(0.07f, 0.1f);
                 }
                 return;
@@ -52,6 +53,7 @@ namespace PurrTales
                 readyAt = t + 2f;
                 if (p.dash != null) p.dash.GiveCharges(1);
                 p.movement.Capture(home);
+                GameAudio.PlayAt("cannon_load", home);
                 return;
             }
             // se recarga 0.6 s después de que el gato salió de la boca

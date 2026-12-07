@@ -20,9 +20,14 @@ namespace PurrTales
             }
         }
 
+        bool wasOut;
+
         void FixedUpdate()
         {
-            if (hazard != null) hazard.enabled = Out;
+            bool o = Out;
+            if (hazard != null) hazard.enabled = o;
+            if (o && !wasOut && PlayerInRoom()) GameAudio.PlayAt("spikes_out", rect.center);
+            wasOut = o;
         }
 
         void Update()

@@ -20,7 +20,11 @@ namespace PurrTales
             if (!Overlaps(b, new Rect(c.x - 0.5f, c.y - 0.75f, 1f, 1.5f))) return;
             if (p.HorizontalSpeed >= S.veilMin - 1e-4f)
             {
-                if (Time.time - rangAt > 0.3f) HazardUtil.Shake(0.09f, 0.15f);
+                if (Time.time - rangAt > 0.3f)
+                {
+                    HazardUtil.Shake(0.09f, 0.15f);
+                    GameAudio.PlayAt("gong", transform.position);
+                }
                 rangAt = Time.time;
                 TowerLevel.Instance.StrikeGong();
             }

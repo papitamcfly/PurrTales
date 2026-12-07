@@ -43,6 +43,7 @@ namespace PurrTales
                     if (t0 < 0f) t0 = Time.time;
                     got[i] = true;
                     gotAt[i] = Time.time;
+                    GameAudio.Play("rush_chime");
                 }
                 if (got[i]) count++;
             }
@@ -50,12 +51,14 @@ namespace PurrTales
             if (count == points.Length)
             {
                 Done = true;
+                GameAudio.Play("rush_done");
                 TowerLevel.Toast("¡CAMPANILLAS!", (Time.time - t0).ToString("0.00") + " S - EL CASCABEL ESTÁ LIBRE", 3.5f);
                 if (reward != null) reward.Unlock();
             }
             else if (Time.time - t0 > limit)
             {
                 Clear();
+                GameAudio.Play("rush_fail");
                 TowerLevel.Toast("¡TARDE!", "TOCA TODAS LAS CAMPANILLAS EN " + limit.ToString("0.0") + " S", 2.5f);
             }
         }

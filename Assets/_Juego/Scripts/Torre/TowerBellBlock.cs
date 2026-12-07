@@ -36,6 +36,7 @@ namespace PurrTales
             // TowerLevel ya cambió la campana: si este bloque se acaba de encender y el gato está dentro, espera.
             if (Active) waiting = PlayerOverlaps(-0.02f);
             flashAt = Time.time;
+            if (PlayerInRoom()) GameAudio.Play("bell_block");
         }
 
         protected override void OnRestart()

@@ -22,7 +22,7 @@ namespace PurrTales
             switch (state)
             {
                 case State.Idle:
-                    if (PlayerBelow()) { state = State.Tell; t0 = t; }
+                    if (PlayerBelow()) { state = State.Tell; t0 = t; GameAudio.PlayAt("crusher_tell", p); }
                     break;
                 case State.Tell:
                     if (t - t0 >= S.crusherTell) state = State.Fall;
@@ -31,7 +31,7 @@ namespace PurrTales
                 {
                     float step = S.crusherFall * dt;
                     float floor = FloorDistance(step + 0.05f);
-                    if (floor <= step) { p.y -= floor; state = State.Wait; t0 = t; HazardUtil.Shake(0.08f, 0.12f); }
+                    if (floor <= step) { p.y -= floor; state = State.Wait; t0 = t; HazardUtil.Shake(0.08f, 0.12f); GameAudio.PlayAt("crusher_slam", p); }
                     else p.y -= step;
                     break;
                 }

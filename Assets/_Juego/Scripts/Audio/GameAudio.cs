@@ -108,9 +108,19 @@ namespace PurrTales
             return r;
         }
 
+        // Al darle Play a una escena desde el editor, Unity puede no avisar sceneLoaded de esa primera escena:
+        // si en el primer frame todavía no se atendió ninguna, se atiende la activa.
+        void Start()
+        {
+            if (!sceneHandled) OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        }
+
+        bool sceneHandled;
+
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (mode != LoadSceneMode.Single) return;
+            sceneHandled = true;
             StopAllLoops();
             PlayMusic(MusicForScene(scene.name));
             if (FindFirstObjectByType<PlayerDeathHandler>() != null && FindFirstObjectByType<LevelAudio>() == null)

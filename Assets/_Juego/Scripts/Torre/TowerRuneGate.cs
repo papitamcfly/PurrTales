@@ -22,7 +22,10 @@ namespace PurrTales
             bool overlapping = PlayerOverlaps(-0.02f);
             if (!open && overlapping && solid != null && !solid.enabled) waiting = true;
             if (waiting && !overlapping) waiting = false;
+            bool wasSolid = solid != null && solid.enabled;
             SetSolid(!(open || waiting));
+            bool isSolid = solid != null && solid.enabled;
+            if (isSolid != wasSolid && PlayerInRoom()) GameAudio.PlayAt(isSolid ? "gate_close" : "gate_open", rect.center);
         }
 
         void Update()

@@ -65,6 +65,7 @@ namespace PurrTales
                 alive = false;
                 defeatedAt = Time.time;
                 p.dash.GiveCharges(1);
+                GameAudio.PlayAt("armor_defeat", transform.position);
                 if (LevelDirector.Instance != null) LevelDirector.Instance.OnEnemyDefeated(transform.position);
             }
             else p.death.Die();

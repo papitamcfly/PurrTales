@@ -38,6 +38,7 @@ namespace PurrTales
                     if (d.sqrMagnitude < 0.01f) d = new Vector2(p.movement.FacingDirection, 0f);
                     if (p.dash != null) p.dash.GiveCharges(1);
                     p.movement.Launch(d.normalized * S.bubbleSpeed, S.bubbleFly);
+                    GameAudio.PlayAt("bubble_pop", home);
                 }
                 return;
             }
@@ -48,6 +49,7 @@ namespace PurrTales
             readyAt = Time.time + S.bubbleHold + S.bubbleRespawn;
             if (p.dash != null) p.dash.GiveCharges(1);
             p.movement.Capture(home);
+            GameAudio.PlayAt("bubble_catch", home);
         }
 
         void Update()
