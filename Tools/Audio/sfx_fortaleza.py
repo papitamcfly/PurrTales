@@ -21,7 +21,9 @@ from sfx_torre import chorus, clank, hall, nes_noise, thud  # noqa: E402
 
 rng = np.random.default_rng(3333)
 
-ESTILO_FORTALEZA = {}
+ESTILO_FORTALEZA = {
+    "boss_teleport": "B", "boss_defeat": "B", "gate_dissolve": "B", "skull_defeat": "B", "conduit_zap": "B",
+}
 
 IDS = ["boss_hit", "boss_teleport", "boss_defeat", "gate_dissolve", "skull_defeat", "conduit_zap"]
 

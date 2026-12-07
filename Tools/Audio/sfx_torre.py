@@ -22,8 +22,12 @@ from estilos_sfx import air, arp, crush, detuned, reverb, sat, sfxr, trim  # noq
 
 rng = np.random.default_rng(2525)
 
-# Estilo elegido para el juego (votación pendiente: por ahora todo A).
-ESTILO_TORRE = {}
+# Estilo elegido en la votación del sound test (lo que no aparece usa A).
+ESTILO_TORRE = {
+    "gate_open": "B", "bell_block": "B", "crusher_tell": "B", "brazier_flame": "B", "armor_defeat": "B",
+    "spring": "B", "bubble_catch": "B", "bubble_pop": "B", "orb_break": "B", "echo_slide": "B",
+    "key_pickup": "B", "rush_chime": "B", "rush_done": "B", "spikes_out": "C", "bolt_stick": "C",
+}
 
 
 # ----------------------------------------------------------------------------- piezas

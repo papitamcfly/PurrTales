@@ -28,8 +28,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MUSIC = os.path.join(ROOT, "Assets", "_Juego", "Resources", "Audio", "Music")
 SFX = os.path.join(ROOT, "Assets", "_Juego", "Resources", "Audio", "SFX")
 
-# Estilo elegido para el juego (votación pendiente: por ahora A).
-ESTILO_JEFE = {"jefe": "A", "boss_appear": "A", "boss_victory": "A"}
+# Estilo elegido en la votación del sound test.
+ESTILO_JEFE = {"jefe": "C", "boss_appear": "C", "boss_victory": "A"}
 
 gm.CHORDS.update({"F#m": ["F#", "A", "C#"], "Gm": ["G", "A#", "D"], "A7": ["A", "C#", "E", "G"]})
 
