@@ -36,6 +36,7 @@ namespace PurrTales
         {
             "goal", "bell_pickup", "checkpoint", "gem", "dash_recharge", "respawn",
             "ui_move", "ui_confirm", "ui_back", "ui_tick", "map_enter", "map_locked", "toast",
+            "boss_appear", "boss_victory", "gate_dissolve", "rush_done", "rush_chime", "pause_open", "pause_close",
         };
 
         static GameAudio instance;
@@ -125,6 +126,7 @@ namespace PurrTales
             PlayMusic(MusicForScene(scene.name));
             if (FindFirstObjectByType<PlayerDeathHandler>() != null && FindFirstObjectByType<LevelAudio>() == null)
                 new GameObject("LevelAudio").AddComponent<LevelAudio>();
+            BossAudio.AttachIfNeeded();   // solo hace algo si la escena tiene al Villano
         }
 
         static string MusicForScene(string sceneName)
