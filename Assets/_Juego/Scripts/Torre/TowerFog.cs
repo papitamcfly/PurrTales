@@ -24,6 +24,10 @@ namespace PurrTales
         void Update()
         {
             float y = Level;
+            // susurro de la niebla: crece mientras más cerca esté de los pies del gato
+            Vector2 cat;
+            if (PlayerInRoom() && HazardUtil.TryPlayerPosition(out cat))
+                GameAudio.RequestLoop("fog_loop", Mathf.Lerp(0.15f, 0.75f, Mathf.Clamp01(1f - (cat.y - y) / 10f)));
             if (edge != null)
             {
                 Vector3 p = edge.transform.position;

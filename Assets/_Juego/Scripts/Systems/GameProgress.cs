@@ -69,6 +69,20 @@ namespace PurrTales
             set { PlayerPrefs.SetFloat(Prefix + "Opciones.Volumen", Mathf.Clamp01(value)); }
         }
 
+        /// <summary>Volumen de la música elegido por el jugador (0..1), aparte del general.</summary>
+        public static float MusicVolume
+        {
+            get { return PlayerPrefs.GetFloat(Prefix + "Opciones.Musica", 1f); }
+            set { PlayerPrefs.SetFloat(Prefix + "Opciones.Musica", Mathf.Clamp01(value)); }
+        }
+
+        /// <summary>Volumen de los efectos elegido por el jugador (0..1), aparte del general.</summary>
+        public static float SfxVolume
+        {
+            get { return PlayerPrefs.GetFloat(Prefix + "Opciones.Efectos", 1f); }
+            set { PlayerPrefs.SetFloat(Prefix + "Opciones.Efectos", Mathf.Clamp01(value)); }
+        }
+
         // ------------------------------------------------------------------ partida (Continuar / Nueva partida)
 
         /// <summary>True si hay una partida que continuar (se jugó al menos una sala o se completó un nivel).</summary>

@@ -24,9 +24,11 @@ namespace PurrTales
         const string MusicFolder = "Audio/Music";
         const int Voices = 24;
 
-        /// <summary>Volumen de la música respecto al general (el general es AudioListener.volume).</summary>
-        public static float MusicVolume = 0.55f;
-        /// <summary>Volumen de los efectos respecto al general.</summary>
+        /// <summary>Nivel de la música en la mezcla (para que no tape los efectos) antes de la preferencia del jugador.</summary>
+        const float MusicMix = 0.55f;
+        /// <summary>Volumen de la música respecto al general (mezcla × opción MÚSICA). Lo actualiza ApplyVolumeSettings.</summary>
+        public static float MusicVolume = MusicMix;
+        /// <summary>Volumen de los efectos respecto al general (opción EFECTOS). Lo actualiza ApplyVolumeSettings.</summary>
         public static float SfxVolume = 1f;
         /// <summary>Distancia (unidades) fuera de la cámara en la que un sonido del mundo se apaga por completo.</summary>
         public static float OffscreenFade = 6f;
@@ -44,6 +46,11 @@ namespace PurrTales
         readonly Dictionary<string, AudioClip[]> clips = new Dictionary<string, AudioClip[]>();
         readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
         readonly Dictionary<string, AudioSource> loops = new Dictionary<string, AudioSource>();
+        readonly Dictionary<string, float> loopBase = new Dictionary<string, float>();
+        // Bucles del mundo (sierra, viento, niebla...): cada pieza pide su volumen en el cuadro y gana el más alto.
+        readonly Dictionary<string, float> ambientWanted = new Dictionary<string, float>();
+        readonly Dictionary<string, AudioSource> ambient = new Dictionary<string, AudioSource>();
+        readonly List<string> ambientIds = new List<string>();
         AudioSource[] voices;
         int nextVoice;
 
@@ -65,8 +72,6 @@ namespace PurrTales
 
         void Init()
         {
-            AudioListener.volume = GameProgress.MasterVolume;
-
             voices = new AudioSource[Voices];
             for (int i = 0; i < Voices; i++) voices[i] = NewSource("Voz " + i);
             musicA = NewSource("Musica A");
@@ -83,6 +88,25 @@ namespace PurrTales
             }
 
             SceneManager.sceneLoaded += OnSceneLoaded;
+            ApplyVolumeSettings();
+        }
+
+        /// <summary>
+        /// Aplica los volúmenes guardados (general, música y efectos). Lo llama el menú de opciones al cambiarlos;
+        /// lo que ya está sonando se ajusta al momento.
+        /// </summary>
+        public static void ApplyVolumeSettings()
+        {
+            AudioListener.volume = GameProgress.MasterVolume;
+            MusicVolume = MusicMix * GameProgress.MusicVolume;
+            SfxVolume = GameProgress.SfxVolume;
+            if (instance == null) return;
+            if (instance.musicFade == null && instance.musicA != null && instance.musicA.isPlaying) instance.musicA.volume = MusicVolume;
+            foreach (KeyValuePair<string, AudioSource> kv in instance.loops)
+            {
+                float baseVol;
+                if (kv.Value != null && instance.loopBase.TryGetValue(kv.Key, out baseVol)) kv.Value.volume = Mathf.Clamp01(baseVol * SfxVolume);
+            }
         }
 
         void OnDestroy()
@@ -227,6 +251,7 @@ namespace PurrTales
                 s.loop = true;
                 loops[id] = s;
             }
+            loopBase[id] = volume;
             s.volume = Mathf.Clamp01(volume * SfxVolume);
             if (!s.isPlaying)
             {
@@ -238,6 +263,55 @@ namespace PurrTales
         void StopAllLoops()
         {
             foreach (AudioSource s in loops.Values) if (s != null) s.Stop();
+            foreach (AudioSource s in ambient.Values) if (s != null) { s.Stop(); s.volume = 0f; }
+            ambientWanted.Clear();
+        }
+
+        /// <summary>
+        /// Pide un bucle de ambiente a cierto volumen (0..1) durante este cuadro. Llamar en Update mientras deba sonar:
+        /// si varias piezas piden el mismo bucle gana la más fuerte, y cuando nadie lo pide se apaga con fundido.
+        /// En pausa se silencia solo.
+        /// </summary>
+        public static void RequestLoop(string id, float volume)
+        {
+            if (instance == null || volume <= 0f) return;
+            float cur;
+            if (!instance.ambientWanted.TryGetValue(id, out cur) || volume > cur) instance.ambientWanted[id] = Mathf.Clamp01(volume);
+        }
+
+        void LateUpdate()
+        {
+            foreach (string id in ambientWanted.Keys)
+                if (!ambient.ContainsKey(id))
+                {
+                    AudioClip[] list;
+                    if (!clips.TryGetValue(id, out list) || list.Length == 0) continue;
+                    AudioSource src = NewSource("Ambiente " + id);
+                    src.loop = true;
+                    src.clip = list[0];
+                    src.volume = 0f;
+                    ambient[id] = src;
+                }
+
+            ambientIds.Clear();
+            ambientIds.AddRange(ambient.Keys);
+            bool paused = Time.timeScale <= 0f;
+            for (int i = 0; i < ambientIds.Count; i++)
+            {
+                string id = ambientIds[i];
+                AudioSource src = ambient[id];
+                float want;
+                ambientWanted.TryGetValue(id, out want);
+                float target = paused ? 0f : want * SfxVolume;
+                src.volume = Mathf.MoveTowards(src.volume, target, Time.unscaledDeltaTime * 2.5f);
+                if (src.volume > 0.001f && !src.isPlaying)
+                {
+                    src.time = Random.Range(0f, src.clip.length * 0.9f);   // que dos niveles no empiecen igual
+                    src.Play();
+                }
+                else if (src.volume <= 0.001f && src.isPlaying && target <= 0f) src.Stop();
+            }
+            ambientWanted.Clear();
         }
 
         // ------------------------------------------------------------------ música

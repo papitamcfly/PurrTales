@@ -22,6 +22,15 @@ namespace PurrTales
 
         void Update()
         {
+            // ráfaga: fuerte dentro de la corriente, se apaga a 6 tiles de ella; suave cuando está en reposo
+            Vector2 cat;
+            if (PlayerInRoom() && HazardUtil.TryPlayerPosition(out cat))
+            {
+                float dx = Mathf.Max(0f, Mathf.Max(rect.xMin - cat.x, cat.x - rect.xMax));
+                float dy = Mathf.Max(0f, Mathf.Max(rect.yMin - cat.y, cat.y - rect.yMax));
+                float near = 1f - Mathf.Sqrt(dx * dx + dy * dy) / 6f;
+                if (near > 0f) GameAudio.RequestLoop("wind_loop", near * (Active ? 0.75f : 0.15f));
+            }
             if (streaks == null) return;
             if (phase == null || phase.Length != streaks.Length)
             {
