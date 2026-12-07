@@ -61,6 +61,11 @@ namespace PurrTales.EditorTools
 
         const string VillainPath = Chars + "/Villano.png";
         const string SorceressPath = Chars + "/Hechicera.png";
+        // Pelea nueva del jefe y final
+        const string TrueFormPath = Chars + "/Villano_Forma_Verdadera.png";
+        const string SorcererPath = Chars + "/Hechicero.png";
+        const string SpellsPath = N3 + "/N3_Hechizos_Jefe.png";
+        const string ShieldPath = N3 + "/N3_Escudo_Jefe.png";
 
         const string GemPath = N1Anim + "/N1_Gema.png";
         const string LanternPath = N1Anim + "/N1_Farol_Checkpoint.png";
@@ -142,7 +147,8 @@ namespace PurrTales.EditorTools
             public Material mat;
             public BitmapFont font;
             public Sprite[] tileset, decor, lava, skull, orb, conduit, spikes, crumble, portal,
-                villain, sorceress, gem, lantern, heart, mote, bg4;
+                villain, sorceress, gem, lantern, heart, mote, bg4,
+                trueForm, sorcerer, spells, shield;
             public Sprite altar, glow, bg1, bg2, bg3;
             public Dictionary<int, int> rockByMask = new Dictionary<int, int>();
             public Dictionary<int, int> portalBySides = new Dictionary<int, int>();
@@ -305,6 +311,23 @@ namespace PurrTales.EditorTools
             }
             if (missing.Count > 0)
                 PurrTalesArtSetup.ConfigureTextures(missing);
+
+            // Hojas nuevas (pelea del jefe y final): se recortan con su propia regla si aún no tienen sus cuadros.
+            var sheets = new[]
+            {
+                new { path = TrueFormPath, w = 48, h = 48, n = 20 },
+                new { path = SorcererPath, w = 32, h = 32, n = 14 },
+                new { path = SpellsPath, w = 16, h = 16, n = 20 },
+                new { path = ShieldPath, w = 32, h = 32, n = 8 },
+            };
+            var redo = new List<string>();
+            foreach (var sh in sheets)
+            {
+                if (!File.Exists(sh.path)) { Debug.LogWarning("[PurrTales] Falta textura: " + sh.path); continue; }
+                PurrTalesArtSetup.AddSliceRule(sh.path, sh.w, sh.h, new Vector2(0.5f, 0.5f));
+                if (AssetDatabase.LoadAllAssetsAtPath(sh.path).OfType<Sprite>().Count() < sh.n) redo.Add(sh.path);
+            }
+            if (redo.Count > 0) PurrTalesArtSetup.ConfigureTextures(redo);
         }
 
         static Data LoadData()
@@ -419,6 +442,10 @@ namespace PurrTales.EditorTools
             a.portal = Slices(PortalSurfacePath, 64);
             a.villain = Slices(VillainPath, 21);
             a.sorceress = Slices(SorceressPath, 10);
+            a.trueForm = Slices(TrueFormPath, 20);
+            a.sorcerer = Slices(SorcererPath, 14);
+            a.spells = Slices(SpellsPath, 20);
+            a.shield = Slices(ShieldPath, 8);
 
             a.gem = Slices(GemPath, 8);
             a.lantern = Slices(LanternPath, 10);

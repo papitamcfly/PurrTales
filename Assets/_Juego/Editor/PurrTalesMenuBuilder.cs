@@ -270,12 +270,12 @@ namespace PurrTales.EditorTools
             // ---- Menú principal (layout igual al arte de referencia 13_Menu) ----
             var mainRoot = new GameObject("Menu_Principal");
             PixelMenu main = mainRoot.AddComponent<PixelMenu>();
-            string[] labels = { "JUGAR", "OPCIONES", "CRÉDITOS", "SALIR" };
+            string[] labels = { MainMenuController.LabelContinue, MainMenuController.LabelNew, "OPCIONES", "CRÉDITOS", "SALIR" };
             var items = new MenuButtonView[labels.Length];
             for (int i = 0; i < labels.Length; i++)
-                items[i] = CreateButton(mainRoot.transform, "Boton_" + labels[i], labels[i], new Rect(192, 74 + 24 * i, 104, 20), MenuRes, 10, s);
+                items[i] = CreateButton(mainRoot.transform, "Boton_" + labels[i], labels[i], new Rect(192, 66 + 22 * i, 104, 20), MenuRes, 10, s);
             main.items = items;
-            main.cursor = CreateCursor(mainRoot.transform, MenuRes, 181, 84, s);
+            main.cursor = CreateCursor(mainRoot.transform, MenuRes, 181, 76, s);
             main.pointerCamera = cam;
 
             // ---- Opciones ----

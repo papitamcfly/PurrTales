@@ -10,16 +10,16 @@ namespace PurrTales.EditorTools
 {
     /// <summary>
     /// Construye una sola vez la escena del Nivel 3 (La Fortaleza) al abrir el proyecto si aún no existe
-    /// o si falta el marcador ProjectSettings/PurrTalesSetup_Nivel3_v1.txt.
+    /// o si falta el marcador ProjectSettings/PurrTalesSetup_Nivel3_v2.txt.
     /// Deja el resultado en Logs/PurrTales_Integracion_Nivel3.txt.
-    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel3_v1.txt o usa "Purr-tales / Construir Nivel 3 (Fortaleza)".
+    /// Para repetirlo: borra ProjectSettings/PurrTalesSetup_Nivel3_v2.txt o usa "Purr-tales / Construir Nivel 3 (Fortaleza)".
     /// </summary>
     [InitializeOnLoad]
     static class PurrTalesNivel3AutoSetup
     {
-        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel3_v1.txt";
+        const string MarkerPath = "ProjectSettings/PurrTalesSetup_Nivel3_v2.txt";
         const string ReportPath = "Logs/PurrTales_Integracion_Nivel3.txt";
-        const string SessionKey = "PurrTales.Nivel3.v1.Attempted";
+        const string SessionKey = "PurrTales.Nivel3.v2.Attempted";
 
         static readonly StringBuilder log = new StringBuilder();
 

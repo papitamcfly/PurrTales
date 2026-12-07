@@ -73,7 +73,10 @@ namespace PurrTales
             if (portalGun != null) portalGun.unlocked = portalGunUnlockedAtStart;
 
             RoomZone start = null;
-            if (!string.IsNullOrEmpty(startRoomId)) start = FindRoom(startRoomId);
+            string sid = startRoomId;
+            string pending;
+            if (GameProgress.TakePendingRoom(levelNumber, out pending)) sid = pending; // CONTINUAR desde el menú
+            if (!string.IsNullOrEmpty(sid)) start = FindRoom(sid);
             if (start != null && player != null && start.entryCheckpoint != null)
             {
                 player.transform.position = start.entryCheckpoint.RespawnPosition;
@@ -137,6 +140,7 @@ namespace PurrTales
                 if (!curInRoom) CheckpointManager.Instance.SetCheckpoint(room.entryCheckpoint, false);
             }
             if (motes != null) motes.SetTint(room.ambientColor);
+            GameProgress.SaveRoom(levelNumber, room.roomId);
             bool first = visited.Add(room.roomId);
             if (hud != null && (first || instant)) hud.ShowRoomTitle(room);
             if (first) ShowEncounterHints(room);

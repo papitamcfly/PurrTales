@@ -127,10 +127,9 @@ namespace PurrTales.EditorTools
                             }
                             case 'H':
                             {
-                                // En Sala 19 (boss room) está cautiva flotando en la bóveda; en Sala 20 está libre de pie sobre el piso.
-                                bool captive = isBossRoom;
-                                Vector2 pos = captive ? center : floor + new Vector2(0f, 1f);
-                                roomSorceress = MakeSorceress(c, roomEntities, captive ? "Hechicera_Cautiva" : "Hechicera_Rescatada", pos, captive);
+                                // La Hechicera solo aparece al final (Sala 20), libre y de pie sobre el piso.
+                                if (isBossRoom) break;
+                                roomSorceress = MakeSorceress(c, roomEntities, "Hechicera", floor + new Vector2(0f, 1f), false);
                                 break;
                             }
                             case 'M':
@@ -170,8 +169,12 @@ namespace PurrTales.EditorTools
                 if (isBossRoom)
                 {
                     BossGate gate = MakeBossGate(c, roomEntities, r);
-                    MakeVillainBoss(c, roomEntities, r, rect, gate, roomOrbs, roomConduits, roomSkulls, roomSorceress);
+                    MakeVillainBoss(c, roomEntities, r, rect, gate, roomOrbs, roomConduits, roomSkulls);
                 }
+
+                // 6) Final del juego en la sala de la Hechicera (Sala 20): conjuro, el gato se vuelve hechicero y FIN
+                if (!isBossRoom && roomSorceress != null)
+                    MakeEnding(c, roomEntities, rect, roomSorceress);
             }
 
             if (c.start == null && c.data.rooms.Count > 0)
@@ -401,7 +404,7 @@ namespace PurrTales.EditorTools
         }
 
         static VillainBoss MakeVillainBoss(Ctx c, Transform parent, Room r, Rect roomRect, BossGate gate,
-            List<DarkOrb> orbs, List<EnergyConduit> conduits, List<FloatingSkull> skulls, SorceressNPC sorceress)
+            List<DarkOrb> orbs, List<EnergyConduit> conduits, List<FloatingSkull> skulls)
         {
             var positions = new Vector2[r.bossPhases.Count];
             for (int i = 0; i < r.bossPhases.Count; i++)
@@ -419,18 +422,11 @@ namespace PurrTales.EditorTools
             SpriteRenderer sr = NewSprite(c, go.transform, "Sprite", c.art.villain[0], Vector3.zero, 14);
             SpriteRenderer glow = NewGlow(c, go.transform, Vector3.zero, CrimsonGlow, new Vector2(3.6f, 3.6f), 0.34f, 2.5f);
             glow.sortingOrder = 13;
-
-            // 3 sellos arcanos discretos sobre el Villano
-            int sealCount = Mathf.Max(3, positions.Length);
-            var seals = new SpriteRenderer[sealCount];
-            for (int i = 0; i < sealCount; i++)
-            {
-                float dx = (i - (sealCount - 1) * 0.5f) * 0.52f;
-                float dy = 1.32f + (i == 1 ? 0.12f : 0f);
-                SpriteRenderer seal = NewSprite(c, go.transform, "Sello_" + (i + 1), c.art.gem[0], new Vector3(dx, dy, 0f), 15);
-                seal.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
-                seals[i] = seal;
-            }
+            // El brillo lo controla el Villano según la fase (sin pulso automático que lo pise).
+            var gp = glow.GetComponent<GlowPulse>();
+            if (gp != null) Object.DestroyImmediate(gp);
+            SpriteRenderer shield = NewSprite(c, go.transform, "Escudo", c.art.shield[0], Vector3.zero, 15);
+            shield.transform.localScale = new Vector3(1.3f, 1.3f, 1f);
 
             var boss = go.AddComponent<VillainBoss>();
             boss.spriteRenderer = sr;
@@ -438,16 +434,47 @@ namespace PurrTales.EditorTools
             boss.castFrames = Range(c.art.villain, 6, 11);
             boss.damageFrames = Range(c.art.villain, 12, 14);
             boss.defeatFrames = Range(c.art.villain, 15, 20);
+            boss.trueIdleFrames = Range(c.art.trueForm, 0, 3);
+            boss.trueCastFrames = Range(c.art.trueForm, 4, 7);
+            boss.trueHurtFrames = Range(c.art.trueForm, 8, 9);
+            boss.trueStunFrames = Range(c.art.trueForm, 10, 13);
+            boss.trueDefeatFrames = Range(c.art.trueForm, 14, 19);
+            boss.hostileSpellFrames = Range(c.art.spells, 0, 3);
+            boss.returnedSpellFrames = Range(c.art.spells, 4, 7);
+            boss.meteorFrames = Range(c.art.spells, 8, 11);
+            boss.waveFrames = Range(c.art.spells, 12, 15);
+            boss.burstFrames = Range(c.art.spells, 16, 19);
+            boss.shieldFrames = Range(c.art.shield, 0, 3);
+            boss.shieldBreakFrames = Range(c.art.shield, 4, 7);
+            boss.glowSprite = c.art.glow;
             boss.glow = glow;
-            boss.sealRenderers = seals;
+            boss.shieldRenderer = shield;
+            boss.sealRenderers = new SpriteRenderer[0];
             boss.phasePositions = positions;
             boss.arenaBounds = roomRect;
+            boss.floorY = r.top - r.exitVal;           // piso de la arena (fila de la salida)
+            boss.ceilingY = r.top - 3f;                // bajo la bóveda (techo de 2 filas)
+            boss.startX = roomRect.xMin + 7f;
             boss.bossGate = gate;
             boss.arenaOrbs = orbs.ToArray();
             boss.arenaConduits = conduits.ToArray();
             boss.arenaSkulls = skulls.ToArray();
-            boss.captiveSorceress = sorceress;
             return boss;
+        }
+
+        static void MakeEnding(Ctx c, Transform parent, Rect roomRect, SorceressNPC sorceress)
+        {
+            var go = new GameObject("Final_Hechicero");
+            go.transform.SetParent(parent, false);
+            go.transform.position = sorceress.transform.position;
+            var end = go.AddComponent<EndingSequence>();
+            end.sorceress = sorceress;
+            end.goal = c.goal;
+            end.sorcererSheet = c.art.sorcerer;
+            end.glowSprite = c.art.glow;
+            end.spriteMaterial = c.art.mat;
+            end.roomRect = roomRect;
+            end.levelNumber = 3;
         }
 
         static SorceressNPC MakeSorceress(Ctx c, Transform parent, string name, Vector2 pos, bool captive)
@@ -768,28 +795,29 @@ namespace PurrTales.EditorTools
             if (boss == null) errors.Add("Falta VillainBoss en Sala 19.");
             else
             {
-                if (boss.phasePositions == null || boss.phasePositions.Length != 3)
-                    errors.Add("VillainBoss debe tener 3 phasePositions.");
+                if (boss.phasePositions == null || boss.phasePositions.Length < 3)
+                    errors.Add("VillainBoss debe tener al menos 3 puntos (phasePositions).");
                 if (boss.bossGate == null || boss.bossGate != gate)
                     errors.Add("VillainBoss no está enlazado a BossGate.");
-                if (boss.arenaOrbs == null || boss.arenaOrbs.Length != 2)
-                    errors.Add("VillainBoss debe referenciar 2 arenaOrbs en Sala 19.");
-                if (boss.arenaConduits == null || boss.arenaConduits.Length != 2)
-                    errors.Add("VillainBoss debe referenciar 2 arenaConduits en Sala 19.");
-                if (boss.arenaSkulls == null || boss.arenaSkulls.Length != 2)
-                    errors.Add("VillainBoss debe referenciar 2 arenaSkulls en Sala 19.");
-                if (boss.captiveSorceress == null)
-                    errors.Add("VillainBoss no referencia a la Hechicera cautiva.");
+                if (boss.trueIdleFrames == null || boss.trueIdleFrames.Length < 4 || boss.hostileSpellFrames == null || boss.hostileSpellFrames.Length < 4)
+                    errors.Add("VillainBoss sin arte de Forma Verdadera o de hechizos.");
+                if (boss.shieldRenderer == null) errors.Add("VillainBoss sin escudo.");
+                if (boss.arenaSkulls == null || boss.arenaSkulls.Length < 1)
+                    errors.Add("VillainBoss debe referenciar los cráneos de la arena.");
             }
             if (gate == null) errors.Add("Falta BossGate en Sala 19.");
 
             var sorceresses = Object.FindObjectsByType<SorceressNPC>(FindObjectsSortMode.None);
-            if (sorceresses.Length != 2 || sorceresses.Count(s => s.captive) != 1 || sorceresses.Count(s => !s.captive) != 1)
-                errors.Add("Se esperaban 2 SorceressNPC (1 cautiva en Sala 19 y 1 libre en Sala 20); halladas: " + sorceresses.Length);
+            if (sorceresses.Length != 1 || sorceresses[0].captive)
+                errors.Add("Se esperaba 1 Hechicera libre (solo en la Sala 20); halladas: " + sorceresses.Length);
+
+            var ending = Object.FindFirstObjectByType<EndingSequence>();
+            if (ending == null || ending.sorceress == null || ending.sorcererSheet == null || ending.sorcererSheet.Length < 14)
+                errors.Add("Falta el final (EndingSequence con la Hechicera y Hechicero.png) en la Sala 20.");
 
             var goal = Object.FindFirstObjectByType<LevelGoal>();
-            if (goal == null || goal.levelNumber != 3 || !goal.returnToMapOnComplete)
-                errors.Add("LevelGoal debe existir en Sala 20 con levelNumber=3 y returnToMapOnComplete=true.");
+            if (goal == null || goal.levelNumber != 3)
+                errors.Add("LevelGoal debe existir en Sala 20 con levelNumber=3.");
 
             var skulls = Object.FindObjectsByType<FloatingSkull>(FindObjectsSortMode.None);
             var orbs = Object.FindObjectsByType<DarkOrb>(FindObjectsSortMode.None);

@@ -7,7 +7,7 @@ Diseño recalibrado por encima del Nivel 1 (post-Buff) y del Nivel 2 (La Torre),
 - **Encadenamiento real en 4 direcciones:** combina corredores horizontales largos (`L→R` / `R→L`), ascensos técnicos (`T→B` con sello `=` anti-bucle en toda entrada `B`), salas mixtas en L (`L→T`, `B→L`, `R→T`, `B→R`) y descenso acelerador (`R→B→T→L` en Salas `12 → 13`).
 - **Portales activos desde la Sala 01** (`portalGunUnlockedAtStart = true`). Las salas altas (`28–38` tiles) aprovechan la **Vista Táctica (`Tab`)**.
 - **10 Gemas coleccionables (`G`):** repartidas en desvíos expertos en Salas `01, 03, 05, 07, 09, 10, 11, 13, 15, 17`, todas verificadas `10/10` (recogida + salida viva) en `verificacion/gemas.py`.
-- **Tiempo estimado 1.ª partida:** ~21 min 42 s (1302 s en 20 salas, incluyendo la Boss Fight).
+- **Tiempo estimado 1.ª partida:** ~22 min 27 s (1347 s en 20 salas, incluyendo la Boss Fight).
 
 ## Leyenda y Sprites Reales del Proyecto (PPU = 16)
 
@@ -51,7 +51,7 @@ Diseño recalibrado por encima del Nivel 1 (post-Buff) y del Nivel 2 (La Torre),
 | `16` | Cámara de los Ejes | D · Bastión del Villano y Rescate | `44×36` | `B→R` | `15.28 s` | `2` | `6/6` | `2 / 2` | — | 2 |
 | `17` | Santuario de la Precisión | D · Bastión del Villano y Rescate | `56×26` | `L→R` | `16.10 s` | `2` | `6/6` | `2 / 2` | Sí (#10) | 2 |
 | `18` | Antesala del Juicio | D · Bastión del Villano y Rescate | `54×28` | `L→R` | `11.76 s` | `3` | `6/6` | `2 / 2` | — | 3 |
-| `19` | Salón del Trono (Jefe) | D · Bastión del Villano y Rescate | `40×22` | `L→R` | `16.92 s` | `3` | `2/2` | `2 / 2` | — | 1 |
+| `19` | Salón del Trono (Jefe) | D · Bastión del Villano y Rescate | `40×22` | `L→R` | `4.72 s` | `0` | `0/2` | `1 / 0` | — | 1 |
 | `20` | Cámara del Rescate | D · Bastión del Villano y Rescate | `26×18` | `L→M` | `2.42 s` | `0` | `—` | `0 / 0` | — | — |
 
 ## Diseño de la Boss Fight — Sala 19: Salón del Trono (`40 × 22` tiles)
@@ -899,42 +899,44 @@ Hoja visual con tileset real y ruta TAS verificada: `Nivel3_Zona_D.png`.
 
 ### 19 · Salón del Trono (Jefe)
 
-**Boss Fight · 3 Fases (Portales + K + E/O)** · 40 × 22 tiles · origen 2D `(149, 204)` · entrada: izquierda, piso en fila 19 · salida: derecha, piso en fila 19 · ~105 s *(TAS 16.92 s, portales: 3, K: 2/2, boss: 3/3 golpes)*
+**Jefe Final · 3 fases (hechizos por portales + Forma Verdadera)** · 40 × 22 tiles · origen 2D `(149, 204)` · entrada: izquierda, piso en fila 19 · salida: derecha, piso en fila 19 · ~150 s *(TAS 4.72 s, portales: 0, K: 0/2, boss: 0/5 golpes)*
 
-**Exige:** Jefe Final (3 fases · 40×22): 5 superficies PortalSurface + dash aéreo + combo con Cráneos K1/K2 esquivando 2 Orbes O, 2 Conductos E y losa D
+**Exige:** Jefe Final: devolverle sus hechizos con portales (rompen su escudo), dash al aturdirse; 3 fases y Forma Verdadera
 
 ```text
      0         1         2         3         
      0123456789012345678901234567890123456789
   0  ########################################
   1  ########################################
-  2  ##................PPPP................##
+  2  ##...............PPPPPP...............##
   3  ##....................................##
-  4  ##.......................H............##
-  5  ##....................................##
-  6  ##....................................##
-  7  #P........DDDD............DDDD........P#
+  4  ##....................................##
+  5  #P....................................P#
+  6  #P....................................P#
+  7  #P............................V.......P#
   8  #P....................................P#
-  9  #P.....K..............................P#
- 10  #P.................K...........V......P#
- 11  ##....................................##
- 12  ##............O.......................##
+  9  #P.......K......========......K.......P#
+ 10  #P....................................P#
+ 11  #P..........O.........................P#
+ 12  ##=====..........................=====##
  13  ##....................................##
- 14  ##.......======..........======.......##
- 15  .................======.................
+ 14  ##.......=====............=====.......##
+ 15  ........................................
  16  ........................................
- 17  ............O.....EEE...EEE.............
- 18  ......C.................................
+ 17  ...................PP...................
+ 18  ......C............PP...................
  19  ###...###PPPP##############PPPP###...###
  20  ###~~~############################~~~###
  21  ###~~~############################~~~###
 ```
 
-- Arena monumental de `40×22` tiles con la **Hechicera cautiva (`H`)** arriba del trono, fosos de lava en los bordes, estrado quebradizo `D` y 5 superficies `P`.
-- **Fase 1 (HP 3→2):** Villano en `(31, 10)`. Abre Azul en `P1` (piso oeste) y Naranja en `P4` (muro este), sal disparado a la izquierda y ejecuta **Dash `←`** (**Golpe 1**).
-- **Fase 2 (HP 2→1):** Villano se teletransporta a `(19, 6)` (bóveda central). Abre Azul en `P2` (piso este) y Naranja en `P5` (techo), cae en picada con **Dash `↓`** (**Golpe 2**), encadena el **Cráneo `K1`** debajo para recargar y escapa sobre `O1`.
-- **Fase 3 (HP 1→0):** Villano huye a `(11, 10)` tras el Cráneo escudo `K2`. Abre Azul en `P2` y Naranja en `P3` (muro oeste), sal catapultado a la derecha, atraviesa **`K2` con Dash `→`** y encadena inmediatamente **Dash `→`** contra el Villano (**Golpe 3 = Derrota**)!
-- Al derrotar al Villano se desbloquea el portón oriental (`R:19`) rumbo a la **Sala 20 (Cámara del Rescate)**.
+- Arena de `40×22` con fosos de lava en los bordes, pilar central y 6 superficies `P` (2 pisos, 2 muros, bóveda y pilar).
+- El Villano siempre tiene **escudo** (tocarlo mata). Sus hechizos **cruzan los portales**: el que sale por un portal queda **devuelto** (dorado), lo persigue y le rompe el escudo.
+- Con el escudo roto queda **aturdido** unos segundos cerca del piso: **dash** a través de él = golpe. Los cráneos `K` recargan el dash.
+- **Fase 1 (2 golpes):** se teletransporta entre sus 5 puntos; orbes rastreadores (cébalos contra un portal en un muro o el pilar) y lluvia de meteoros (caen en un portal de piso).
+- **Fase 2 (2 golpes):** furioso y más rápido, abanicos de saetas; se activa el Orbe Oscuro.
+- **Fase 3 (3 golpes): Forma Verdadera.** Vuela en ocho, golpea el piso (ondas de choque que hay que saltar), ráfagas en círculo y lluvia; su escudo aguanta **dos** hechizos devueltos.
+- Morir repite solo la fase en curso. Al caer se abre el portón oriental (`R:19`) hacia la Sala 20, donde espera la Hechicera.
 
 ### 20 · Cámara del Rescate
 

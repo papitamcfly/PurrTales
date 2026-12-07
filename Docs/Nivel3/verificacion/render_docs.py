@@ -946,7 +946,7 @@ Planos visuales renderizados con los sprites reales del proyecto, mapas ASCII/JS
 - **Recorrido mixto en 4 direcciones:** combina corredores largos (`L→R` / `R→L`), ascensos verticales (`T→B` con sello `=` anti-bucle), salas en L (`L→T`, `B→L`, `R→T`, `B→R`) y descenso de alta velocidad (`B→T` en Salas `12 → 13`).
 - **Portales activos desde la Sala 01** (`portalGunUnlockedAtStart = true`).
 - **10 Gemas coleccionables (`G`):** desvíos de dificultad experta en Salas `01, 03, 05, 07, 09, 10, 11, 13, 15, 17`, todas verificadas **`10/10`** (recogida + salida viva).
-- **Boss Fight verificada (Sala 19):** arena monumental de `40 × 22` tiles con 3 fases de combate usando 5 superficies `P`, dash aéreo y combos de recarga con Cráneos (`K1`, `K2`) esquivando `O1`/`O2` y `E1`/`E2`, culminando en el rescate de la Hechicera (`Sala 20`).
+- **Jefe Final (Sala 19, rediseñado):** arena de `40 × 22` con 6 superficies `P` (2 pisos, 2 muros, bóveda y pilar central). El Villano tiene escudo; sus hechizos (rastreadores, meteoros, saetas) **cruzan los portales** y salen devueltos contra él. Escudo roto = aturdido = golpe con dash. Fase 1 (2 golpes), Fase 2 furioso (2) y **Forma Verdadera** (3, escudo doble, ondas de choque). La Hechicera ya no está en el Salón del Trono: espera en la `Sala 20`, donde convierte al gato en **hechicero** y termina el juego.
 
 ## Archivos entregados
 

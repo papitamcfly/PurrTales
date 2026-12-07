@@ -3,11 +3,10 @@ using UnityEngine;
 namespace PurrTales
 {
     /// <summary>
-    /// La Hechicera (símbolo H en Salas 19 y 20).
-    ///  - En Sala 19 (<see cref="captive"/> = true): reproduce Idle_Cautiva (0-5) suspendida en la bóveda;
-    ///    al derrotar al Villano cambia a Pidiendo_Ayuda / celebración (6-9) con halo dorado.
-    ///  - En Sala 20 (<see cref="captive"/> = false): reproduce los cuadros 6-9 con halo dorado junto al altar final,
-    ///    celebrando al acercarse el gato.
+    /// La Hechicera (símbolo H en la Sala 20; ya no aparece en el Salón del Trono).
+    ///  - Libre (<see cref="captive"/> = false): espera junto al altar final y celebra (cuadros 6-9) al acercarse el gato.
+    ///  - <see cref="BeginCasting"/>: el final la pone a conjurar el hechizo que convierte al gato en hechicero.
+    ///  - <see cref="captive"/> = true queda por compatibilidad (Idle_Cautiva 0-5, flotando).
     /// </summary>
     public class SorceressNPC : MonoBehaviour, ILevelResettable
     {
@@ -32,6 +31,8 @@ namespace PurrTales
 
         Vector3 home;
         bool bossDefeated;
+        bool casting;
+        float castTimer;
         float animTimer;
         Transform playerT;
 
@@ -59,6 +60,14 @@ namespace PurrTales
             ApplyGlowTint();
         }
 
+        /// <summary>El final: conjura sobre el gato (halo dorado que late y celebración rápida).</summary>
+        public void BeginCasting()
+        {
+            casting = true;
+            castTimer = 0f;
+            ApplyGlowTint();
+        }
+
         void ApplyGlowTint()
         {
             if (glow == null) return;
@@ -71,7 +80,16 @@ namespace PurrTales
             if (playerT == null && LevelDirector.Instance != null && LevelDirector.Instance.player != null)
                 playerT = LevelDirector.Instance.player.transform;
 
-            bool celebrating = !captive || bossDefeated;
+            bool celebrating = !captive || bossDefeated || casting;
+            if (casting)
+            {
+                castTimer += Time.deltaTime;
+                if (glow != null)
+                {
+                    float g = 3.2f + 1.4f * Mathf.Clamp01(castTimer / 2f) + 0.4f * Mathf.Sin(castTimer * 10f);
+                    glow.transform.localScale = new Vector3(g, g, 1f);
+                }
+            }
             bool playerNear = playerT != null && Vector2.SqrMagnitude((Vector2)playerT.position - (Vector2)home) <= celebrateRange * celebrateRange;
 
             if (captive)
@@ -93,7 +111,7 @@ namespace PurrTales
             {
                 Sprite[] seq = celebrating ? helpCelebrateFrames : captiveFrames;
                 if (seq == null || seq.Length == 0) seq = captiveFrames;
-                float fd = (celebrating && playerNear) ? frameDuration * 0.78f : frameDuration;
+                float fd = casting ? frameDuration * 0.6f : ((celebrating && playerNear) ? frameDuration * 0.78f : frameDuration);
                 Sprite sp = HazardUtil.Loop(seq, animTimer, fd);
                 if (sp != null) spriteRenderer.sprite = sp;
                 if (playerT != null) spriteRenderer.flipX = playerT.position.x < transform.position.x;

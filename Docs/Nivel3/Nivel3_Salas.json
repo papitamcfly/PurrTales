@@ -2151,7 +2151,7 @@
   "nombre": "Salón del Trono (Jefe)",
   "zona": "D",
   "zona_nombre": "Bastión del Villano y Rescate",
-  "tipo": "Boss Fight · 3 Fases (Portales + K + E/O)",
+  "tipo": "Jefe Final · 3 fases (hechizos por portales + Forma Verdadera)",
   "ancho": 40,
   "alto": 22,
   "originX": 149,
@@ -2164,118 +2164,81 @@
    "R",
    19
   ],
-  "habilidad": "Jefe Final (3 fases · 40×22): 5 superficies PortalSurface + dash aéreo + combo con Cráneos K1/K2 esquivando 2 Orbes O, 2 Conductos E y losa D",
+  "habilidad": "Jefe Final: devolverle sus hechizos con portales (rompen su escudo), dash al aturdirse; 3 fases y Forma Verdadera",
   "notas": [
-   "Arena monumental de `40×22` tiles con la **Hechicera cautiva (`H`)** arriba del trono, fosos de lava en los bordes, estrado quebradizo `D` y 5 superficies `P`.",
-   "**Fase 1 (HP 3→2):** Villano en `(31, 10)`. Abre Azul en `P1` (piso oeste) y Naranja en `P4` (muro este), sal disparado a la izquierda y ejecuta **Dash `←`** (**Golpe 1**).",
-   "**Fase 2 (HP 2→1):** Villano se teletransporta a `(19, 6)` (bóveda central). Abre Azul en `P2` (piso este) y Naranja en `P5` (techo), cae en picada con **Dash `↓`** (**Golpe 2**), encadena el **Cráneo `K1`** debajo para recargar y escapa sobre `O1`.",
-   "**Fase 3 (HP 1→0):** Villano huye a `(11, 10)` tras el Cráneo escudo `K2`. Abre Azul en `P2` y Naranja en `P3` (muro oeste), sal catapultado a la derecha, atraviesa **`K2` con Dash `→`** y encadena inmediatamente **Dash `→`** contra el Villano (**Golpe 3 = Derrota**)!",
-   "Al derrotar al Villano se desbloquea el portón oriental (`R:19`) rumbo a la **Sala 20 (Cámara del Rescate)**."
+   "Arena de `40×22` con fosos de lava en los bordes, pilar central y 6 superficies `P` (2 pisos, 2 muros, bóveda y pilar).",
+   "El Villano siempre tiene **escudo** (tocarlo mata). Sus hechizos **cruzan los portales**: el que sale por un portal queda **devuelto** (dorado), lo persigue y le rompe el escudo.",
+   "Con el escudo roto queda **aturdido** unos segundos cerca del piso: **dash** a través de él = golpe. Los cráneos `K` recargan el dash.",
+   "**Fase 1 (2 golpes):** se teletransporta entre sus 5 puntos; orbes rastreadores (cébalos contra un portal en un muro o el pilar) y lluvia de meteoros (caen en un portal de piso).",
+   "**Fase 2 (2 golpes):** furioso y más rápido, abanicos de saetas; se activa el Orbe Oscuro.",
+   "**Fase 3 (3 golpes): Forma Verdadera.** Vuela en ocho, golpea el piso (ondas de choque que hay que saltar), ráfagas en círculo y lluvia; su escudo aguanta **dos** hechizos devueltos.",
+   "Morir repite solo la fase en curso. Al caer se abre el portón oriental (`R:19`) hacia la Sala 20, donde espera la Hechicera."
   ],
-  "tiempo_s": 105,
+  "tiempo_s": 150,
   "checkpoints": 1,
   "gema": false,
   "orbes": [
    {
-    "c0": 14,
-    "r0": 12,
-    "c1": 24,
-    "r1": 12,
-    "speed": 4.0,
-    "phase": 0.0
-   },
-   {
     "c0": 12,
-    "r0": 17,
-    "c1": 16,
-    "r1": 17,
-    "speed": 3.4,
-    "phase": 0.6
+    "r0": 11,
+    "c1": 27,
+    "r1": 11,
+    "speed": 4.2,
+    "phase": 0.0
    }
   ],
-  "conductos": [
-   {
-    "celdas": [
-     [
-      18,
-      17
-     ],
-     [
-      19,
-      17
-     ],
-     [
-      20,
-      17
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.6,
-    "fase_s": 0.0
-   },
-   {
-    "celdas": [
-     [
-      24,
-      17
-     ],
-     [
-      25,
-      17
-     ],
-     [
-      26,
-      17
-     ]
-    ],
-    "on_s": 1.2,
-    "off_s": 1.6,
-    "fase_s": 1.4
-   }
-  ],
+  "conductos": [],
   "boss_fases": [
    [
-    31,
-    10
+    30,
+    7
    ],
    [
-    19,
-    6
+    20,
+    5
    ],
    [
-    11,
-    9
+    9,
+    7
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    25,
+    4
    ]
   ],
   "filas": [
    "########################################",
    "########################################",
-   "##................PPPP................##",
-   "##....................................##",
-   "##.......................H............##",
+   "##...............PPPPPP...............##",
    "##....................................##",
    "##....................................##",
-   "#P........DDDD............DDDD........P#",
    "#P....................................P#",
-   "#P.....K..............................P#",
-   "#P.................K...........V......P#",
+   "#P....................................P#",
+   "#P............................V.......P#",
+   "#P....................................P#",
+   "#P.......K......========......K.......P#",
+   "#P....................................P#",
+   "#P..........O.........................P#",
+   "##=====..........................=====##",
    "##....................................##",
-   "##............O.......................##",
-   "##....................................##",
-   "##.......======..........======.......##",
-   ".................======.................",
+   "##.......=====............=====.......##",
    "........................................",
-   "............O.....EEE...EEE.............",
-   "......C.................................",
+   "........................................",
+   "...................PP...................",
+   "......C............PP...................",
    "###...###PPPP##############PPPP###...###",
    "###~~~############################~~~###",
    "###~~~############################~~~###"
   ],
   "verificada": {
-   "t": 16.92,
-   "teleports": 3,
-   "craneos_destruidos": 2,
-   "boss_golpes": 3
+   "t": 4.72,
+   "teleports": 0,
+   "craneos_destruidos": 0,
+   "boss_golpes": 0
   }
  },
  {

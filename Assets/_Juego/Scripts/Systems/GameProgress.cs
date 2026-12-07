@@ -3,7 +3,8 @@ using UnityEngine;
 namespace PurrTales
 {
     /// <summary>
-    /// Progreso guardado en PlayerPrefs: niveles completados (desbloquean el siguiente) y mejores marcas.
+    /// Progreso guardado en PlayerPrefs: niveles completados (desbloquean el siguiente), mejores marcas y la partida
+    /// en curso (nivel y sala donde se quedó) para CONTINUAR.
     /// </summary>
     public static class GameProgress
     {
@@ -52,7 +53,7 @@ namespace PurrTales
             if (prevDeaths < 0 || deaths < prevDeaths) PlayerPrefs.SetInt(Key(level, "Muertes"), deaths);
             float prevTime = BestTime(level);
             if (prevTime < 0f || seconds < prevTime) PlayerPrefs.SetFloat(Key(level, "Tiempo"), seconds);
-            PlayerPrefs.Save();
+            SaveAtMap();
         }
 
         /// <summary>Último nodo seleccionado en el mapa (0 = Inicio, 1..3 = niveles).</summary>
@@ -66,6 +67,81 @@ namespace PurrTales
         {
             get { return PlayerPrefs.GetFloat(Prefix + "Opciones.Volumen", 1f); }
             set { PlayerPrefs.SetFloat(Prefix + "Opciones.Volumen", Mathf.Clamp01(value)); }
+        }
+
+        // ------------------------------------------------------------------ partida (Continuar / Nueva partida)
+
+        /// <summary>True si hay una partida que continuar (se jugó al menos una sala o se completó un nivel).</summary>
+        public static bool HasSave
+        {
+            get { return PlayerPrefs.GetInt(Prefix + "Partida.Existe", 0) == 1 || IsCompleted(1); }
+        }
+
+        /// <summary>Nivel donde se quedó (0 = en el mapa, entre niveles).</summary>
+        public static int SavedLevel { get { return PlayerPrefs.GetInt(Prefix + "Partida.Nivel", 0); } }
+
+        /// <summary>Sala donde se quedó dentro de <see cref="SavedLevel"/> ("" = inicio del nivel).</summary>
+        public static string SavedRoom { get { return PlayerPrefs.GetString(Prefix + "Partida.Sala", ""); } }
+
+        /// <summary>True si ya se vio el final del juego (el gato se convirtió en hechicero).</summary>
+        public static bool GameCompleted
+        {
+            get { return PlayerPrefs.GetInt(Prefix + "Partida.Final", 0) == 1; }
+            set { PlayerPrefs.SetInt(Prefix + "Partida.Final", value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        /// <summary>Guarda la sala actual (lo llama LevelDirector al entrar a cada sala).</summary>
+        public static void SaveRoom(int level, string roomId)
+        {
+            if (level <= 0) return;
+            if (SavedLevel == level && SavedRoom == roomId && PlayerPrefs.GetInt(Prefix + "Partida.Existe", 0) == 1) return;
+            PlayerPrefs.SetInt(Prefix + "Partida.Existe", 1);
+            PlayerPrefs.SetInt(Prefix + "Partida.Nivel", level);
+            PlayerPrefs.SetString(Prefix + "Partida.Sala", roomId ?? "");
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>Al completar un nivel la partida sigue desde el mapa.</summary>
+        public static void SaveAtMap()
+        {
+            PlayerPrefs.SetInt(Prefix + "Partida.Existe", 1);
+            PlayerPrefs.SetInt(Prefix + "Partida.Nivel", 0);
+            PlayerPrefs.SetString(Prefix + "Partida.Sala", "");
+            PlayerPrefs.Save();
+        }
+
+        static int pendingLevel;
+        static string pendingRoom;
+
+        /// <summary>CONTINUAR: el siguiente nivel que se cargue empieza en esta sala.</summary>
+        public static void SetPendingRoom(int level, string roomId)
+        {
+            pendingLevel = level;
+            pendingRoom = roomId;
+        }
+
+        /// <summary>LevelDirector toma la sala pendiente (una sola vez) si es de su nivel.</summary>
+        public static bool TakePendingRoom(int level, out string roomId)
+        {
+            roomId = null;
+            if (pendingLevel != level || string.IsNullOrEmpty(pendingRoom)) return false;
+            roomId = pendingRoom;
+            pendingLevel = 0;
+            pendingRoom = null;
+            return true;
+        }
+
+        /// <summary>NUEVA PARTIDA: borra el avance (niveles, marcas, sala guardada y final) y conserva las opciones.</summary>
+        public static void NewGame()
+        {
+            ResetAll();
+            PlayerPrefs.DeleteKey(Prefix + "Partida.Existe");
+            PlayerPrefs.DeleteKey(Prefix + "Partida.Nivel");
+            PlayerPrefs.DeleteKey(Prefix + "Partida.Sala");
+            PlayerPrefs.DeleteKey(Prefix + "Partida.Final");
+            pendingLevel = 0;
+            pendingRoom = null;
+            PlayerPrefs.Save();
         }
 
         public static void ResetAll()

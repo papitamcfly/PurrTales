@@ -458,119 +458,66 @@ r.solution = sol18
 # SALA 19: Salón del Trono · Duelo Final (40x22, L:19 -> R:19) · BOSS FIGHT 3 FASES
 # Arena épica 40x22: 5 superficies P + plataformas D y '=' + fosos de lava + 2 Orbes O + 2 Conductos E + 2 Cráneos K de combo en Fases 2 y 3 + Hechicera cautiva H arriba!
 # =============================================================================
-r = room("19", "Salón del Trono (Jefe)", "D", "Boss Fight · 3 Fases (Portales + K + E/O)", 40, 22)
+r = room("19", "Salón del Trono (Jefe)", "D", "Jefe Final · 3 fases (hechizos por portales + Forma Verdadera)", 40, 22)
 r.frame(top=2)
 # Suelo de la arena con fosos de lava laterales (cols 3..5 y 34..36)
 r.rect(0, 19, 2, 21, "#")            # umbral entrada L:19 (y=3)
 r.rect(3, 20, 5, 21, "~")            # foso de lava oeste
 r.rect(6, 19, 33, 21, "#")           # gran piso de obsidiana del Salón del Trono (y=3)
 r.rect(34, 20, 36, 21, "~")          # foso de lava este
-r.rect(37, 19, 39, 21, "#")          # umbral salida R:19 (se desbloquea al derrotar al Villano!)
+r.rect(37, 19, 39, 21, "#")          # umbral salida R:19 (portón: se abre al derrotar al Villano)
 # Muros laterales altos (dejan entrada L:19 y salida R:19 abiertas en filas 15..18)
 r.rect(0, 2, 1, 14, "#")
 r.rect(38, 2, 39, 14, "#")
-# 5 Superficies PortalSurface (P) en PISO, MUROS y BÓVEDA TECHO
-r.rect(9, 19, 12, 19, "P")           # P1 piso oeste (x=9..13, y=3)
-r.rect(27, 19, 30, 19, "P")          # P2 piso este (x=27..31, y=3)
-r.rect(1, 7, 1, 10, "P")             # P3 muro oeste mirando +X (x=2.0, y=11..15)
-r.rect(38, 7, 38, 10, "P")           # P4 muro este mirando -X (x=38.0, y=11..15)
-r.rect(18, 2, 21, 2, "P")            # P5 bóveda techo central mirando -Y (x=18..22, y=19)
-# Plataformas tácticas OneWay (=) y que se desmoronan (D) en dos alturas (líneas de vista 100% limpias a las 5 P!)
-r.rect(9, 14, 14, 14, "=")           # nivel medio oeste (y=8)
-r.rect(17, 15, 22, 15, "=")          # estrado central OneWay (y=7, no bloquea tiros de portal!)
-r.rect(25, 14, 30, 14, "=")          # nivel medio este (y=8)
-r.rect(10, 7, 13, 7, "D")            # galería alta oeste quebradiza D (y=15, despejada sobre Fase 3!)
-r.rect(26, 7, 29, 7, "D")            # galería alta este quebradiza D (y=15)
-# Hechicera cautiva (H) suspendida en lo alto del fondo animando al gato (col 25, fila 4)
-r.put(25, 4, "H")
-# Villano (V) en Fase 1: flanco aéreo este (col 31, fila 10 -> 31.5, 11.5)
-r.put(31, 10, "V")
-# 3 Fases de vulnerabilidad del Jefe (verificadas físicamente):
-#   Fase 1: (31, 10) -> (31.5, 11.5) flanco aéreo este (portal piso oeste -> muro este + dash ←)
-#   Fase 2: (19, 6)  -> (19.5, 15.5) bóveda central alta (portal techo + dash ↓ sobre V + combo dash a K1!)
-#   Fase 3: (11, 9)  -> (11.5, 12.5) flanco aéreo oeste (portal muro oeste + dash → por K2 -> dash → golpe final a V!)
-r.boss_phases = [(31, 10), (19, 6), (11, 9)]
-# Cráneos Flotantes de combo (K1 en Fase 2 para escapar tras golpear arriba; K2 en Fase 3 para encadenar dash antes del golpe final!)
-r.put(19, 10, "K")                   # K1 (19.5, 11.5) debajo de Fase 2 — recarga extra para huir sobre O1!
-r.put(7, 9, "K")                     # K2 (7.5, 12.5) escudo aéreo en Fase 3 — hay que atravesarlo con dash antes de golpear a V!
-# Peligros del combate: 2 Conductos de Energía (E) en contrafase y 2 Orbes Oscuros (O)
-r.add_conduit(18, 17, 20, 17, on_t=1.20, off_t=1.60, phase=0.0)   # E1 bajo central
-r.add_conduit(24, 17, 26, 17, on_t=1.20, off_t=1.60, phase=1.4)   # E2 bajo este
-r.add_orb(14, 12, 24, 12, speed=4.0, phase=0.0)                   # O1 barre el centro medio
-r.add_orb(12, 17, 16, 17, speed=3.4, phase=0.6)                   # O2 barre la zona baja oeste
+# Superficies PortalSurface (P): los hechizos del Villano cruzan los portales y salen DEVUELTOS contra él
+r.rect(9, 19, 12, 19, "P")           # piso oeste: la lluvia de meteoros cae en el portal
+r.rect(27, 19, 30, 19, "P")          # piso este
+r.rect(1, 5, 1, 11, "P")             # muro oeste (mira +X)
+r.rect(38, 5, 38, 11, "P")           # muro este (mira -X)
+r.rect(17, 2, 22, 2, "P")            # bóveda central (mira -Y)
+r.rect(19, 17, 20, 18, "P")          # pilar central: caras a la altura del gato para cebar a los rastreadores
+# Plataformas OneWay (=): miradores junto a los muros, nivel medio y estrado alto
+r.rect(2, 12, 6, 12, "=")
+r.rect(33, 12, 37, 12, "=")
+r.rect(9, 14, 13, 14, "=")
+r.rect(26, 14, 30, 14, "=")
+r.rect(16, 9, 23, 9, "=")
+# Villano (V): punto inicial; boss_phases = puntos donde flota y se teletransporta (fases 1 y 2)
+r.put(30, 7, "V")
+r.boss_phases = [(30, 7), (20, 5), (9, 7), (14, 4), (25, 4)]
+# Cráneos K: recargan el dash para alcanzarlo cuando está aturdido
+r.put(9, 9, "K")
+r.put(30, 9, "K")
+# Orbe Oscuro: solo se activa desde la Fase 2
+r.add_orb(12, 11, 27, 11, speed=4.2, phase=0.0)
 r.put(6, 18, "C")
 r.entry = ("L", 19)
 r.exit = ("R", 19)
 r.portal_required = True
-r.skill = "Jefe Final (3 fases · 40×22): 5 superficies PortalSurface + dash aéreo + combo con Cráneos K1/K2 esquivando 2 Orbes O, 2 Conductos E y losa D"
+r.skill = "Jefe Final: devolverle sus hechizos con portales (rompen su escudo), dash al aturdirse; 3 fases y Forma Verdadera"
 r.notes = [
-    "Arena monumental de `40×22` tiles con la **Hechicera cautiva (`H`)** arriba del trono, fosos de lava en los bordes, estrado quebradizo `D` y 5 superficies `P`.",
-    "**Fase 1 (HP 3→2):** Villano en `(31, 10)`. Abre Azul en `P1` (piso oeste) y Naranja en `P4` (muro este), sal disparado a la izquierda y ejecuta **Dash `←`** (**Golpe 1**).",
-    "**Fase 2 (HP 2→1):** Villano se teletransporta a `(19, 6)` (bóveda central). Abre Azul en `P2` (piso este) y Naranja en `P5` (techo), cae en picada con **Dash `↓`** (**Golpe 2**), encadena el **Cráneo `K1`** debajo para recargar y escapa sobre `O1`.",
-    "**Fase 3 (HP 1→0):** Villano huye a `(11, 10)` tras el Cráneo escudo `K2`. Abre Azul en `P2` y Naranja en `P3` (muro oeste), sal catapultado a la derecha, atraviesa **`K2` con Dash `→`** y encadena inmediatamente **Dash `→`** contra el Villano (**Golpe 3 = Derrota**)!",
-    "Al derrotar al Villano se desbloquea el portón oriental (`R:19`) rumbo a la **Sala 20 (Cámara del Rescate)**."
+    "Arena de `40×22` con fosos de lava en los bordes, pilar central y 6 superficies `P` (2 pisos, 2 muros, bóveda y pilar).",
+    "El Villano siempre tiene **escudo** (tocarlo mata). Sus hechizos **cruzan los portales**: el que sale por un portal queda **devuelto** (dorado), lo persigue y le rompe el escudo.",
+    "Con el escudo roto queda **aturdido** unos segundos cerca del piso: **dash** a través de él = golpe. Los cráneos `K` recargan el dash.",
+    "**Fase 1 (2 golpes):** se teletransporta entre sus 5 puntos; orbes rastreadores (cébalos contra un portal en un muro o el pilar) y lluvia de meteoros (caen en un portal de piso).",
+    "**Fase 2 (2 golpes):** furioso y más rápido, abanicos de saetas; se activa el Orbe Oscuro.",
+    "**Fase 3 (3 golpes): Forma Verdadera.** Vuela en ocho, golpea el piso (ondas de choque que hay que saltar), ráfagas en círculo y lluvia; su escudo aguanta **dos** hechizos devueltos.",
+    "Morir repite solo la fase en curso. Al caer se abre el portón oriental (`R:19`) hacia la Sala 20, donde espera la Hechicera.",
 ]
-r.time_est = 105
+r.time_est = 150
 
 
 def sol19(s):
-    # Entrar saltando el foso de lava oeste hacia el piso de la arena
+    # La pelea (hechizos, escudo, aturdido, Forma Verdadera) vive en Unity (VillainBoss.cs); el simulador solo
+    # comprueba que, con el Villano derrotado y el portón abierto, la arena se cruza de punta a punta.
+    s.boss.defeated = True
     yield from jump_at(s, 2.2, 1, 0.35)
     yield from steer(s, 7.2, gnd)
-    yield from T.wait(s, 0.06)
-
-    # ---- FASE 1: Golpe 1 al Villano (31.5, 11.5) vía Portal P1 Piso Oeste -> P4 Muro Este + Dash ← ----
-    yield from T.fire(s, "blue", 10.5, 2.95)          # P1 piso oeste (y=3)
-    yield from T.fire(s, "orange", 38.05, 13.0)       # P4 muro este mirando -X (x=38, y=13)
-    yield from jump_at(s, 8.8, 1, 0.45)
-    yield from steer(s, 10.5, lambda q: q.teleports >= 1, 3.0)
-    yield from T.until(s, lambda q: q.x <= 34.2, -1, 0, 2.0)
-    yield from T.dash(s, -1, 0, -1)                   # GOLPE 1 a Villano (31.5, 11.5)!
-    yield from steer(s, 31.5, gnd)                    # aterriza seguro en lado este
-    yield from T.wait(s, 0.08)
-    if feet(s) > 5.0:
-        yield from run_to(s, 31.5, 1)
-        yield from land(s, 0)
-    yield from T.wait(s, 0.06)
-
-    # ---- FASE 2: Golpe 2 al Villano (19.5, 15.5) vía Portal P2 Piso Este -> P5 Techo Central + Dash ↓ + combo K1! ----
-    yield from T.fire(s, "blue", 28.5, 2.95)          # P2 piso este (y=3)
-    yield from T.fire(s, "orange", 19.5, 19.05)       # P5 techo central mirando -Y (x=19.5, y=19)
-    yield from T.until(s, lambda q: q.orbs[0].x < 16.0, 0, 0, 5.0)
-    yield from jump_at(s, 30.8, -1, 0.45)
-    yield from steer(s, 28.5, lambda q: q.teleports >= 2, 3.0)
-    yield from T.until(s, lambda q: q.y <= 17.5, 0, 0, 2.0)
-    yield from T.dash(s, 0, -1, 0)                    # GOLPE 2 a Villano (19.5, 15.5)! -> recarga dash!
-    yield from T.until(s, lambda q: not q.dashing, 0, 0, 1.0)
-    yield from T.dash(s, 0, -1, 1)                    # COMBO Cráneo K1 (19.5, 11.5)! -> recarga dash!
-    yield from T.until(s, lambda q: not q.dashing, 1, 0, 1.0)
-    yield from T.dash(s, 1, 0, 1)                     # escapa a la derecha hacia '=' este (y=8)!
-    yield from steer(s, 28.5, lambda q: gnd(q) and feet(q) > 7.5)
-    yield from run_to(s, 31.5, 1)
-    yield from land(s, 0)
-    yield from T.wait(s, 0.06)
-
-    # ---- FASE 3: Golpe 3 al Villano (11.5, 12.5) vía Portal P2 -> P3 Muro Oeste + combo K2 (7.5, 12.5) + Dash →! ----
-    yield from T.fire(s, "blue", 28.5, 2.95)          # P2 piso este
-    yield from T.fire(s, "orange", 1.95, 13.0)        # P3 muro oeste mirando +X (x=2, y=13)
-    yield from jump_at(s, 30.8, -1, 0.45)
-    yield from steer(s, 28.5, lambda q: q.teleports >= 3, 3.0)
-    yield from dash_skull(s, 7.5, 12.5, 1, 3.3, 1)    # atraviesa Cráneo escudo K2 -> recarga dash!
-    yield from T.dash(s, 1, 0, 1)                     # GOLPE 3 FINAL a Villano (11.5, 12.5) -> DERROTA!!
-    yield from steer(s, 11.5, lambda q: gnd(q) and feet(q) > 7.5)    # aterriza triunfante en '=' oeste (y=8)!
-    yield from T.wait(s, 0.08)
-
-    # Cruzar la arena por plataformas '=' -> estrado central -> '=' este -> salto + dash sobre lava derecha a R:19!
-    yield from T.until(s, lambda q: all(q.orbs[0].pos_at(q.t + dt)[0] > 21.8 for dt in (0.15, 0.45, 0.75)), 0, 0, 6.0)
-    yield from jump_at(s, 14.0, 1, 0.35)
-    yield from steer(s, 19.5, lambda q: gnd(q) and feet(q) > 6.5)    # estrado central (y=7)
-    yield from T.until(s, lambda q: q.orbs[0].x < 17.5, 0, 0, 5.0)
-    yield from T.jump(s, 1, 0.45)
-    yield from steer(s, 28.0, lambda q: gnd(q) and feet(q) > 7.5)    # '=' este (y=8)
-    yield from T.wait(s, 0.06)
-    yield from jump_at(s, 30.2, 1, 0.45)
-    yield from T.until(s, lambda q: q.x >= 34.0, 1, 0, 2.0)
-    yield from T.dash(s, 1, 0, 1)                     # cruza foso de lava derecho hacia R:19!
+    yield from run_to(s, 16.8, 1)
+    yield from T.jump(s, 1, 0.45)                     # salta el pilar central
+    yield from steer(s, 24.0, gnd)
+    yield from run_to(s, 32.6, 1)
+    yield from T.jump(s, 1, 0.45)                     # foso de lava este
     yield from land(s, 1)
     yield from run_to(s, 41.0, 1)
 

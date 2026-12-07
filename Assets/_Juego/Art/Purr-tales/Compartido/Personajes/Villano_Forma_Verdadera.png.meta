@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 81888d8ab34713b4fb78f38782384101
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6956806393366552043
+    second: Villano_Forma_Verdadera_0
+  - first:
+      213: 4786479054716530941
+    second: Villano_Forma_Verdadera_1
+  - first:
+      213: 7882955157072609391
+    second: Villano_Forma_Verdadera_2
+  - first:
+      213: 6613959577106920004
+    second: Villano_Forma_Verdadera_3
+  - first:
+      213: -8390374059508996924
+    second: Villano_Forma_Verdadera_4
+  - first:
+      213: -5637373830358973422
+    second: Villano_Forma_Verdadera_5
+  - first:
+      213: -749388128781846883
+    second: Villano_Forma_Verdadera_6
+  - first:
+      213: -9049765636694368481
+    second: Villano_Forma_Verdadera_7
+  - first:
+      213: -1511315924569640528
+    second: Villano_Forma_Verdadera_8
+  - first:
+      213: -4192658348163103179
+    second: Villano_Forma_Verdadera_9
+  - first:
+      213: -2617477890358070290
+    second: Villano_Forma_Verdadera_10
+  - first:
+      213: 5927587634416570391
+    second: Villano_Forma_Verdadera_11
+  - first:
+      213: -4798679317570321672
+    second: Villano_Forma_Verdadera_12
+  - first:
+      213: 6067566526841231423
+    second: Villano_Forma_Verdadera_13
+  - first:
+      213: -7090879156000255889
+    second: Villano_Forma_Verdadera_14
+  - first:
+      213: 5428134102360470654
+    second: Villano_Forma_Verdadera_15
+  - first:
+      213: 9185036750247529028
+    second: Villano_Forma_Verdadera_16
+  - first:
+      213: -1582645858112054905
+    second: Villano_Forma_Verdadera_17
+  - first:
+      213: 6018909320554516013
+    second: Villano_Forma_Verdadera_18
+  - first:
+      213: 3003951872097270742
+    second: Villano_Forma_Verdadera_19
+  - first:
+      213: 4468795739200451425
+    second: Villano_Forma_Verdadera_20
+  - first:
+      213: -5983269747792976441
+    second: Villano_Forma_Verdadera_21
+  - first:
+      213: -2743619890764632291
+    second: Villano_Forma_Verdadera_22
+  - first:
+      213: 8916394956816859373
+    second: Villano_Forma_Verdadera_23
+  - first:
+      213: 8402836956447818788
+    second: Villano_Forma_Verdadera_24
+  - first:
+      213: -6214754697289588822
+    second: Villano_Forma_Verdadera_25
+  - first:
+      213: 1269486975246609257
+    second: Villano_Forma_Verdadera_26
+  - first:
+      213: 5625316182622367678
+    second: Villano_Forma_Verdadera_27
+  - first:
+      213: -3645069385372373156
+    second: Villano_Forma_Verdadera_28
+  - first:
+      213: 6760254658519687071
+    second: Villano_Forma_Verdadera_29
+  - first:
+      213: -7164464041191255206
+    second: Villano_Forma_Verdadera_30
+  - first:
+      213: -5829152683721255582
+    second: Villano_Forma_Verdadera_31
+  - first:
+      213: -7456746061191517429
+    second: Villano_Forma_Verdadera_32
+  - first:
+      213: 6501485658802807209
+    second: Villano_Forma_Verdadera_33
+  - first:
+      213: -2140706502555127443
+    second: Villano_Forma_Verdadera_34
+  - first:
+      213: -5329447880077097559
+    second: Villano_Forma_Verdadera_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed97c75e8a8b8060800000000000000
+      internalID: 6956806393366552043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0f935275dfc6240800000000000000
+      internalID: 4786479054716530941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6085ad13f1e56d60800000000000000
+      internalID: 7882955157072609391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4423040713189cb50800000000000000
+      internalID: 6613959577106920004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 2
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c4605a3f376f8b80800000000000000
+      internalID: -8390374059508996924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_5
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 2
+        width: 52
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214ce5f8e5604c1b0800000000000000
+      internalID: -5637373830358973422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d963011a773a995f0800000000000000
+      internalID: -749388128781846883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_7
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 2
+        width: 59
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f9b44e916c86280800000000000000
+      internalID: -9049765636694368481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1b2a48c2ab60be0800000000000000
+      internalID: -1511315924569640528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536892d227fa0d5c0800000000000000
+      internalID: -4192658348163103179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3b4c90ab9dcabd0800000000000000
+      internalID: -2617477890358070290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710d56c3c85034250800000000000000
+      internalID: 5927587634416570391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2053dc59aa76db0800000000000000
+      internalID: -4798679317570321672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f381c6bdb93543450800000000000000
+      internalID: 6067566526841231423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 2
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6012690af2289d90800000000000000
+      internalID: -7090879156000255889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 2
+        width: 63
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e743164e43b945b40800000000000000
+      internalID: 5428134102360470654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_16
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a896b824ec77f70800000000000000
+      internalID: 9185036750247529028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_17
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 34
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789dcfd2aff490ae0800000000000000
+      internalID: -1582645858112054905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_18
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e80f23326778350800000000000000
+      internalID: 6018909320554516013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_19
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 28
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db3ab2ef4e20b920800000000000000
+      internalID: 3003951872097270742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_20
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 24
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16372d05c0a540e30800000000000000
+      internalID: 4468795739200451425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_21
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 10
+        width: 25
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c565777dd727fca0800000000000000
+      internalID: -5983269747792976441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_22
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 2
+        width: 120
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f2744ee34bce9d0800000000000000
+      internalID: -2743619890764632291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_23
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 26
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0472ed8f56dbb70800000000000000
+      internalID: 8916394956816859373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_24
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 4
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424c89611bfdc9470800000000000000
+      internalID: 8402836956447818788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_25
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 21
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf1ddda781c0c9a0800000000000000
+      internalID: -6214754697289588822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_26
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 4
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b2f8e8daf1e9110800000000000000
+      internalID: 1269486975246609257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_27
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 18
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf667e8343211e40800000000000000
+      internalID: 5625316182622367678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_28
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 14
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f6a37d4bc1a6dc0800000000000000
+      internalID: -3645069385372373156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_29
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 10
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9fde386bcf31dd50800000000000000
+      internalID: 6760254658519687071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_30
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 15
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a535cbad9e5b29c90800000000000000
+      internalID: -7164464041191255206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_31
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 14
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2659741b480ba1fa0800000000000000
+      internalID: -5829152683721255582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_32
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 6
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0be26207f0548890800000000000000
+      internalID: -7456746061191517429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_33
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 2
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1ec35a2cae93a50800000000000000
+      internalID: 6501485658802807209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_34
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 3
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6135d227ceaa42e0800000000000000
+      internalID: -2140706502555127443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Villano_Forma_Verdadera_35
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 2
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5cb03c36ff906b0800000000000000
+      internalID: -5329447880077097559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Villano_Forma_Verdadera_0: 6956806393366552043
+      Villano_Forma_Verdadera_1: 4786479054716530941
+      Villano_Forma_Verdadera_10: -2617477890358070290
+      Villano_Forma_Verdadera_11: 5927587634416570391
+      Villano_Forma_Verdadera_12: -4798679317570321672
+      Villano_Forma_Verdadera_13: 6067566526841231423
+      Villano_Forma_Verdadera_14: -7090879156000255889
+      Villano_Forma_Verdadera_15: 5428134102360470654
+      Villano_Forma_Verdadera_16: 9185036750247529028
+      Villano_Forma_Verdadera_17: -1582645858112054905
+      Villano_Forma_Verdadera_18: 6018909320554516013
+      Villano_Forma_Verdadera_19: 3003951872097270742
+      Villano_Forma_Verdadera_2: 7882955157072609391
+      Villano_Forma_Verdadera_20: 4468795739200451425
+      Villano_Forma_Verdadera_21: -5983269747792976441
+      Villano_Forma_Verdadera_22: -2743619890764632291
+      Villano_Forma_Verdadera_23: 8916394956816859373
+      Villano_Forma_Verdadera_24: 8402836956447818788
+      Villano_Forma_Verdadera_25: -6214754697289588822
+      Villano_Forma_Verdadera_26: 1269486975246609257
+      Villano_Forma_Verdadera_27: 5625316182622367678
+      Villano_Forma_Verdadera_28: -3645069385372373156
+      Villano_Forma_Verdadera_29: 6760254658519687071
+      Villano_Forma_Verdadera_3: 6613959577106920004
+      Villano_Forma_Verdadera_30: -7164464041191255206
+      Villano_Forma_Verdadera_31: -5829152683721255582
+      Villano_Forma_Verdadera_32: -7456746061191517429
+      Villano_Forma_Verdadera_33: 6501485658802807209
+      Villano_Forma_Verdadera_34: -2140706502555127443
+      Villano_Forma_Verdadera_35: -5329447880077097559
+      Villano_Forma_Verdadera_4: -8390374059508996924
+      Villano_Forma_Verdadera_5: -5637373830358973422
+      Villano_Forma_Verdadera_6: -749388128781846883
+      Villano_Forma_Verdadera_7: -9049765636694368481
+      Villano_Forma_Verdadera_8: -1511315924569640528
+      Villano_Forma_Verdadera_9: -4192658348163103179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
