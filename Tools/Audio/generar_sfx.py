@@ -759,11 +759,42 @@ SOUNDS = {
 }
 
 
+# Estilo elegido por el equipo para cada efecto (votación del sound test). Lo que no aparece aquí usa el estilo A
+# de este archivo. B = indie moderno, C = arcade 8-bit; sus funciones están en estilos_sfx.py.
+ESTILO_ELEGIDO = {
+    "land": "C", "dash_recharge": "B", "death": "C", "portal_enter": "B", "portal_fail": "C",
+    "gem": "B", "checkpoint": "B", "bell_pickup": "B", "goal": "B", "bat_defeat": "B", "crystal_break": "B",
+    "ui_confirm": "B", "ui_back": "B", "map_enter": "B", "transition": "B",
+}
+
+
+def remove_old(name, keep):
+    """Borra versiones anteriores de un efecto que ya no se van a escribir (y su .meta de Unity)."""
+    if not os.path.isdir(OUT):
+        return
+    for f in os.listdir(OUT):
+        base = f[:-5] if f.endswith(".meta") else f
+        if not base.endswith(".wav") or base in keep:
+            continue
+        stem = base[:-4]
+        if stem == name or stem.startswith(name + "__"):
+            os.remove(os.path.join(OUT, f))
+
+
 def main(names):
     todo = names or list(SOUNDS)
     for name in todo:
         if name not in SOUNDS:
             print("No existe:", name)
+            continue
+        style = ESTILO_ELEGIDO.get(name, "A")
+        variants = SOUNDS[name][1] if style == "A" else 0
+        keep = {f"{name}__{v + 1}.wav" for v in range(variants)} if variants else {name + ".wav"}
+        remove_old(name, keep)
+        if style != "A":
+            import estilos_sfx  # aquí y no arriba: estilos_sfx también importa este archivo
+            write(name, getattr(estilos_sfx, f"{name}_{style}")())
+            print("ok", name, f"(estilo {style})")
             continue
         fn, variants = SOUNDS[name]
         if variants:

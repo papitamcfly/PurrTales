@@ -103,6 +103,7 @@ namespace PurrTales
             SetActive(optionsRoot, false);
             SetActive(creditsRoot, false);
             SetActive(mainMenuRoot, true);
+            GameAudio.PlayMusic("menu");
         }
 
         void ShowOptions()
@@ -119,6 +120,7 @@ namespace PurrTales
             SetActive(mainMenuRoot, false);
             SetActive(optionsRoot, false);
             SetActive(creditsRoot, true);
+            GameAudio.PlayMusic("creditos");
             if (creditsMenu != null) creditsMenu.Select(0, true);
         }
 
