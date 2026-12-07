@@ -56,6 +56,7 @@ namespace PurrTales
         public void Rebuild()
         {
             built = true;
+            AdoptExistingGlyphs();
             if (font == null) return;
 
             string[] lines = (text ?? string.Empty).Split('\n');
@@ -90,6 +91,22 @@ namespace PurrTales
             }
 
             for (int i = used; i < glyphRenderers.Count; i++) glyphRenderers[i].enabled = false;
+        }
+
+        /// <summary>
+        /// Al clonar un texto ya construido (Instantiate), los glifos hijos vienen copiados pero la lista está vacía:
+        /// sin esto se quedaban dibujadas las letras viejas debajo de las nuevas (texto encimado).
+        /// </summary>
+        void AdoptExistingGlyphs()
+        {
+            if (glyphRenderers.Count > 0) return;
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                Transform c = transform.GetChild(i);
+                if (c.name != "g") continue;
+                var sr = c.GetComponent<SpriteRenderer>();
+                if (sr != null) glyphRenderers.Add(sr);
+            }
         }
 
         SpriteRenderer GetRenderer(int index)

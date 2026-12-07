@@ -299,7 +299,7 @@ namespace PurrTales.EditorTools
 
         // ------------------------------------------------------------------ arte y datos
 
-        static void ConfigureArt()
+        internal static void ConfigureArt()
         {
             // Asegura que las texturas recortadas estén listas con PPU=16 según PurrTalesArtSetup.
             var missing = new List<string>();
@@ -325,9 +325,25 @@ namespace PurrTales.EditorTools
             {
                 if (!File.Exists(sh.path)) { Debug.LogWarning("[PurrTales] Falta textura: " + sh.path); continue; }
                 PurrTalesArtSetup.AddSliceRule(sh.path, sh.w, sh.h, new Vector2(0.5f, 0.5f));
-                if (AssetDatabase.LoadAllAssetsAtPath(sh.path).OfType<Sprite>().Count() < sh.n) redo.Add(sh.path);
+                if (NeedsGridSlice(sh.path, sh.n)) redo.Add(sh.path);
             }
             if (redo.Count > 0) PurrTalesArtSetup.ConfigureTextures(redo);
+        }
+
+        /// <summary>
+        /// La hoja se vuelve a recortar si no tiene exactamente sus cuadros de cuadrícula o si Unity la importó
+        /// con su configuración por defecto (100 px por unidad, filtro bilineal, compresión): así pasaba con
+        /// Villano_Forma_Verdadera.png (36 recortes automáticos chuecos) y Hechicero.png (diminuto y borroso).
+        /// </summary>
+        static bool NeedsGridSlice(string path, int frames)
+        {
+            if (AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count() != frames) return true;
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return false;
+            return ti.spriteImportMode != SpriteImportMode.Multiple
+                || Mathf.Abs(ti.spritePixelsPerUnit - 16f) > 0.01f
+                || ti.filterMode != FilterMode.Point
+                || ti.textureCompression != TextureImporterCompression.Uncompressed;
         }
 
         static Data LoadData()
