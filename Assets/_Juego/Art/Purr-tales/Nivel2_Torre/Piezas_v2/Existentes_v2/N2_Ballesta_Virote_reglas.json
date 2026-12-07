@@ -1,0 +1,47 @@
+{
+ "archivo": "N2_Ballesta_Virote.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 7,
+ "columnas": 7,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  200,
+  200,
+  200,
+  80,
+  150,
+  100,
+  100
+ ],
+ "etiquetas": {
+  "tensa": [
+   0,
+   2
+  ],
+  "dispara": [
+   3,
+   4
+  ],
+  "virote": [
+   5,
+   5
+  ],
+  "virote_clavado": [
+   6,
+   6
+  ]
+ },
+ "bucle": true,
+ "notas": "Ballesta (la cuerda se tensa 0.4 s antes), virote en vuelo y clavado (andamio de 2 s)."
+}

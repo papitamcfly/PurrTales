@@ -697,6 +697,7 @@ r.rect(43, 13, 45, 13, "P")                 # piso claro del islote
 r.rect(50, 5, 59, 17, "#")                  # acantilado (8 sobre el islote)
 r.rect(52, 1, 54, 1, "P")                   # techo claro sobre el acantilado
 r.rect(69, 7, 71, 17, "#")                  # repisa de salida
+r.put(1, 12, "C")                            # farol de entrada: morir en la 1ª mitad regresa aquí, no al centro
 r.entry = ("L", 13)
 r.exit = ("R", 7)
 r.skill = "1ª mitad: ritmo de saltos y salto corto + dash bajo cristal. 2ª mitad: portal piso → techo y dash final"

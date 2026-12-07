@@ -1,0 +1,34 @@
+{
+ "archivo": "N2_Int_Cortina.png",
+ "cuadro": [
+  24,
+  48
+ ],
+ "cuadros": 6,
+ "columnas": 6,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  120,
+  120,
+  120,
+  120,
+  120,
+  120
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   5
+  ]
+ },
+ "bucle": true,
+ "notas": "Cortina rota agitada por el viento (zona E, 6 cuadros)."
+}

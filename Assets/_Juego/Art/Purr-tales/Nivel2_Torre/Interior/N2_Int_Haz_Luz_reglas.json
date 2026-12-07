@@ -1,0 +1,32 @@
+{
+ "archivo": "N2_Int_Haz_Luz.png",
+ "cuadro": [
+  32,
+  96
+ ],
+ "cuadros": 4,
+ "columnas": 4,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  200,
+  200,
+  200,
+  200
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   3
+  ]
+ },
+ "bucle": true,
+ "notas": "Haz de luz de luna que entra por los vitrales (semitransparente, 4 cuadros)."
+}

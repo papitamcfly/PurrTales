@@ -1,0 +1,32 @@
+{
+ "archivo": "N2_Cadena_Colgante.png",
+ "cuadro": [
+  8,
+  32
+ ],
+ "cuadros": 4,
+ "columnas": 4,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  180,
+  180,
+  180,
+  180
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   3
+  ]
+ },
+ "bucle": true,
+ "notas": "Cadena que se mece (4 cuadros)."
+}

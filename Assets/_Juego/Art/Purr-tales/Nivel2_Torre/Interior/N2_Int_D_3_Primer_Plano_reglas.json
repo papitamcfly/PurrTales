@@ -1,0 +1,13 @@
+{
+ "archivo": "N2_Int_D_3_Primer_Plano.png",
+ "tamano": [
+  320,
+  180
+ ],
+ "pixeles_por_unidad": 16,
+ "filtro": "Point",
+ "repetir": "horizontal (borde a borde sin costura)",
+ "parallax": 0.75,
+ "orden_de_dibujo": 2,
+ "notas": "Fondo de interior, zona D, capa primer plano."
+}

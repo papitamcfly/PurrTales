@@ -32,6 +32,11 @@ namespace PurrTales
         public Vector2 SurfacePoint { get; private set; }
         public PortalManager Manager { get; set; }
         public bool IsActive { get { return gameObject.activeSelf; } }
+        /// <summary>Superficie donde está abierto (si se mueve, el portal la acompaña).</summary>
+        public Collider2D Host { get; private set; }
+        IPortalHostVelocity hostRef;
+        Transform hostTransform;
+        Vector2 hostOffset;
 
         void Awake()
         {
@@ -47,6 +52,9 @@ namespace PurrTales
         /// <summary>Coloca y activa el portal en <paramref name="point"/> mirando hacia <paramref name="normal"/>.</summary>
         public void Place(Vector2 point, Vector2 normal)
         {
+            Host = null;
+            hostRef = null;
+            hostTransform = null;
             ExitDirection = normal.normalized;
             SurfacePoint = point;
             float angle = Mathf.Atan2(ExitDirection.y, ExitDirection.x) * Mathf.Rad2Deg - 90f;
@@ -76,7 +84,36 @@ namespace PurrTales
 
         public void Deactivate()
         {
+            Host = null;
+            hostRef = null;
+            hostTransform = null;
             gameObject.SetActive(false);
+        }
+
+        /// <summary>Pega el portal a la superficie donde se abrió (plataformas móviles de la Torre).</summary>
+        public void AttachTo(Collider2D host)
+        {
+            Host = host;
+            hostRef = host != null ? host.GetComponentInParent<IPortalHostVelocity>() : null;
+            hostTransform = hostRef != null ? ((Component)hostRef).transform : null;
+            if (hostRef != null) hostOffset = SurfacePoint - hostRef.HostCenter;
+        }
+
+        void FixedUpdate()
+        {
+            if (hostRef == null || hostTransform == null) return;
+            Vector2 p = hostRef.HostCenter + hostOffset;
+            if ((p - SurfacePoint).sqrMagnitude < 1e-8f) return;
+            SurfacePoint = p;
+            transform.position = new Vector3(p.x, p.y, transform.position.z);
+        }
+
+        void LateUpdate()
+        {
+            // Visual pegado a la plataforma interpolada (la lógica usa SurfacePoint del paso de física).
+            if (hostRef == null || hostTransform == null) return;
+            Vector2 p = (Vector2)hostTransform.position + hostOffset;
+            transform.position = new Vector3(p.x, p.y, transform.position.z);
         }
 
         void OnTriggerEnter2D(Collider2D other)

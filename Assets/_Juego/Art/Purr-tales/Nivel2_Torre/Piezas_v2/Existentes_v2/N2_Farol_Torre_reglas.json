@@ -1,0 +1,46 @@
+{
+ "archivo": "N2_Farol_Torre.png",
+ "cuadro": [
+  16,
+  32
+ ],
+ "cuadros": 10,
+ "columnas": 10,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  200,
+  200,
+  200,
+  80,
+  80,
+  80,
+  150,
+  150,
+  150,
+  150
+ ],
+ "etiquetas": {
+  "apagado": [
+   0,
+   2
+  ],
+  "se_enciende": [
+   3,
+   5
+  ],
+  "encendido": [
+   6,
+   9
+  ]
+ },
+ "bucle": true,
+ "notas": "Farol de checkpoint de la Torre (mismo sistema que el farol del Nivel 1, llama arcana morada)."
+}

@@ -1,0 +1,37 @@
+{
+ "archivo": "N2_Pendulo_Hacha.png",
+ "cuadro": [
+  32,
+  24
+ ],
+ "cuadros": 5,
+ "columnas": 5,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  300,
+  60,
+  60,
+  60,
+  100
+ ],
+ "etiquetas": {
+  "hoja": [
+   0,
+   3
+  ],
+  "eslabon": [
+   4,
+   4
+  ]
+ },
+ "bucle": true,
+ "notas": "Hoja del péndulo (gira por código) con destello en el filo, y eslabón de cadena."
+}

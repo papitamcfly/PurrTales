@@ -1,0 +1,40 @@
+{
+ "archivo": "N2_Resorte_Polea.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 8,
+ "columnas": 8,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  60,
+  80,
+  100,
+  120,
+  120,
+  120,
+  120
+ ],
+ "etiquetas": {
+  "resorte": [
+   0,
+   3
+  ],
+  "polea": [
+   4,
+   7
+  ]
+ },
+ "bucle": true,
+ "notas": "Resorte de bronce (se comprime al pisarlo) y polea del contrapeso."
+}

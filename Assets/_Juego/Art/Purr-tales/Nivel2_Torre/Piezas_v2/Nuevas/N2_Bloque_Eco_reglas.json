@@ -1,0 +1,45 @@
+{
+ "archivo": "N2_Bloque_Eco.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 13,
+ "columnas": 3,
+ "filas": 5,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  60,
+  60,
+  60,
+  60
+ ],
+ "etiquetas": {
+  "nueve_piezas": [
+   0,
+   8
+  ],
+  "pulso": [
+   9,
+   12
+  ]
+ },
+ "bucle": true,
+ "notas": "Bloque de Eco: 9 piezas (esquinas, bordes y centro con la runa) y pulso al deslizarse."
+}

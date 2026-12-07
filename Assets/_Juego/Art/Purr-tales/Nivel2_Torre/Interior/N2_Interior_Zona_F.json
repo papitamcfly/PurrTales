@@ -1,0 +1,55 @@
+{
+ "zona": "F",
+ "capas": [
+  {
+   "png": "N2_Int_F_1_Muro_Lejano.png",
+   "parallax": 0.15
+  },
+  {
+   "png": "N2_Int_F_2_Galeria_Media.png",
+   "parallax": 0.4
+  },
+  {
+   "png": "N2_Int_F_3_Primer_Plano.png",
+   "parallax": 0.75
+  },
+  {
+   "png": "N2_Int_Polvo.png",
+   "parallax": 0.9,
+   "animado": true,
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 8,
+   "fps": 6
+  }
+ ],
+ "utileria_animada": [
+  {
+   "pieza": "campana",
+   "parallax": 0.4,
+   "x": 56,
+   "y": 30
+  },
+  {
+   "pieza": "campana",
+   "parallax": 0.4,
+   "x": 216,
+   "y": 30
+  },
+  {
+   "pieza": "antorcha",
+   "parallax": 0.4,
+   "x": 140,
+   "y": 110
+  },
+  {
+   "pieza": "antorcha",
+   "parallax": 0.4,
+   "x": 300,
+   "y": 110
+  }
+ ],
+ "notas": "Coordenadas en píxeles dentro del panel de 320×180 de la capa indicada; se repiten cada 320 px."
+}

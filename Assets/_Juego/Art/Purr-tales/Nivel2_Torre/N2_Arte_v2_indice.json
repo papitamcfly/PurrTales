@@ -1,0 +1,565 @@
+{
+ "titulo": "Arte de la Torre v2 (Nivel 2 rediseñado)",
+ "pixeles_por_unidad": 16,
+ "filtro": "Point",
+ "piezas": [
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_A_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona A, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_A_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona A, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_A_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona A, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_B_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona B, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_B_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona B, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_B_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona B, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_C_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona C, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_C_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona C, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_C_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona C, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_D_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona D, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_D_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona D, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_D_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona D, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_E_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona E, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_E_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona E, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_E_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona E, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_F_1_Muro_Lejano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona F, capa muro lejano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_F_2_Galeria_Media.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona F, capa galeria media."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_F_3_Primer_Plano.png",
+   "cuadro": [
+    320,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Fondo de interior, zona F, capa primer plano."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Antorcha.png",
+   "cuadro": [
+    16,
+    32
+   ],
+   "cuadros": 6,
+   "notas": "Antorcha de pared: llama con parpadeo, halo y chispas (6 cuadros, bucle)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Engrane_Grande.png",
+   "cuadro": [
+    48,
+    48
+   ],
+   "cuadros": 8,
+   "notas": "Engrane del mecanismo del reloj: 8 cuadros = un diente (36°), bucle sin costura."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Campana.png",
+   "cuadro": [
+    48,
+    48
+   ],
+   "cuadros": 8,
+   "notas": "Campana colgada: oscila ±12° con el reloj de la torre (8 cuadros = 2 campanadas de 1.2 s)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Haz_Luz.png",
+   "cuadro": [
+    32,
+    96
+   ],
+   "cuadros": 4,
+   "notas": "Haz de luz de luna que entra por los vitrales (semitransparente, 4 cuadros)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Cortina.png",
+   "cuadro": [
+    24,
+    48
+   ],
+   "cuadros": 6,
+   "notas": "Cortina rota agitada por el viento (zona E, 6 cuadros)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Estandarte_Rojo.png",
+   "cuadro": [
+    16,
+    40
+   ],
+   "cuadros": 8,
+   "notas": "Estandarte que ondea (8 cuadros). También sirve como decoración en las salas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Estandarte_Azul.png",
+   "cuadro": [
+    16,
+    40
+   ],
+   "cuadros": 8,
+   "notas": "Estandarte que ondea (8 cuadros). También sirve como decoración en las salas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Estandarte_Morado.png",
+   "cuadro": [
+    16,
+    40
+   ],
+   "cuadros": 8,
+   "notas": "Estandarte que ondea (8 cuadros). También sirve como decoración en las salas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior/N2_Int_Polvo.png",
+   "cuadro": [
+    2560,
+    180
+   ],
+   "cuadros": 1,
+   "notas": "Polvo flotando en el aire de la torre (capa de partículas, 8 cuadros)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Armadura_v2.png",
+   "cuadro": [
+    24,
+    24
+   ],
+   "cuadros": 18,
+   "notas": "Armadura v2: patrulla con rebote y ojos que parpadean, aviso de giro (se detiene 0.4 s, levanta la espada, '!' dorado) y derribo con piezas que se esparcen."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Pinchos_Hierro_v2.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 16,
+   "notas": "Pinchos de hierro con un destello que recorre las puntas (fila = dirección)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Piedra_Desmorona_v2.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 13,
+   "notas": "Piedra que se desmorona v2: quieta, tiembla 0.5 s con polvo, se rompe en 5 cuadros y aviso de regreso 0.3 s."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Andamio_v2.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Andamio de un sentido con remaches y ménsulas (izquierda, centro, derecha; dos variantes)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Cadena_Colgante.png",
+   "cuadro": [
+    8,
+    32
+   ],
+   "cuadros": 4,
+   "notas": "Cadena que se mece (4 cuadros)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Superficie_Clara_Brillo.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Brillo que recorre las superficies claras (se dibuja encima del tile P, semitransparente)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Orbe_Eter.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 13,
+   "notas": "Orbe de Éter: flota con chispa girando, se rompe en anillo y queda translúcido 2.5 s."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Orbe_Eter_Doble.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 13,
+   "notas": "Orbe doble (deja 2 dashes): dos anillos y dos chispas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Engrane_Elevador.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 10,
+   "notas": "Engrane elevador: plataforma (izq, centro, der), engrane que gira y chispas al arrancar."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Sierra.png",
+   "cuadro": [
+    24,
+    24
+   ],
+   "cuadros": 7,
+   "notas": "Sierra en riel: gira siempre (4 cuadros) y suelta chispas al tocar el riel."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Pendulo_Hacha.png",
+   "cuadro": [
+    32,
+    24
+   ],
+   "cuadros": 5,
+   "notas": "Hoja del péndulo (gira por código) con destello en el filo, y eslabón de cadena."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Brasero.png",
+   "cuadro": [
+    16,
+    48
+   ],
+   "cuadros": 11,
+   "notas": "Brasero y llamarada de 3 tiles (hacia arriba; rotar para otras direcciones). Aviso de chispas 0.3 s antes."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Pinchos_Retractiles.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 5,
+   "notas": "Pinchos retráctiles: asoman 2 px y brillan 0.2 s antes de salir."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Ballesta_Virote.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 7,
+   "notas": "Ballesta (la cuerda se tensa 0.4 s antes), virote en vuelo y clavado (andamio de 2 s)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Bloques_Campana.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 7,
+   "notas": "Bloques de campana: sólido y contorno punteado de cada color, más el destello del cambio."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Resorte_Polea.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 8,
+   "notas": "Resorte de bronce (se comprime al pisarlo) y polea del contrapeso."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Rejas_Barrera.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 7,
+   "notas": "Rejas de hierro (el rayo pasa) y barrera arcana con ondas moradas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Aplastador.png",
+   "cuadro": [
+    32,
+    32
+   ],
+   "cuadros": 6,
+   "notas": "Aplastador: los ojos se encienden 0.25 s antes de caer; polvo al golpear."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Niebla_Maldita.png",
+   "cuadro": [
+    64,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Borde de la Niebla Maldita en bucle (64 px, se repite en horizontal); debajo, relleno morado."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Existentes_v2/N2_Farol_Torre.png",
+   "cuadro": [
+    16,
+    32
+   ],
+   "cuadros": 10,
+   "notas": "Farol de checkpoint de la Torre (mismo sistema que el farol del Nivel 1, llama arcana morada)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Runa_Impulso.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Runa de Impulso (→; voltear en X para ←): flechas que se deslizan; destello al activarse."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Senda_Prisa.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Senda de Prisa: contorno punteado cuando el gato va lento; cristal de luz cuando va a >= 10 u/s."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Velo_Prisa.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Velo de Prisa: cortina de luz ondulante (se cruza a >= 23 u/s)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Escarcha_Lunar.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 7,
+   "notas": "Escarcha Lunar: tiles izquierda/centro/derecha y brillo que corre encima."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Espejo_Arcano.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 4,
+   "notas": "Espejo Arcano '/'; para '\\' voltear en X. Destello que lo recorre."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Burbuja_Eter.png",
+   "cuadro": [
+    24,
+    24
+   ],
+   "cuadros": 17,
+   "notas": "Burbuja de Éter: flota, se aprieta al atrapar (0.2 s), estalla al disparar y reaparece en 1 s."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Canon_Campana.png",
+   "cuadro": [
+    24,
+    24
+   ],
+   "cuadros": 12,
+   "notas": "Cañón de Campana (mira a la derecha; rotar en Unity a su dirección): espera, carga al compás y disparo."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Bloque_Eco.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 13,
+   "notas": "Bloque de Eco: 9 piezas (esquinas, bordes y centro con la runa) y pulso al deslizarse."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Gong_Prisa.png",
+   "cuadro": [
+    24,
+    32
+   ],
+   "cuadros": 8,
+   "notas": "Gong de Prisa: brilla esperando el golpe; al sonar se mece y suelta ondas."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Rejas_Runicas.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Rejas rúnicas: cerrada (0) → abierta (5); en reversa al cerrarse, con tic-tac en la última campanada."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Llave_Bronce.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Llave de Bronce flotando (sigue al gato)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Cerradura_Bronce.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 6,
+   "notas": "Cerradura de bronce: brilla y se hunde en el piso al llegar con la llave."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Zona_Levedad.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 10,
+   "notas": "Zona de Levedad: motas moradas que suben despacio y borde punteado."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Campanilla_Fugaz.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 12,
+   "notas": "Campanilla fugaz: se mece; al tocarla, destello (arranca el tiempo)."
+  },
+  {
+   "png": "Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Piezas_v2/Nuevas/N2_Cascabel_CaraB.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "cuadros": 8,
+   "notas": "Cascabel de cara B (premio de cada sala opcional), morado arcano para distinguirlo de las gemas."
+  }
+ ]
+}

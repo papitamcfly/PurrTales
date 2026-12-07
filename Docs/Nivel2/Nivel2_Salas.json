@@ -1,1123 +1,3760 @@
 [
  {
   "id": "01",
-  "nombre": "Portón de Piedra",
+  "nombre": "Puente de los Estandartes",
   "zona": "A",
-  "zona_nombre": "Base de la Torre",
-  "tipo": "Portales",
-  "ancho": 24,
-  "alto": 16,
-  "originX": 0,
-  "originTop": 0,
+  "tipo": "Agilidad",
+  "ritmo": "calentamiento",
+  "ancho": 32,
+  "alto": 14,
   "entrada": [
    "L",
-   13
+   11
   ],
   "salida": [
    "R",
-   13
+   8
   ],
-  "habilidad": "Portales activos desde el inicio: apuntar por el arco del portón y caer al patio opuesto",
+  "habilidad": "Calentamiento: salto, salto con subida y salto + dash sobre el foso grande",
   "notas": [
-   "El portón central bloquea el paso a pie; sube a la plataforma mirador '=' para apuntar al techo portal del patio derecho.",
-   "Abre azul en el suelo izquierdo y naranja en la bóveda derecha; salta al portal azul para emerger al otro lado."
+   "Recordatorio rápido de lo que ya se sabe: foso de 4, foso de 3 con subida de 2 bajo una almena con pinchos",
+   "(el salto completo pega en ella: hay que salir del borde y no antes) y foso de 8 que exige salto + dash.",
+   "Banderas en las almenas: el viento todavía no sopla, solo adorna."
   ],
-  "tiempo_s": 15,
-  "gema": false,
+  "tiempo_s": 12,
   "filas": [
-   "########################",
-   "########################",
-   "................PPP.....",
-   "........................",
-   "........................",
-   "........................",
-   "........................",
-   "........................",
-   "..........^^^^..........",
-   "..........####..........",
-   "......===.####..........",
-   "..........####..........",
-   ".@......^^####^^........",
-   "###PPP##################",
-   "########################",
-   "########################"
+   "################################",
+   "################################",
+   "..............###...............",
+   "..............###...............",
+   "..............###...............",
+   "..............###...............",
+   "..............vvv...............",
+   "................................",
+   ".............................###",
+   ".................####........###",
+   ".@...............####........###",
+   "######....####...####........###",
+   "######....####...####........###",
+   "######^^^^####^^^####^^^^^^^^###"
   ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "01",
+  "metas": {
+   "oro": 3.0,
+   "plata": 8.0
+  },
   "verificada": {
-   "t": 2.88,
-   "teleports": 1,
-   "armaduras": 0
+   "t": 3.24,
+   "teleports": 0,
+   "ruta_tecnica": 1.76
   }
  },
  {
   "id": "02",
-  "nombre": "Suelo Quebradizo",
+  "nombre": "Rampa de Ladrillo Suelto",
   "zona": "A",
-  "zona_nombre": "Base de la Torre",
-  "tipo": "Desmorona",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
   "ancho": 28,
   "alto": 16,
-  "originX": 24,
-  "originTop": 0,
   "entrada": [
    "L",
    13
   ],
   "salida": [
    "R",
-   13
+   5
   ],
-  "habilidad": "Plataformas que se desmoronan (0.50 s): ritmo continuo de saltos sobre pinchos",
+  "habilidad": "Primeras piedras que se desmoronan, con piso seguro abajo",
   "notas": [
-   "Introduce las plataformas de piedra agrietada (D): al pisarlas tiemblan 0.50 s y colapsan.",
-   "GEMA 1 (ruta opcional): salta desde el borde derecho del 2.º puente D y haz dash ↗ para cogerla y caer al 3.º puente D."
+   "Tres escalones de piedra suelta (X): al pisarlos tiemblan 0.5 s y caen; vuelven a los 2.5 s.",
+   "Caer no mata: el piso de la sala ataja. Se aprende a no detenerse sobre la piedra suelta."
   ],
-  "tiempo_s": 20,
-  "gema": true,
+  "tiempo_s": 12,
   "filas": [
    "############################",
    "############################",
-   ".............###............",
-   ".............###............",
-   ".............vvv............",
-   "............................",
-   "..................G.........",
    "............................",
    "............................",
    "............................",
-   "............................",
-   "..............DDD...........",
-   ".C......DDD.........DD......",
-   "######.................#####",
-   "######^^^^^^^^^^^^^^^^^#####",
+   "......................######",
+   "......................######",
+   "...............XXX....######",
+   "......................######",
+   "..........XXX.........######",
+   "......................######",
+   ".....XXX..............######",
+   ".C....................######",
+   "############################",
+   "############################",
    "############################"
   ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "02",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
   "verificada": {
-   "t": 4.14,
+   "t": 4.26,
    "teleports": 0,
-   "armaduras": 0
+   "ruta_tecnica": null
   }
  },
  {
   "id": "03",
-  "nombre": "Primer Tiro",
+  "nombre": "Galería de Runas",
   "zona": "A",
-  "zona_nombre": "Base de la Torre",
-  "tipo": "Ascenso / Portales",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 52,
+  "alto": 24,
+  "entrada": [
+   "L",
+   12
+  ],
+  "salida": [
+   "R",
+   12
+  ],
+  "habilidad": "Runa de Impulso y Senda de Prisa: correr a 16 u/s por la senda y saltar con impulso un foso de 13",
+  "notas": [
+   "Sala sin muerte: caer deja en el fondo y una escalera regresa a la repisa.",
+   "La runa deja al gato a 16 u/s; la senda solo sostiene a quien va a 10 u/s o más y encima no frena (salvo que presiones ←).",
+   "El techo bajo de la galería impide cruzar saltando: solo la senda lleva al pilar (18 tiles).",
+   "Segunda runa en el pilar: el salto con 16 u/s + dash cruza el foso de 13 tiles; el salto + dash normal llega a 11.6."
+  ],
+  "tiempo_s": 12,
+  "filas": [
+   "####################################################",
+   "####################################################",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "..........##################........................",
+   "....................................................",
+   ".C..................................................",
+   "######))))kkkkkkkkkkkkkkkkkk##)))).............#####",
+   "##########..................######.............#####",
+   "############................########...........#####",
+   "############................########...........#####",
+   "##############..............##########.........#####",
+   "##############..............##########.........#####",
+   "################............############.......#####",
+   "################............############.......#####",
+   "##################..........##############.....#####",
+   "##################..........##############.....#####",
+   "####################################################",
+   "####################################################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 5.5,
+   "plata": 9.0
+  },
+  "verificada": {
+   "t": 3.78,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "04",
+  "nombre": "Foso de la Muralla",
+  "zona": "A",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 34,
+  "alto": 14,
+  "entrada": [
+   "L",
+   10
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Cadena de piedras sueltas sobre el foso; después saltos cortos bajo un techo de pinchos",
+  "notas": [
+   "Primera mitad: tres tramos de piedra suelta sobre el vacío; no hay tiempo de pararse.",
+   "Segunda mitad: techo de pinchos a 3.5 tiles del piso: el salto completo mata, hay que soltar el botón.",
+   "GEMA secreta arriba del segundo tramo: salto + dash ↑ para tomarla y caer en el tercer tramo antes de que se desmorone."
+  ],
+  "tiempo_s": 18,
+  "filas": [
+   "##################################",
+   "##################################",
+   ".......................###########",
+   ".......................###########",
+   ".......................###########",
+   "............G..........###########",
+   ".......................vvvvvvvv...",
+   "..................................",
+   "..................................",
+   ".C..........XX......###...........",
+   "#####..XXX......XX..###..XX.XX.###",
+   "#####...............###........###",
+   "#####...............###........###",
+   "#####^^^^^^^^^^^^^^^###^^^^^^^^###"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "03",
+  "metas": {
+   "oro": 8.5,
+   "plata": 14.0
+  },
+  "verificada": {
+   "t": 6.4,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "05",
+  "nombre": "Pasillo del Ventanal",
+  "zona": "A",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 40,
+  "alto": 24,
+  "entrada": [
+   "L",
+   21
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Cruzar 20 tiles con la ráfaga a favor (salto + dash ↗ dentro del viento) y subir en el riel a una salida alta",
+  "notas": [
+   "Por los ventanales rotos entra viento hacia la derecha 1.6 s de cada 2.4 s (las banderas avisan).",
+   "El foso mide 20 tiles y mata: sin la ráfaga no llega ni el salto + dash, ni el hyperdash, ni wavedash + dash.",
+   "Con la ráfaga: salir del borde de la torreta B al empezar el viento y dash ↗ (cualquier momento entre 0.1 y 0.5 s).",
+   "La salida está 12 tiles arriba de la torreta C (el salto + dash más alto llega a 9): hay que subir en el riel.",
+   "Saltar del riel mientras sube suma su impulso: es la ruta rápida."
+  ],
+  "tiempo_s": 20,
+  "filas": [
+   "########################################",
+   "########################################",
+   "........................................",
+   "........................................",
+   "........................................",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   ".....................................###",
+   "......###....................#####...###",
+   "......###....................#####...###",
+   "....#####....................#####...###",
+   ".C..#####....................#####...###",
+   "#########....................#####...###",
+   "#########....................#####...###",
+   "#########^^^^^^^^^^^^^^^^^^^^#####^^^###"
+  ],
+  "entidades": [
+   {
+    "rect": [
+     9,
+     2,
+     28,
+     18
+    ],
+    "dx": 1,
+    "speed": 10.0,
+    "period": 2.4,
+    "duty": 1.6,
+    "offset": 0.0,
+    "type": "wind"
+   },
+   {
+    "pts": [
+     [
+      34,
+      17
+     ],
+     [
+      34,
+      4
+     ]
+    ],
+    "w": 2,
+    "speed": 4.0,
+    "pause": 0.4,
+    "type": "rail"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "04",
+  "metas": {
+   "oro": 13.5,
+   "plata": 25.0
+  },
+  "verificada": {
+   "t": 11.64,
+   "teleports": 0,
+   "ruta_tecnica": 10.2
+  }
+ },
+ {
+  "id": "06",
+  "nombre": "Carrera del Portón",
+  "zona": "A",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 50,
+  "alto": 24,
+  "entrada": [
+   "L",
+   20
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Runa → portal de pared → senda: la velocidad entra por un portal y sale por el otro",
+  "notas": [
+   "Azul en la cara clara del portón, naranja en la atalaya de arriba (la senda deja pasar el rayo).",
+   "Se corre por la runa (16 u/s) hacia el portón: el portal escupe al gato hacia la derecha, arriba, a la misma",
+   "velocidad, justo sobre la senda de prisa. Sosteniendo → la senda no frena y lleva hasta la salida.",
+   "La salida queda 10 tiles sobre el patio: sin portales no hay forma de subir. Al final de la senda, un salto",
+   "corto sobre un foso de 4 (con la velocidad intacta llega sobrado)."
+  ],
+  "tiempo_s": 14,
+  "filas": [
+   "##################################################",
+   "##################################################",
+   "..................................................",
+   "..................................................",
+   "..................................................",
+   "..................................................",
+   "..................................................",
+   "..###.............................................",
+   "..##P.............................................",
+   "..##P.............................................",
+   ".....kkkkkkkkkkkkkkkkkkkkkkkkk....################",
+   "..................................################",
+   ".................#................################",
+   ".................#................################",
+   ".................#................################",
+   ".................#................################",
+   ".................#................################",
+   ".................#................################",
+   ".................P................################",
+   ".C...............P................################",
+   "##########)))))))#................################",
+   "##################................################",
+   "##################................################",
+   "##################^^^^^^^^^^^^^^^^################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 7.5,
+   "plata": 12.0
+  },
+  "verificada": {
+   "t": 5.24,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "07",
+  "nombre": "Patio del Portón",
+  "zona": "A",
+  "tipo": "Híbrido",
+  "ritmo": "respiro",
+  "ancho": 30,
+  "alto": 16,
+  "entrada": [
+   "L",
+   9
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Superficie clara montada en una plataforma en riel, vista a través de las rejas",
+  "notas": [
+   "Las rejas cierran el patio: el gato no pasa, pero el rayo sí.",
+   "Detrás sube y baja una plataforma con superficie clara arriba: cuando va baja se le puede disparar desde el patio.",
+   "Portal azul en el piso claro del patio y naranja en la plataforma: el portal viaja con ella.",
+   "Al pisar el azul sales hacia arriba desde la plataforma; hay que caer a un lado del portal (si no, te regresa al patio) y la plataforma te sube a la salida.",
+   "GEMA en la cornisa del medio, de paso entre la plataforma y la salida."
+  ],
+  "tiempo_s": 20,
+  "filas": [
+   "##############################",
+   "##############################",
+   ".............H................",
+   ".............H................",
+   ".............H................",
+   ".............H...........#####",
+   ".............H.......G...#####",
+   ".............H.......##..#####",
+   ".C...........H...........#####",
+   "######PPP####H...........#####",
+   "##############...........#####",
+   "##############...........#####",
+   "##############...........#####",
+   "##############...........#####",
+   "##############...........#####",
+   "##############^^^^^^^^^^^#####"
+  ],
+  "entidades": [
+   {
+    "pts": [
+     [
+      15,
+      13
+     ],
+     [
+      15,
+      6
+     ]
+    ],
+    "w": 4,
+    "speed": 3.0,
+    "pause": 0.6,
+    "portal": [
+     "up"
+    ],
+    "type": "rail"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "05",
+  "metas": {
+   "oro": 7.0,
+   "plata": 12.0
+  },
+  "verificada": {
+   "t": 5.1,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "08",
+  "nombre": "Cámara del Éter",
+  "zona": "B",
+  "tipo": "Descanso",
+  "ritmo": "presentar",
   "ancho": 24,
+  "alto": 16,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   3
+  ],
+  "habilidad": "Orbe de Éter: recarga el dash en el aire (salto + dash ↑ → orbe → dash ↗)",
+  "notas": [
+   "Sala de respiro: nada mata. El primer orbe flota bajo, para ver que tocarlo devuelve el dash (el gato brilla).",
+   "El bloque de salida mide 10 tiles: el salto + dash ↑ solo sube 9. Atravesar el segundo orbe durante el dash ↑",
+   "devuelve el dash y un dash ↗ deja arriba. Los orbes reaparecen a los 2.5 s."
+  ],
+  "tiempo_s": 15,
+  "filas": [
+   "########################",
+   "########################",
+   "........................",
+   "...............#########",
+   "...............#########",
+   "...............#########",
+   "............o..#########",
+   "...............#########",
+   "...............#########",
+   "...............#########",
+   ".....o.........#########",
+   "...............#########",
+   ".C.............#########",
+   "########################",
+   "########################",
+   "########################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "06",
+  "metas": {
+   "oro": 7.0,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 4.92,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "09",
+  "nombre": "Nido de Burbujas",
+  "zona": "B",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 30,
   "alto": 26,
-  "originX": 52,
-  "originTop": 10,
   "entrada": [
    "L",
    23
   ],
   "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Primer tiro vertical: fling por gravedad en portales de suelo + remate hacia salida superior",
-  "notas": [
-   "Sube por los andamios '=' hasta el mirador (fila 14) con línea de vista limpia hacia ambos portales.",
-   "Déjate caer al portal del pozo (caída de 10 tiles) para emerger en vertical por la repisa izquierda y rematar hacia T:12."
-  ],
-  "tiempo_s": 25,
-  "gema": false,
-  "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##.............W########",
-   "##.............W########",
-   "##.............W########",
-   "##.............W########",
-   "##.............W########",
-   "##......DDD....W########",
-   "##.............W########",
-   "##.............W########",
-   "##.............W########",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##..........====......##",
-   "##.PPPP...............##",
-   "##.####...............##",
-   "##........====........##",
-   "##....................##",
-   "......................##",
-   "......====............##",
-   "......................##",
-   "..C.........^^^.......##",
-   "###############....#####",
-   "###############PPPP#####",
-   "###############PPPP#####"
-  ],
-  "verificada": {
-   "t": 5.6,
-   "teleports": 1,
-   "armaduras": 0
-  }
- },
- {
-  "id": "04",
-  "nombre": "Campanario Bajo",
-  "zona": "A",
-  "zona_nombre": "Base de la Torre",
-  "tipo": "Ascenso / Wall-Jump",
-  "ancho": 24,
-  "alto": 26,
-  "originX": 52,
-  "originTop": 36,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   18
-  ],
-  "habilidad": "Primera transición vertical B→T: chimenea de wall-jump con pinchos alternos y plataformas D",
-  "notas": [
-   "Al entrar desde abajo, el jugador atraviesa la plataforma OneWay '=' en el umbral y aterriza sin caer de vuelta.",
-   "GEMA 2 (ruta opcional): desde la entrada o la zona alta, alcanza el balcón derecho sobre pinchos, coge la gema sobre D y regresa."
-  ],
-  "tiempo_s": 30,
-  "gema": true,
-  "filas": [
-   "#################....###",
-   "#################....###",
-   "##...................W##",
-   "##...................W##",
-   "##...................W##",
-   "##W..===.............W##",
-   "##W........DDD..DD...W##",
-   "##W.....^^^..........W##",
-   "##W.....W##..........W##",
-   "##W.....W##..........W##",
-   "##W....<W##..........W##",
-   "##W....<W##..........W##",
-   "##W.....W##..........W##",
-   "##W.....W##........G.W##",
-   "##W>....W##...........##",
-   "##W>....W##.....DDDD..##",
-   "##W.....W##...........##",
-   "##W.....W##====.......##",
-   "##W.....W##...........##",
-   "##W.....W##...........##",
-   "##W.....W##...........##",
-   "##W...................##",
-   "##....DDD.............##",
-   "##.............^^^^^^^##",
-   "###########.C..#########",
-   "###########====#########"
-  ],
-  "verificada": {
-   "t": 6.44,
-   "teleports": 0,
-   "armaduras": 0
-  }
- },
- {
-  "id": "05",
-  "nombre": "Guardia de Hierro",
-  "zona": "B",
-  "zona_nombre": "Escalera de Piedra",
-  "tipo": "Combate / Armaduras",
-  "ancho": 28,
-  "alto": 16,
-  "originX": 66,
-  "originTop": 52,
-  "entrada": [
-   "B",
-   4
-  ],
-  "salida": [
    "R",
-   13
+   9
   ],
-  "habilidad": "Armadura Animada (A): atravesarla con dash la derrota y recarga el dash en el aire",
+  "habilidad": "Burbuja de Éter: te atrapa, apuntas y sales disparado a 24 u/s (↑ y luego →)",
   "notas": [
-   "Introduce la Armadura Animada: patrulla horizontalmente su cornisa y mata al contacto sin dash.",
-   "Atravesar la 2.ª armadura con dash en el aire recarga el dash al instante para cruzar el resto del foso."
+   "Sala sin muerte. La primera burbuja flota a ras del piso: un salto corto y te atrapa 0.2 s.",
+   "Mientras estás adentro, la dirección que sostengas es la del disparo (8 direcciones); sale a 24 u/s sin gravedad",
+   "durante 0.3 s y conserva la velocidad. ↑ lleva a la segunda burbuja; desde ahí → cruza sobre la cornisa.",
+   "La cornisa está 14 tiles sobre el piso: ni el salto + dash ↑ (9) alcanza. Las burbujas reaparecen en 1 s."
   ],
-  "tiempo_s": 20,
-  "gema": false,
+  "tiempo_s": 10,
   "filas": [
-   "############################",
-   "############################",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##..........................",
-   "##.................A........",
-   "##........A.......###.......",
-   "##.....########.........####",
-   "###.C..########^^^^^^^^^####",
-   "###====#####################"
+   "##############################",
+   "##############################",
+   "##############################",
+   "##############################",
+   "##############################",
+   "##############################",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   "..............################",
+   ".C............################",
+   "##############################",
+   "##############################",
+   "##############################"
   ],
+  "entidades": [
+   {
+    "c": 5,
+    "r": 21,
+    "type": "bubble"
+   },
+   {
+    "c": 5,
+    "r": 7,
+    "type": "bubble"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 5.0,
+   "plata": 8.0
+  },
   "verificada": {
-   "t": 2.02,
+   "t": 3.4,
    "teleports": 0,
-   "armaduras": 2
-  }
- },
- {
-  "id": "06",
-  "nombre": "Galería del Foso",
-  "zona": "B",
-  "zona_nombre": "Escalera de Piedra",
-  "tipo": "Armaduras + Desmorona",
-  "ancho": 32,
-  "alto": 16,
-  "originX": 94,
-  "originTop": 52,
-  "entrada": [
-   "L",
-   13
-  ],
-  "salida": [
-   "R",
-   13
-  ],
-  "habilidad": "Encadenar plataformas D con recarga de dash al derrotar Armaduras en vuelo",
-  "notas": [
-   "Alterna puentes que se desmoronan y caballeros patrullando sobre un foso continuo de pinchos.",
-   "GEMA 3 (ruta opcional): derrota la 1.ª armadura para recargar el dash, salta y haz dash ↗ por la gema cayendo sobre D2."
-  ],
-  "tiempo_s": 25,
-  "gema": true,
-  "filas": [
-   "################################",
-   "################################",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................G...............",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   ".............A....DDD...A.......",
-   ".C.....DDD..####.......###......",
-   "#####......................#####",
-   "#####^^^^^^^^^^^^^^^^^^^^^^#####",
-   "################################"
-  ],
-  "verificada": {
-   "t": 3.5,
-   "teleports": 0,
-   "armaduras": 2
-  }
- },
- {
-  "id": "07",
-  "nombre": "Pozo de Rebote",
-  "zona": "B",
-  "zona_nombre": "Escalera de Piedra",
-  "tipo": "Ascenso / Wall-Bounce",
-  "ancho": 24,
-  "alto": 28,
-  "originX": 126,
-  "originTop": 64,
-  "entrada": [
-   "L",
-   25
-  ],
-  "salida": [
-   "T",
-   12
-  ],
-  "habilidad": "Wall-Bounce en cadena: dash vertical junto a muro W + salto para ganar gran altura",
-  "notas": [
-   "Cada bloque vertical exige un Wall-Bounce (dash ↑ pegado a W + salto) para alcanzar la repisa superior.",
-   "Si inicias el dash en el aire (≥0.05 s), el Wall-Bounce recarga el dash automáticamente."
-  ],
-  "tiempo_s": 30,
-  "gema": false,
-  "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##.............W......##",
-   "##.............W......##",
-   "##.............W......##",
-   "##.............^^^^^^^##",
-   "##.......====..W########",
-   "##.............W########",
-   "##.............W########",
-   "##W............W########",
-   "##W............W########",
-   "##W............W########",
-   "##W.....DDDD...W########",
-   "##W...................##",
-   "##W...................##",
-   "##W...................##",
-   "##W......^^^..........##",
-   "##W......W##..........##",
-   "######...W##..........##",
-   "##.......W##..........##",
-   "##.......W##..........##",
-   ".........W##..........##",
-   ".........W##..........##",
-   ".........W##..........##",
-   "..C........^^^^^^^^^^^##",
-   "########################",
-   "########################",
-   "########################"
-  ],
-  "verificada": {
-   "t": 5.28,
-   "teleports": 0,
-   "armaduras": 0
-  }
- },
- {
-  "id": "08",
-  "nombre": "Escalera Rota",
-  "zona": "B",
-  "zona_nombre": "Escalera de Piedra",
-  "tipo": "Ascenso / Portales + Armadura",
-  "ancho": 24,
-  "alto": 30,
-  "originX": 126,
-  "originTop": 94,
-  "entrada": [
-   "B",
-   12
-  ],
-  "salida": [
-   "T",
-   6
-  ],
-  "habilidad": "Combinación de escalera D, Armadura en el puente y fling vertical de portales hacia T:6",
-  "notas": [
-   "Sube las escaleras que se desmoronan hasta el puente central (fila 17), atraviesa la Armadura y abre portales en la repisa izquierda y el pozo derecho.",
-   "GEMA 4 (ruta opcional): desde la plataforma '=' (fila 9) o el pico del fling, alcanza la gema derecha con dash ↗ y regresa usando la plataforma D."
-  ],
-  "tiempo_s": 35,
-  "gema": true,
-  "filas": [
-   "#####....###############",
-   "#####....###############",
-   "##....................##",
-   "##...................W##",
-   "##...................W##",
-   "##...====............W##",
-   "##.................G.W##",
-   "##...................W##",
-   "##...................W##",
-   "##......====...DDD...W##",
-   "##...................W##",
-   "##...................W##",
-   "##...................W##",
-   "##...................W##",
-   "##....................##",
-   "##....................##",
-   "##...........A........##",
-   "##.........######.....##",
-   "##PPPP................##",
-   "##....................##",
-   "##.....DDD............##",
-   "##....................##",
-   "##....................##",
-   "##DDD.................##",
-   "##....................##",
-   "##....................##",
-   "##.....DDD............##",
-   "##....................##",
-   "##..........C.........##",
-   "###########====##PPPP###"
-  ],
-  "verificada": {
-   "t": 7.3,
-   "teleports": 1,
-   "armaduras": 1
-  }
- },
- {
-  "id": "09",
-  "nombre": "Puente de las Almenas",
-  "zona": "C",
-  "zona_nombre": "Almenas del Viento",
-  "tipo": "Velocidad / Wavedash",
-  "ancho": 36,
-  "alto": 16,
-  "originX": 101,
-  "originTop": 110,
-  "entrada": [
-   "B",
-   31
-  ],
-  "salida": [
-   "L",
-   13
-  ],
-  "habilidad": "Wavedash hacia la izquierda (25 u/s + recarga de dash) sobre un foso almenado",
-  "notas": [
-   "Giro arquitectónico: la torre se cruza hacia la izquierda por un puente exterior expuesto al viento.",
-   "Un Wavedash desde la pista derecha lanza al gato a 25 u/s sobre el abismo con el dash recargado.",
-   "GEMA 5 (ruta opcional): usa el dash recargado tras el Wavedash en diagonal ↖ para recogerla bajo el arco y caer sobre D."
-  ],
-  "tiempo_s": 25,
-  "gema": true,
-  "filas": [
-   "####################################",
-   "####################################",
-   "..............####................##",
-   "..............####................##",
-   "..............####................##",
-   "..............vvvv................##",
-   "..................................##",
-   "..................................##",
-   "................G.................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "..........DDD.....................##",
-   "######.................#######....##",
-   "######^^^^^^^^^^^^^^^^^#######.C..##",
-   "##############################====##"
-  ],
-  "verificada": {
-   "t": 2.52,
-   "teleports": 0,
-   "armaduras": 0
+   "ruta_tecnica": null
   }
  },
  {
   "id": "10",
-  "nombre": "Pasarela del Centinela",
-  "zona": "C",
-  "zona_nombre": "Almenas del Viento",
-  "tipo": "Armaduras + Velocidad",
-  "ancho": 32,
-  "alto": 16,
-  "originX": 69,
-  "originTop": 110,
+  "nombre": "Escalera Rota",
+  "zona": "B",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 24,
+  "alto": 26,
   "entrada": [
-   "R",
-   13
+   "L",
+   23
   ],
   "salida": [
-   "L",
-   13
+   "R",
+   3
   ],
-  "habilidad": "Cadena aérea hacia la izquierda: derrotar dos Armaduras en vuelo alternando plataforma D",
+  "habilidad": "Subir 20 tiles encadenando dash ↑ → orbe → dash ↗ entre escalones que se desmoronan",
   "notas": [
-   "Puente exterior custodiado por dos Armaduras sobre pinchos de hierro.",
-   "Atraviesa la 1.ª armadura con dash ← para recargar, remata a la losa D y repite sobre la 2.ª armadura."
+   "Escalón suelto, orbe, escalón suelto, orbe y descanso firme; de ahí salto + dash ↗ a la cornisa.",
+   "Cada orbe está donde termina el dash anterior: el ritmo es salto, dash, orbe, dash.",
+   "Caer devuelve al fondo (pinchos en el centro): la subida es corta pero no perdona."
   ],
-  "tiempo_s": 25,
-  "gema": false,
+  "tiempo_s": 20,
   "filas": [
-   "################################",
-   "################################",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "................................",
-   "..........A....DDD....A.........",
-   ".........####........####.....C.",
-   "#####......................#####",
-   "#####^^^^^^^^^^^^^^^^^^^^^^#####",
-   "################################"
+   "########################",
+   "########################",
+   "........................",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "..............o..#######",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "...........XXX......####",
+   "....................####",
+   ".......o............####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....................####",
+   "....XXX.............####",
+   ".C.....^^^^^^^^^^^^^####",
+   "########################",
+   "########################",
+   "########################"
   ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "07",
+  "metas": {
+   "oro": 7.5,
+   "plata": 12.0
+  },
   "verificada": {
-   "t": 3.0,
+   "t": 5.28,
    "teleports": 0,
-   "armaduras": 2
+   "ruta_tecnica": null
   }
  },
  {
   "id": "11",
-  "nombre": "Torreón Oeste",
-  "zona": "C",
-  "zona_nombre": "Almenas del Viento",
-  "tipo": "Ascenso / Portales en Cadena",
-  "ancho": 24,
-  "alto": 30,
-  "originX": 45,
-  "originTop": 124,
+  "nombre": "El Montacargas",
+  "zona": "B",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 26,
+  "alto": 26,
   "entrada": [
-   "R",
-   27
+   "L",
+   23
   ],
   "salida": [
-   "T",
-   12
+   "R",
+   5
   ],
-  "habilidad": "Doble fling vertical reutilizando el mismo pozo (recolocar portal naranja más arriba)",
+  "habilidad": "Engrane elevador: saltar justo cuando frena para salir disparado hasta la cornisa",
   "notas": [
-   "Sala de 30 tiles de altura ideal para usar la Vista Táctica (Tab) y planear ambos lanzamientos.",
-   "1.º lanza azul al pozo inferior y naranja a la losa baja derecha (fila 22) para alcanzar el balcón central (fila 13).",
-   "2.º recoloca solo el portal naranja en la losa alta izquierda (fila 14) y vuelve a lanzarte al mismo pozo azul para volar hasta la cima."
+   "El engrane descansa a ras de piso; al pisarlo sale disparado 8 tiles hacia arriba (20 u/s) y frena en seco.",
+   "Saltar mientras sube (o justo al frenar) suma su impulso: el salto llega 11 tiles. Quieto arriba, el salto + dash",
+   "solo sube 9 y no alcanza la cornisa (10 tiles). El engrane regresa despacio para reintentar."
   ],
-  "tiempo_s": 35,
-  "gema": false,
+  "tiempo_s": 12,
   "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##........DDDD........##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##.........######.....##",
-   "##.....PPPP...........##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##.......====.........##",
-   "##................PPPP##",
-   "##......................",
-   "##...........====.......",
-   "##......................",
-   "##...................C..",
-   "##..............########",
-   "##.....^^^^^^^^^########",
-   "###PPPP#################"
+   "##########################",
+   "##########################",
+   "..........................",
+   "..........................",
+   "..........................",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   "...........###############",
+   ".C.........###############",
+   "#######...################",
+   "##########################",
+   "##########################"
   ],
+  "entidades": [
+   {
+    "a": [
+     7,
+     23
+    ],
+    "b": [
+     7,
+     15
+    ],
+    "w": 3,
+    "type": "gear"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "08",
+  "metas": {
+   "oro": 5.0,
+   "plata": 9.0
+  },
   "verificada": {
-   "t": 7.78,
-   "teleports": 2,
-   "armaduras": 0
+   "t": 3.5,
+   "teleports": 0,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "12",
-  "nombre": "Atalaya del Viento",
-  "zona": "C",
-  "zona_nombre": "Almenas del Viento",
-  "tipo": "Ascenso / Wall-Bounce + Armadura",
-  "ancho": 24,
-  "alto": 28,
-  "originX": 45,
-  "originTop": 152,
+  "nombre": "Sala de Pesas",
+  "zona": "B",
+  "tipo": "Puzle",
+  "ritmo": "respiro",
+  "ancho": 26,
+  "alto": 22,
   "entrada": [
-   "B",
-   12
+   "L",
+   19
   ],
   "salida": [
-   "T",
-   18
+   "R",
+   5
   ],
-  "habilidad": "Wall-Bounce + derrota de Armadura en altura + plataforma D hacia la cima del torreón",
+  "habilidad": "Contrapeso: decidir hasta dónde bajar una plataforma para que la otra quede a la altura justa",
   "notas": [
-   "Rebota en el muro W derecho para subir al balcón central, derrota a la Armadura con dash y encadena un 2.º Wall-Bounce.",
-   "GEMA 6 (ruta opcional): tras derrotar la Armadura (dash recargado), salta al nicho izquierdo D, coge la gema con dash ↑ y vuelve por el muro W."
+   "Dos plataformas colgadas de la misma cadena: la que pisas baja (4 u/s) y la otra sube. Se quedan donde las dejas.",
+   "Al entrar, la izquierda está arriba y la derecha abajo. Se trepa el muro de enredadera y se salta a la izquierda (GEMA encima).",
+   "Bajarla toda deja la derecha demasiado alta; hay que saltar a medio camino para dejarla a media altura.",
+   "Desde el piso, el resorte + dash ↗ llega a la plataforma derecha, y de ella un salto + dash a la salida.",
+   "Si se baja de más: R reinicia la sala y las pesas vuelven a su lugar."
   ],
   "tiempo_s": 30,
-  "gema": true,
   "filas": [
-   "#################....###",
-   "#################....###",
-   "##...................W##",
-   "##...................W##",
-   "##...................W##",
-   "##............===....W##",
-   "##W..................W##",
-   "##W..................W##",
-   "##W..................W##",
-   "##W.G................W##",
-   "##W..................W##",
-   "##W...............DDDW##",
-   "##WDDD................##",
-   "##W.......A...........##",
-   "##W.....#########.....##",
-   "##W..................W##",
-   "##...................W##",
-   "##...................W##",
-   "##...................W##",
-   "##.....^^............W##",
-   "##.....#W............W##",
-   "##.....#W............W##",
-   "##.....#W......DDDD..W##",
-   "##.....#W.............##",
-   "##.....#W.............##",
-   "##.....#W.............##",
-   "##..........C.........##",
-   "###########====#########"
+   "##########################",
+   "##########################",
+   "..........................",
+   ".....G....................",
+   "..........................",
+   "......................####",
+   "......................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   "...W..................####",
+   ".C.W..........Y.......####",
+   "##########################",
+   "##########################",
+   "##########################"
   ],
+  "entidades": [
+   {
+    "a": [
+     4,
+     6,
+     3
+    ],
+    "b": [
+     18,
+     16,
+     3
+    ],
+    "travel": 12,
+    "type": "counter"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "09",
+  "metas": {
+   "oro": 12.5,
+   "plata": 20.0
+  },
   "verificada": {
-   "t": 5.16,
+   "t": 9.38,
    "teleports": 0,
-   "armaduras": 1
+   "ruta_tecnica": null
   }
  },
  {
   "id": "13",
-  "nombre": "Puente Arcano",
-  "zona": "D",
-  "zona_nombre": "Aguja Arcana",
-  "tipo": "Portales / Fling Horizontal",
-  "ancho": 34,
-  "alto": 18,
-  "originX": 59,
-  "originTop": 170,
+  "nombre": "Pozo de Aplastadores",
+  "zona": "B",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 26,
+  "alto": 26,
   "entrada": [
-   "B",
-   4
+   "L",
+   23
   ],
   "salida": [
    "R",
-   15
+   5
   ],
-  "habilidad": "Fling horizontal de gran velocidad (caída vertical → disparo horizontal a 24 u/s)",
+  "habilidad": "Chimenea con muros de enredadera; dash bajo un aplastador y subirse a otro como elevador",
   "notas": [
-   "Sube por los andamios '=', coloca naranja en el muro izquierdo alto (col 2) y azul en el pozo inferior (fila 17).",
-   "Al caer al pozo azul emerges horizontalmente desde el muro izquierdo a 24 u/s, aterrizando en la piedra D antes de rematar a la salida."
+   "Chimenea de 4 tiles entre dos muros W hasta el pasillo de arriba (checkpoint a media sala).",
+   "En el pasillo, el primer aplastador cae en cuanto pasas por debajo: corriendo no da tiempo, con dash sí.",
+   "El segundo aplastador es el elevador: se le hace caer, se espera a que toque el piso, se sube encima",
+   "y al regresar a su lugar deja al gato en la salida."
   ],
   "tiempo_s": 25,
-  "gema": false,
   "filas": [
-   "##################################",
-   "##################################",
-   "##................................",
-   "##P...............................",
-   "##P...............................",
-   "##P...............................",
-   "##P...............................",
-   "##................................",
-   "##....====........................",
-   "##................................",
-   "##................................",
-   "##.===............................",
-   "##................................",
-   "##...............DDDD.............",
-   "##....===.........................",
-   "##.........................#######",
-   "##..C.........^^^^^^^^^^^^^#######",
-   "###====###PPPP####################"
+   "##########################",
+   "##########################",
+   "####################......",
+   "####################......",
+   "####################......",
+   "###########............###",
+   "###########............###",
+   "###########............###",
+   "###########............###",
+   "###########............###",
+   ".......................###",
+   "............C..........###",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".....W....W###############",
+   ".C.........###############",
+   "##########################",
+   "##########################",
+   "##########################"
   ],
+  "entidades": [
+   {
+    "c": 14,
+    "r": 7,
+    "w": 3,
+    "h": 2,
+    "type": "crusher"
+   },
+   {
+    "c": 20,
+    "r": 5,
+    "w": 3,
+    "h": 2,
+    "type": "crusher"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "10",
+  "metas": {
+   "oro": 10.5,
+   "plata": 17.0
+  },
   "verificada": {
-   "t": 4.8,
-   "teleports": 1,
-   "armaduras": 0
+   "t": 7.94,
+   "teleports": 0,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "14",
-  "nombre": "Corredor del Relámpago",
-  "zona": "D",
-  "zona_nombre": "Aguja Arcana",
-  "tipo": "Wavedash + Armaduras",
-  "ancho": 36,
-  "alto": 16,
-  "originX": 93,
-  "originTop": 168,
+  "nombre": "Rellano",
+  "zona": "B",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 30,
+  "alto": 22,
   "entrada": [
    "L",
-   13
+   8
   ],
   "salida": [
    "R",
-   13
+   3
   ],
-  "habilidad": "Wavedash derecho + cadena de Armaduras + plataforma D a máxima velocidad",
+  "habilidad": "Portal vertical: caer al pozo y salir por la cima del pilar a toda velocidad; orbe y engrane para rematar",
   "notas": [
-   "Ejecuta un Wavedash en la pista inicial para volar directamente hacia la 1.ª Armadura con el dash listo.",
-   "GEMA 7 (ruta opcional): derrota la 1.ª Armadura, usa el dash recargado en diagonal ↗ para coger la gema sobre D antes de encadenar la 2.ª Armadura."
+   "Naranja en la cima clara del pilar desde la repisa; el piso claro del pozo no se ve desde arriba: se salta al pozo y se dispara el azul en plena caída.",
+   "Desde la repisa alta el gato cae 12 tiles y llega al portal a 24 u/s: sale por el pilar con la misma velocidad",
+   "y sube casi 10 tiles hasta el rellano. Sin el portal, el pilar y el rellano quedan fuera de alcance.",
+   "El engrane del rellano sube hasta la salida (ya sin prisa: aquí solo es elevador).",
+   "GEMA en el aire, sobre el pozo: al salir disparado hay que irse a la izquierda para tomarla; el regreso",
+   "al rellano ya no alcanza sin el dash ↗. El orbe sobre el hueco devuelve el dash a quien ya lo gastó."
   ],
   "tiempo_s": 25,
-  "gema": true,
   "filas": [
-   "####################################",
-   "####################################",
-   "....................................",
-   "....................................",
-   "....................................",
-   ".....................G..............",
-   "....................................",
-   "....................................",
-   "....................................",
-   "....................................",
-   "....................................",
-   "...............A....DDD...A.........",
-   ".C............####.......####.......",
-   "########......................######",
-   "########^^^^^^^^^^^^^^^^^^^^^^######",
-   "####################################"
+   "##############################",
+   "##############################",
+   "..............................",
+   ".............G.............###",
+   "...........................###",
+   ".................o.........###",
+   "...........................###",
+   ".C................######...###",
+   "#####.............######...###",
+   "#####......................###",
+   "#####......................###",
+   "#####......................###",
+   "#####.........PP...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "#####.........##...........###",
+   "######PPPP######...........###",
+   "################^^^^^^^^^^^###"
   ],
+  "entidades": [
+   {
+    "a": [
+     24,
+     7
+    ],
+    "b": [
+     24,
+     3
+    ],
+    "w": 3,
+    "type": "gear"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "11",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
   "verificada": {
-   "t": 3.12,
-   "teleports": 0,
-   "armaduras": 2
+   "t": 4.04,
+   "teleports": 1,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "15",
-  "nombre": "Chimenea de Portales",
-  "zona": "D",
-  "zona_nombre": "Aguja Arcana",
-  "tipo": "Ascenso / Doble Fling",
-  "ancho": 24,
-  "alto": 32,
-  "originX": 129,
-  "originTop": 184,
+  "nombre": "Tiro de Burbujas",
+  "zona": "B",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 40,
+  "alto": 24,
   "entrada": [
    "L",
-   29
+   16
   ],
   "salida": [
-   "T",
-   12
+   "R",
+   5
   ],
-  "habilidad": "Chimenea de 32 tiles (Vista Táctica Tab): dos flings verticales encadenados al techo",
+  "habilidad": "Cadena sin piso: burbuja → portal → orbe → burbuja",
   "notas": [
-   "La chimenea más alta de la Aguja Arcana: usa la Vista Táctica (Tab) para ubicar las dos losas de lanzamiento.",
-   "Sube al mirador, abre azul en el pozo derecho y naranja en la losa baja (fila 24), llega a la terraza central y repite subiendo naranja a la fila 15."
+   "Desde la repisa se ve todo: azul en la cara clara del muro y naranja en la cima del pilar, entre las rejas.",
+   "La primera burbuja dispara → a 24 u/s directo al portal azul: el gato sale por el pilar hacia arriba a la misma",
+   "velocidad. En lo alto, dash → por el orbe (recarga) y otro dash → a la segunda burbuja, que lanza ↗ a la salida.",
+   "El muro llega del techo a las rejas: la única puerta es el portal. Nada de esto toca el piso."
   ],
-  "tiempo_s": 35,
-  "gema": false,
+  "tiempo_s": 16,
   "filas": [
-   "###########....#########",
-   "###########....#########",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##........DDDD........##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##.........######.....##",
-   "##.....PPPP...........##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##....................##",
-   "##........====........##",
-   "##PPPP................##",
-   "......................##",
-   "......====............##",
-   "......................##",
-   "..C.........^^^.......##",
-   "###############.......##",
-   "###############.......##",
-   "################PPPP####"
+   "########################################",
+   "########################################",
+   "....................#...................",
+   "....................#...................",
+   "....................#...................",
+   "....................#................###",
+   "....................#................###",
+   "....................#.........o......###",
+   "....................#................###",
+   "....................#................###",
+   "....................#................###",
+   "....................#................###",
+   "....................P................###",
+   "....................P................###",
+   "....................P................###",
+   ".C..................P................###",
+   "######..............H................###",
+   "######..............H................###",
+   "######..............H.....PPP........###",
+   "######..............H.....###........###",
+   "######..............H.....###........###",
+   "######..............H.....###........###",
+   "######..............H.....###........###",
+   "######^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^###"
   ],
+  "entidades": [
+   {
+    "c": 12,
+    "r": 14,
+    "type": "bubble"
+   },
+   {
+    "c": 34,
+    "r": 7,
+    "type": "bubble"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 5.5,
+   "plata": 9.0
+  },
   "verificada": {
-   "t": 7.56,
-   "teleports": 2,
-   "armaduras": 0
+   "t": 3.88,
+   "teleports": 1,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "16",
-  "nombre": "Cámara de los Caballeros",
-  "zona": "D",
-  "zona_nombre": "Aguja Arcana",
-  "tipo": "Ascenso / Armaduras + Wall-Bounce",
-  "ancho": 26,
-  "alto": 28,
-  "originX": 129,
-  "originTop": 212,
+  "nombre": "Salón de Escarcha",
+  "zona": "C",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 58,
+  "alto": 20,
   "entrada": [
-   "B",
-   12
+   "L",
+   8
   ],
   "salida": [
-   "T",
-   13
+   "R",
+   8
   ],
-  "habilidad": "Tres niveles verticales custodiados por Armaduras, enlazados por plataformas D y Wall-Bounce",
+  "habilidad": "Escuela del hyperdash: dash → en el piso + salto = 25 u/s; en la escarcha esa velocidad no se pierde",
   "notas": [
-   "Derrota la Armadura de cada planta para recargar el dash y subir por el muro W opuesto mediante Wall-Bounce.",
-   "GEMA 8 (ruta opcional): tras derrotar la 2.ª Armadura en la planta media, baja al nicho izquierdo D (fila 17), recoge la gema y sube por el muro W izquierdo."
+   "Sala sin muerte: el fondo está 10 tiles abajo y una escalera regresa. Aviso en pantalla la primera vez:",
+   "«DASH → EN EL PISO Y SALTA: HYPERDASH».",
+   "Foso 1 (15 tiles): el salto + dash normal llega a 11.6; el hyperdash (dash → pegado al piso y salto al instante)",
+   "sale a 25 u/s y cruza. Foso 2 (14 tiles): la escarcha del descanso conserva los 25 u/s mientras sostengas →,",
+   "y un salto normal con esa velocidad cruza. Frenar o soltar la dirección en la escarcha y ya no alcanza."
   ],
-  "tiempo_s": 35,
-  "gema": true,
+  "tiempo_s": 14,
   "filas": [
-   "############....##########",
-   "############....##########",
-   "##......................##",
-   "##......................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.......=======.......##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W..DDD................##",
-   "##W....................W##",
-   "##W.G........A.........W##",
-   "##W.......##########...W##",
-   "##W....................W##",
-   "##..DDD................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##.................DDD.W##",
-   "##.....................W##",
-   "##.......A..............##",
-   "##....##########........##",
-   "##......................##",
-   "##..........C...........##",
-   "###########====###########"
+   "##########################################################",
+   "##########################################################",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   ".C........................................................",
+   "###iiiiiiiiii...............iiiiiiii..............########",
+   "#############...............########..............########",
+   "###############.............########..............########",
+   "###############.............########..............########",
+   "#################...........##########............########",
+   "#################...........##########............########",
+   "###################.........############..........########",
+   "###################.........############..........########",
+   "#####################.......##############........########",
+   "#####################.......##############........########",
+   "##########################################################",
+   "##########################################################"
   ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 5.5,
+   "plata": 10.0
+  },
   "verificada": {
-   "t": 6.3,
+   "t": 4.0,
    "teleports": 0,
-   "armaduras": 2
+   "ruta_tecnica": null
   }
  },
  {
   "id": "17",
-  "nombre": "Espiral de Piedra",
-  "zona": "E",
-  "zona_nombre": "La Cima",
-  "tipo": "Ascenso / Mixto",
-  "ancho": 26,
-  "alto": 30,
-  "originX": 129,
-  "originTop": 242,
+  "nombre": "Galería de la Guardia",
+  "zona": "C",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 34,
+  "alto": 14,
   "entrada": [
-   "B",
-   13
+   "L",
+   11
   ],
   "salida": [
-   "T",
-   13
+   "R",
+   11
   ],
-  "habilidad": "Ascenso espiral mixto: Wall-Bounce + Armadura + fling vertical de portales + plataformas D",
+  "habilidad": "La Armadura: se salta por encima con techo alto; en el pasillo bajo solo queda derribarla por la espalda",
   "notas": [
-   "Combina todas las mecánicas verticales en una sola espiral: Wall-Bounce derecho, derrota de Armadura y fling desde el pozo.",
-   "GEMA 9 (ruta opcional): desde la plataforma '=' superior, salta a la cornisa D derecha, recoge la gema y regresa con Wall-Bounce en el muro W."
+   "Primera armadura en un salón de techo alto: tocarla de frente o por arriba mata, pero se puede saltar por encima.",
+   "Aviso de primer encuentro: DASH POR LA ESPALDA: LA DERRIBAS Y RECUPERAS EL DASH.",
+   "La segunda patrulla un pasillo de 2 tiles de alto: no se puede saltar. Se espera a que dé la vuelta,",
+   "se la sigue y se le hace dash por la espalda antes de que llegue al final y gire (0.4 s de aviso)."
   ],
-  "tiempo_s": 40,
-  "gema": true,
+  "tiempo_s": 18,
   "filas": [
-   "############....##########",
-   "############....##########",
-   "##......................##",
-   "##......................##",
-   "##.....................W##",
-   "##.....................W##",
-   "##..........====.......W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##..................G..W##",
-   "##......DDDD...........W##",
-   "##.....................W##",
-   "##.................DDD.W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##........A............W##",
-   "##.......#########.....W##",
-   "##.PPPP................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##.....................W##",
-   "##...............DDD...W##",
-   "##.....................W##",
-   "##...........C..........##",
-   "############====####PPP###"
+   "##################################",
+   "##################################",
+   "..............##############......",
+   "..............##############......",
+   "..............##############......",
+   "..............##############......",
+   "..............##############......",
+   "..............##############......",
+   "..............##############......",
+   "..................................",
+   ".C................................",
+   "##################################",
+   "##################################",
+   "##################################"
   ],
+  "entidades": [
+   {
+    "xmin": 5,
+    "xmax": 11,
+    "start": 8,
+    "r": 11,
+    "type": "armor"
+   },
+   {
+    "xmin": 15,
+    "xmax": 26,
+    "start": 17,
+    "r": 11,
+    "type": "armor"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "12",
+  "metas": {
+   "oro": 5.0,
+   "plata": 9.0
+  },
   "verificada": {
-   "t": 8.44,
-   "teleports": 1,
-   "armaduras": 1
+   "t": 3.56,
+   "teleports": 0,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "18",
-  "nombre": "Puente de las Nubes",
-  "zona": "E",
-  "zona_nombre": "La Cima",
-  "tipo": "Clímax Horizontal",
-  "ancho": 36,
-  "alto": 18,
-  "originX": 111,
-  "originTop": 260,
+  "nombre": "Corredor de Péndulos",
+  "zona": "C",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 44,
+  "alto": 14,
   "entrada": [
-   "B",
-   31
+   "L",
+   11
   ],
   "salida": [
-   "L",
-   15
+   "R",
+   11
   ],
-  "habilidad": "Clímax horizontal: Wavedash izquierdo → dash contra Armadura → portal sobre el portón nublado",
+  "habilidad": "Sala larga al compás de la campana: péndulos y pinchos retráctiles",
   "notas": [
-   "Puente aéreo entre las nubes que une la Aguja Arcana con la corona central de la Torre.",
-   "Wavedash desde la pista derecha, atraviesa a la Armadura en vuelo para aterrizar en la losa portal y teletranspórtate sobre el portón final."
+   "Un péndulo solo para leer su vaivén (2.4 s ida y vuelta, dos campanadas); se pasa justo detrás de la hoja.",
+   "Bajo un techo de 2 tiles, dos tiras de 4 pinchos retráctiles alternados: la primera se esconde en el",
+   "contragolpe y la segunda en el golpe. Se cruza la primera, se espera en el tile del medio y se cruza la segunda.",
+   "Checkpoint a mitad de sala. Al final, dos péndulos a contratiempo separados por 8 tiles: entre ellos se espera medio vaivén."
   ],
-  "tiempo_s": 30,
-  "gema": false,
+  "tiempo_s": 25,
   "filas": [
-   "####################################",
-   "####################################",
-   "..PPP.............................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "..................................##",
-   "......^^^.........................##",
-   "......###.........................##",
-   "......###.........................##",
-   "......###.PPPP...A................##",
-   "......###.####..####..............##",
-   "#########...............######....##",
-   "#########^^^^^^^^^^^^^^^######.C..##",
-   "##############################====##"
+   "############################################",
+   "############################################",
+   "...............#############................",
+   "...............#############................",
+   "...............#############................",
+   "...............#############................",
+   "...............#############................",
+   "...............#############................",
+   "...............#############................",
+   "............................................",
+   ".C..............rrrr.tttt...C...............",
+   "############################################",
+   "############################################",
+   "############################################"
   ],
+  "entidades": [
+   {
+    "c": 7,
+    "r": 2,
+    "L": 7.5,
+    "amp": 60,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "pendulum"
+   },
+   {
+    "c": 31,
+    "r": 2,
+    "L": 7.5,
+    "amp": 60,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "pendulum"
+   },
+   {
+    "c": 39,
+    "r": 2,
+    "L": 7.5,
+    "amp": 60,
+    "period": 2.4,
+    "offset": 1.2,
+    "type": "pendulum"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "13",
+  "metas": {
+   "oro": 12.5,
+   "plata": 20.0
+  },
   "verificada": {
-   "t": 3.64,
-   "teleports": 1,
-   "armaduras": 1
+   "t": 9.42,
+   "teleports": 0,
+   "ruta_tecnica": null
   }
  },
  {
   "id": "19",
-  "nombre": "Último Ascenso",
-  "zona": "E",
-  "zona_nombre": "La Cima",
-  "tipo": "Clímax Vertical",
-  "ancho": 26,
-  "alto": 34,
-  "originX": 85,
-  "originTop": 276,
+  "nombre": "Armería",
+  "zona": "C",
+  "tipo": "Puzle",
+  "ritmo": "respiro",
+  "ancho": 28,
+  "alto": 16,
   "entrada": [
-   "R",
-   31
+   "L",
+   7
   ],
   "salida": [
-   "T",
+   "R",
    13
   ],
-  "habilidad": "Prueba final de 34 tiles (Vista Táctica Tab): D + Wall-Bounce + Armadura + gran fling vertical + Wall-Bounce",
+  "habilidad": "Ver a través de la rejilla, abrir un portal en la cámara sellada y derribar a la armadura de guardia por la espalda",
   "notas": [
-   "La sala más alta de Purr-tales (34 tiles): reúne cada mecánica aprendida en el ascenso a la Torre.",
-   "Fase 1: escala por D y Wall-Bounce izquierdo al balcón central. Fase 2: derrota a la Armadura y ejecuta un fling de 12 tiles desde el pozo azul.",
-   "GEMA 10 (ruta opcional): desde el balcón superior (fila 12), haz salto + dash ↖ a la cornisa D izquierda, coge la 10.ª gema y regresa con el dash/muro W."
+   "La salida está en el pasillo de abajo, sellado: solo se entra por portal.",
+   "Parado sobre la rejilla se ve el piso claro de la cámara: naranja ahí, azul en el piso claro de la armería.",
+   "Al pisar el azul el gato sale en la cámara; hay que caer a un lado del portal (si no, regresa).",
+   "La armadura de guardia mira hacia la salida y tapa el pasillo de 2 tiles: dash por la espalda y listo.",
+   "GEMA en la esquina alta de la cámara; para volver hay que saltar por encima del portal (pisarlo regresa a la armería)."
   ],
-  "tiempo_s": 45,
-  "gema": true,
+  "tiempo_s": 20,
   "filas": [
-   "############....##########",
-   "############....##########",
-   "##.....................W##",
-   "##.....................W##",
-   "##W....................W##",
-   "##W.........====.......W##",
-   "##W....................W##",
-   "##W..G.................W##",
-   "##W....................W##",
-   "##W................DDD.W##",
-   "##W.DDD................W##",
-   "##W....................W##",
-   "##W........######.......##",
-   "##......................##",
-   "##......................##",
-   "##......................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W..........A..........##",
-   "##W......#########......##",
-   "##W................PPPP.##",
-   "##W.....................##",
-   "##W.....................##",
-   "##W.....DDD.............##",
-   "##W.....................##",
-   "##........................",
-   "##............DDD.........",
-   "##........................",
-   "##.....................C..",
-   "##.................#######",
-   "##.....^^^^^^^^^^^^#######",
-   "###PPPP###################"
+   "############################",
+   "############################",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   ".C..........................",
+   "###HHH####PPP###############",
+   "###HHH######################",
+   "###HHH######################",
+   "#G......####################",
+   "#...........................",
+   "#...........................",
+   "###PPP######################",
+   "############################",
+   "############################"
   ],
+  "entidades": [
+   {
+    "xmin": 12,
+    "xmax": 12,
+    "r": 13,
+    "face": 1,
+    "type": "armor"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "14",
+  "metas": {
+   "oro": 7.5,
+   "plata": 13.0
+  },
   "verificada": {
-   "t": 10.86,
+   "t": 5.6,
    "teleports": 1,
-   "armaduras": 1
+   "ruta_tecnica": null
   }
  },
  {
   "id": "20",
-  "nombre": "La Cima de la Torre",
-  "zona": "E",
-  "zona_nombre": "La Cima",
-  "tipo": "Meta",
-  "ancho": 26,
-  "alto": 18,
-  "originX": 85,
-  "originTop": 294,
+  "nombre": "Sala de Ballestas",
+  "zona": "C",
+  "tipo": "Híbrido",
+  "ritmo": "presentar",
+  "ancho": 24,
+  "alto": 22,
   "entrada": [
-   "B",
+   "L",
+   19
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Los virotes se clavan en los tablones y quedan 2 s como escalones; subir esquivando los que vienen",
+  "notas": [
+   "Cuatro ballestas a 3 tiles de distancia disparan en escalera (cada una 0.6 s después de la de abajo).",
+   "Cada virote cruza la sala en 1.1 s, se clava en los tablones y sirve de escalón de un solo sentido 2 s.",
+   "Se sube de escalón en escalón: esperar a que el de arriba se clave antes de saltar, porque el que vuela mata.",
+   "La cuerda de cada ballesta se tensa 0.4 s antes del disparo."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "########################",
+   "########################",
+   "###.....................",
+   "###.....................",
+   "###.....................",
+   "###................#####",
+   "##}................DDDDD",
+   "###................DDDDD",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "###................DDDDD",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "###................DDDDD",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "...................DDDDD",
+   "...................DDDDD",
+   ".C............#####DDDDD",
+   "########################",
+   "########################",
+   "########################"
+  ],
+  "entidades": [
+   {
+    "c": 2,
+    "r": 15,
+    "dir": 1,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "crossbow"
+   },
+   {
+    "c": 2,
+    "r": 12,
+    "dir": 1,
+    "period": 2.4,
+    "offset": -0.6,
+    "type": "crossbow"
+   },
+   {
+    "c": 2,
+    "r": 9,
+    "dir": 1,
+    "period": 2.4,
+    "offset": -1.2,
+    "type": "crossbow"
+   },
+   {
+    "c": 2,
+    "r": 6,
+    "dir": 1,
+    "period": 2.4,
+    "offset": -1.8,
+    "type": "crossbow"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "15",
+  "metas": {
+   "oro": 9.0,
+   "plata": 15.0
+  },
+  "verificada": {
+   "t": 6.6,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "21",
+  "nombre": "Molino de Sierras",
+  "zona": "C",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 36,
+  "alto": 16,
+  "entrada": [
+   "L",
+   10
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Doble timing: subirse a plataformas en riel y saltar las sierras que cruzan su camino",
+  "notas": [
+   "Tres plataformas en riel van y vienen sobre los pinchos, a contratiempo: cuando una llega a su extremo,",
+   "la siguiente llega al suyo y queda un hueco de 3 tiles. En cada hueco sube y baja una sierra.",
+   "Doble timing: saltar cuando las plataformas se juntan Y la sierra está lejos de la franja del salto.",
+   "Las sierras giran siempre y sacan chispas del riel: se ven venir."
+  ],
+  "tiempo_s": 25,
+  "filas": [
+   "####################################",
+   "####################################",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   "....................................",
+   ".C..................................",
+   "####..............................##",
+   "####..............................##",
+   "####..............................##",
+   "####..............................##",
+   "####..............................##",
+   "####^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^##"
+  ],
+  "entidades": [
+   {
+    "pts": [
+     [
+      4,
+      10
+     ],
+     [
+      9,
+      10
+     ]
+    ],
+    "w": 3,
+    "speed": 3.0,
+    "pause": 0.4,
+    "offset": 0.0,
+    "type": "rail"
+   },
+   {
+    "pts": [
+     [
+      15,
+      10
+     ],
+     [
+      20,
+      10
+     ]
+    ],
+    "w": 3,
+    "speed": 3.0,
+    "pause": 0.4,
+    "offset": 2.066666666666667,
+    "type": "rail"
+   },
+   {
+    "pts": [
+     [
+      25,
+      10
+     ],
+     [
+      30,
+      10
+     ]
+    ],
+    "w": 3,
+    "speed": 3.0,
+    "pause": 0.4,
+    "offset": 0.0,
+    "type": "rail"
+   },
+   {
+    "pts": [
+     [
+      13,
+      4
+     ],
+     [
+      13,
+      13
+     ]
+    ],
+    "speed": 4.821428571428571,
+    "pause": 0.2,
+    "offset": 0.0,
+    "type": "saw"
+   },
+   {
+    "pts": [
+     [
+      24,
+      4
+     ],
+     [
+      24,
+      13
+     ]
+    ],
+    "speed": 4.821428571428571,
+    "pause": 0.2,
+    "offset": 2.0,
+    "type": "saw"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "16",
+  "metas": {
+   "oro": 15.0,
+   "plata": 24.0
+  },
+  "verificada": {
+   "t": 11.38,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "22",
+  "nombre": "Pasarela del Centinela",
+  "zona": "C",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 60,
+  "alto": 18,
+  "entrada": [
+   "L",
+   10
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Cadena de dashes por la espalda de cuatro centinelas, llave de bronce y hyperdash sobre la escarcha",
+  "notas": [
+   "La pasarela tiene techo de pinchos a 2 tiles: no se salta. Los cuatro centinelas miran hacia la salida, así que",
+   "el gato llega por su espalda: cada dash que atraviesa a uno lo derriba y devuelve el dash. Cuatro dashes seguidos",
+   "sin tocar el piso: los centinelas están a 3 tiles y cada dash mide 3.5 (idea de la propuesta de 20 salas).",
+   "En el rellano flota la Llave de Bronce: se pega al gato. La cerradura de la salida se abre al llegar con ella.",
+   "El último foso mide 14 tiles: hyperdash desde la escarcha (salto + dash normal llega a 11.6)."
+  ],
+  "tiempo_s": 16,
+  "filas": [
+   "############################################################",
+   "############################################################",
+   "........###############.............................K.......",
+   "........###############.............................K.......",
+   "........###############.............................K.......",
+   "........###############.............................K.......",
+   "........###############.............................K.......",
+   "........vvvvvvvvvvvvvvv.............................K.......",
+   "....................................................K.......",
+   ".C..................................................K.......",
+   "########...................C....................############",
+   "########..#..#..#..#...###iiiiiiii..............############",
+   "########..#..#..#..#...###########..............############",
+   "########..#..#..#..#...###########..............############",
+   "########..#..#..#..#...###########..............############",
+   "########..#..#..#..#...###########..............############",
+   "########..#..#..#..#...###########..............############",
+   "########^^^^^^^^^^^^^^^###########^^^^^^^^^^^^^^############"
+  ],
+  "entidades": [
+   {
+    "xmin": 10,
+    "xmax": 10,
+    "r": 11,
+    "face": 1,
+    "type": "armor"
+   },
+   {
+    "xmin": 13,
+    "xmax": 13,
+    "r": 11,
+    "face": 1,
+    "type": "armor"
+   },
+   {
+    "xmin": 16,
+    "xmax": 16,
+    "r": 11,
+    "face": 1,
+    "type": "armor"
+   },
+   {
+    "xmin": 19,
+    "xmax": 19,
+    "r": 11,
+    "face": 1,
+    "type": "armor"
+   },
+   {
+    "c": 29,
+    "r": 10,
+    "type": "key"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 6.5,
+   "plata": 10.0
+  },
+  "verificada": {
+   "t": 4.42,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "23",
+  "nombre": "Salón del Brasero",
+  "zona": "C",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 34,
+  "alto": 18,
+  "entrada": [
+   "L",
+   15
+  ],
+  "salida": [
+   "R",
+   4
+  ],
+  "habilidad": "Flamas al compás, armadura en el salón y dash redirigido por portal hacia arriba",
+  "notas": [
+   "Tres braseros escupen flamas de 4 tiles: el del medio a contratiempo. Se cruza de hueco en hueco con la campana.",
+   "Checkpoint. En el salón patrulla una armadura (se salta o se derriba por la espalda).",
+   "GEMA sobre la armadura: salto + dash ↑ en el momento justo, y caer por detrás de ella.",
+   "La salida está 11 tiles arriba. Parado entre el piso claro y el bloque: naranja en la cara clara del bloque,",
+   "azul en el piso claro a sus espaldas. Dash → hacia la cara: el portal lo convierte en un dash ↑ a 22 u/s",
+   "y devuelve el dash para rematar ↗ hasta la cima. (Si se dispara antes de cruzar el piso claro, se cae en él.)"
+  ],
+  "tiempo_s": 28,
+  "filas": [
+   "##################################",
+   "##################################",
+   "..................................",
+   "..................................",
+   "..............................####",
+   "..............................####",
+   "..............................####",
+   "..............................####",
+   "...................G..........####",
+   "..............................####",
+   "..............................####",
+   "..............................####",
+   "..............................####",
+   "..............................P###",
+   ".C...........C................P###",
+   "##########################PP######",
+   "##################################",
+   "##################################"
+  ],
+  "entidades": [
+   {
+    "c": 4,
+    "r": 15,
+    "dir": "up",
+    "len": 4,
+    "offset": 0.0,
+    "type": "flame"
+   },
+   {
+    "c": 7,
+    "r": 15,
+    "dir": "up",
+    "len": 4,
+    "offset": 1.2,
+    "type": "flame"
+   },
+   {
+    "c": 10,
+    "r": 15,
+    "dir": "up",
+    "len": 4,
+    "offset": 0.0,
+    "type": "flame"
+   },
+   {
+    "xmin": 15,
+    "xmax": 23,
+    "start": 19,
+    "r": 15,
+    "type": "armor"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "17",
+  "metas": {
+   "oro": 19.0,
+   "plata": 31.0
+  },
+  "verificada": {
+   "t": 14.54,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "24",
+  "nombre": "El Reloj",
+  "zona": "D",
+  "tipo": "Puzle",
+  "ritmo": "presentar",
+  "ancho": 30,
+  "alto": 16,
+  "entrada": [
+   "L",
    13
   ],
   "salida": [
-   "M",
-   0
+   "R",
+   4
   ],
-  "habilidad": "Cima panorámica bajo las estrellas: escalinata triunfal hacia la Meta (M)",
+  "habilidad": "Bloques de campana: cada dash alterna cuáles son sólidos (azules o naranjas)",
   "notas": [
-   "Remate abierto al cielo nocturno por encima de las nubes: sin peligros, solo el ascenso ceremonial al altar.",
-   "Al tocar la Meta (M) en la cúspide se completa el Nivel 2: La Torre."
+   "Sala sin peligros para aprender la regla: al entrar los azules son sólidos y los naranjas son un contorno punteado.",
+   "Cada dash hace sonar la campana y los cambia. Un dash atraviesa el muro azul (al empezar el dash ya se apagó);",
+   "detrás, el naranja quedó sólido: otro dash para pasarlo.",
+   "La subida: parado en el escalón azul se salta hacia el naranja (apagado) y en el aire un dash ↗ lo enciende",
+   "justo a tiempo para caer encima; el azul de abajo desaparece. Si un bloque se enciende con el gato adentro,",
+   "espera a que salga."
+  ],
+  "tiempo_s": 20,
+  "filas": [
+   "##############################",
+   "##############################",
+   ".......u....n.................",
+   ".......u....n.................",
+   ".......u....n.............####",
+   ".......u....n.............####",
+   ".......u....n.............####",
+   ".......u....n........nnn..####",
+   ".......u....n.............####",
+   ".......u....n.............####",
+   ".......u....n...uuu.......####",
+   ".......u....n.............####",
+   ".C.....u....n.............####",
+   "##############################",
+   "##############################",
+   "##############################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "18",
+  "metas": {
+   "oro": 6.5,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 4.74,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "25",
+  "nombre": "Galería de Espejos",
+  "zona": "D",
+  "tipo": "Puzle",
+  "ritmo": "presentar",
+  "ancho": 46,
+  "alto": 34,
+  "entrada": [
+   "L",
+   30
+  ],
+  "salida": [
+   "R",
+   4
+  ],
+  "habilidad": "Espejo Arcano (el rayo da vuelta a la esquina) y Bloque de Eco (cada dash ↑ sube el ascensor 3 tiles)",
+  "notas": [
+   "Mitad 1, sin muerte: la cima de la galería tiene piso claro, pero desde el patio no se ve.",
+   "Disparar hacia el espejo del techo: el rayo sale derecho hacia el otro espejo y baja sobre la galería.",
+   "Azul en el piso claro del patio; al dejarse caer en él se sale por la galería.",
+   "Mitad 2: un Bloque de Eco hace de ascensor. Cada dash del gato lo desliza 3 tiles en la dirección del dash",
+   "(si tiene componente en su riel): parado encima, dash ↑ y se cae de nuevo sobre él, 3 tiles más arriba.",
+   "Tres dashes ↑ y desde ahí salto + dash ↗ a la salida (15 tiles sobre la galería; sin el eco no se llega)."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "##############################################",
+   "##############################################",
+   "..............................................",
+   "..............................................",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   "........../................\\.........#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".....................................#########",
+   ".......................C.............#########",
+   "......................####PPP#####...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   "......................############...#########",
+   ".C....................############...#########",
+   "######PPP#########################...#########",
+   "##################################...#########",
+   "##################################...#########",
+   "##################################^^^#########"
+  ],
+  "entidades": [
+   {
+    "a": [
+     34,
+     19
+    ],
+    "b": [
+     34,
+     10
+    ],
+    "w": 3,
+    "h": 1,
+    "type": "echo"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 10.5,
+   "plata": 17.0
+  },
+  "verificada": {
+   "t": 7.98,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "26",
+  "nombre": "Foso Infinito",
+  "zona": "D",
+  "tipo": "Puzle",
+  "ritmo": "presionar",
+  "ancho": 30,
+  "alto": 26,
+  "entrada": [
+   "L",
+   20
+  ],
+  "salida": [
+   "R",
+   12
+  ],
+  "habilidad": "El cañón infinito: caer en bucle entre el techo y el fondo, y en plena caída mover la salida a una pared alta",
+  "notas": [
+   "Azul en el fondo claro del foso, naranja en el techo claro: al caer en el fondo sales por el techo, otra vez",
+   "hacia abajo, y cada vuelta más rápido hasta 24 u/s.",
+   "En plena caída se dispara el naranja a la cara clara alta del muro izquierdo: la siguiente vez que entras",
+   "por el fondo sales disparado hacia la derecha a 24 u/s, por encima del muro derecho del foso.",
+   "El tiro horizontal pierde altura rápido (lección del Nivel 1): la salida está más abajo que la cara clara",
+   "y el portal devuelve el dash para rematar con dash → o ↗. GEMA en lo alto del vuelo (dash ↗ temprano)."
+  ],
+  "tiempo_s": 25,
+  "filas": [
+   "##############################",
+   "##############################",
+   ".....####.....................",
+   ".....PPPP......G..............",
+   "....#.........................",
+   "....#.........................",
+   "....P.........................",
+   "....P.........................",
+   "....#.........................",
+   "....#.........................",
+   "....#.........................",
+   "....#.........................",
+   "....#....##.............######",
+   "....#....##.............######",
+   "....#....##.............######",
+   "....#....##.............######",
+   "....#....##.............######",
+   "....#....##.............######",
+   ".........##.............######",
+   ".C.......##.............######",
+   "####.....##.............######",
+   "####.....##.............######",
+   "####.....##.............######",
+   "####.....##.............######",
+   "#####PPPP#..............######",
+   "##########.^^^^^^^^^^^^^######"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "19",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
+  "verificada": {
+   "t": 4.12,
+   "teleports": 3,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "27",
+  "nombre": "Engranes del Reloj",
+  "zona": "D",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 30,
+  "alto": 22,
+  "entrada": [
+   "L",
+   19
+  ],
+  "salida": [
+   "R",
+   3
+  ],
+  "habilidad": "La salida del portal va montada en un elevador rápido: entrar mientras sube suma su impulso",
+  "notas": [
+   "Detrás de las rejas, un elevador de engranes sube y baja rápido (8 u/s) con superficie clara arriba.",
+   "Azul en el piso claro de partida; desde el escalón, naranja en el elevador entre las rejas cuando va abajo.",
+   "Al pisar el azul sales por el elevador hacia arriba: si va subiendo, su velocidad se suma y el salto llega a",
+   "la cornisa de la salida (16 tiles); si va bajando o quieto, no alcanza ni con el dash.",
+   "El portal viaja con el elevador: se dispara una vez y se espera el momento de pisar el azul."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "##############################",
+   "##############################",
+   "........#.....................",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........#............#########",
+   "........H............#########",
+   "......##H............#########",
+   "......##H............#########",
+   ".C....##H............#########",
+   "###PPP####.......#############",
+   "##########.......#############",
+   "##########^^^^^^^#############"
+  ],
+  "entidades": [
+   {
+    "pts": [
+     [
+      12,
+      19
+     ],
+     [
+      12,
+      10
+     ]
+    ],
+    "w": 3,
+    "speed": 8.0,
+    "pause": 0.4,
+    "portal": [
+     "up"
+    ],
+    "type": "rail"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "20",
+  "metas": {
+   "oro": 8.5,
+   "plata": 14.0
+  },
+  "verificada": {
+   "t": 6.08,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "28",
+  "nombre": "Barrera Arcana",
+  "zona": "D",
+  "tipo": "Puzle",
+  "ritmo": "respiro",
+  "ancho": 40,
+  "alto": 16,
+  "entrada": [
+   "L",
+   7
+  ],
+  "salida": [
+   "R",
+   4
+  ],
+  "habilidad": "Dos pares de portales separados por una barrera que los borra",
+  "notas": [
+   "Primera mitad: desde la repisa, azul en el piso claro y naranja en la cima del pilar; al caer 6 tiles al azul",
+   "se sale por el pilar a casi 24 u/s y se aterriza en el umbral (12 tiles arriba).",
+   "En el umbral cuelga la barrera arcana: cruzarla borra los dos portales (checkpoint justo después).",
+   "Segunda mitad: el pilar claro está detrás de rejas. Naranja ahí entre los barrotes, saltar al vacío y",
+   "disparar el azul al piso claro de abajo en plena caída: se sale por el pilar hasta la salida.",
+   "Sin portales, la repisa queda 12 tiles lejos del umbral y las rejas cierran el paso al final."
+  ],
+  "tiempo_s": 30,
+  "filas": [
+   "########################################",
+   "########################################",
+   "..................Z.............H.......",
+   "..................Z..C..........H.......",
+   ".................#######........H....###",
+   ".................#######........H....###",
+   ".C...............#######........H....###",
+   "####.............#######........H....###",
+   "####..........PP.#######........H....###",
+   "####..........##.#######........H.PP.###",
+   "####..........##.#######........H.##.###",
+   "####..........##.#######........H.##.###",
+   "####..........##.#######........H.##.###",
+   "#########PPP#################PPP#.##.###",
+   "#################################^^^^###",
+   "########################################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "21",
+  "metas": {
+   "oro": 5.5,
+   "plata": 10.0
+  },
+  "verificada": {
+   "t": 4.0,
+   "teleports": 2,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "29",
+  "nombre": "Puente Arcano",
+  "zona": "D",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 50,
+  "alto": 30,
+  "entrada": [
+   "L",
+   6
+  ],
+  "salida": [
+   "R",
+   18
+  ],
+  "habilidad": "Fling horizontal: caer 22 tiles a un portal y salir de lado a 24 u/s, cruzar el Velo de Prisa y rematar con dash",
+  "notas": [
+   "El Velo de Prisa es una cortina de luz que solo se cruza a 23 u/s o más; el dash (22) rebota en él.",
+   "Se baja al pozo y, cayendo, naranja en la cara clara de la pared y azul en el fondo: tras 22 tiles de caída",
+   "(24 u/s) el portal escupe al gato hacia la derecha a toda velocidad. Cruza el velo, y el dash que devuelve el",
+   "portal (velocidad conservada, sin gravedad) estira el vuelo sobre el foso de 17 tiles: el dash tarde corta la caída (idea del «Puente Arcano»).",
+   "Ruta rápida: un hyperdash desde la repisa alta también llega al velo a más de 23 u/s."
+  ],
+  "tiempo_s": 16,
+  "filas": [
+   "##################################################",
+   "##################################################",
+   ".............V....................................",
+   ".............V....................................",
+   ".............V....................................",
+   ".C...........V....................................",
+   "######.......V....................................",
+   "######.......V....................................",
+   "#####P.......V....................................",
+   "#####P.......V....................................",
+   "######.......V....................................",
+   "######.......V....................................",
+   "######....#..V....................................",
+   "######....#..V....................................",
+   "######....#..V....................................",
+   "######....#..V....................................",
+   "######....#..V....................................",
+   "######....#..V....................................",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######....#..V..............######################",
+   "######PPPP#..V..............######################",
+   "###########^^^^^^^^^^^^^^^^^######################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 5.5,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 5.0,
+   "teleports": 1,
+   "ruta_tecnica": 3.72
+  }
+ },
+ {
+  "id": "30",
+  "nombre": "El Péndulo Mayor",
+  "zona": "D",
+  "tipo": "Híbrido",
+  "ritmo": "presionar",
+  "ancho": 30,
+  "alto": 18,
+  "entrada": [
+   "L",
+   8
+  ],
+  "salida": [
+   "R",
+   6
+  ],
+  "habilidad": "Abrir el par de portales antes de que se caiga tu piso, con el péndulo cortando la salida",
+  "notas": [
+   "El pilar claro solo se ve desde la piedra suelta: al pisarla hay medio segundo para disparar el naranja.",
+   "El fondo claro está justo debajo de la piedra: se ve recién cuando cae; azul en plena caída.",
+   "Se sale por el pilar a 19 u/s y el portal devuelve el dash para rematar ↗ a la salida.",
+   "El gran péndulo barre el aire sobre el pilar: hay que salir de la repisa en el compás correcto."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "##############################",
+   "##############################",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "........................######",
+   ".C......................######",
+   "#####...XXX.............######",
+   "#####...................######",
+   "#####...................######",
+   "#####...................######",
+   "#####..............PP...######",
+   "#####..............##...######",
+   "#####..............##...######",
+   "#####^^^...^^^^^^^^##...######",
+   "########PPP##########...######",
+   "#####################^^^######"
+  ],
+  "entidades": [
+   {
+    "c": 21,
+    "r": 2,
+    "L": 7.0,
+    "amp": 55,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "pendulum"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "22",
+  "metas": {
+   "oro": 5.5,
+   "plata": 9.0
+  },
+  "verificada": {
+   "t": 3.72,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "31",
+  "nombre": "Salida del Reloj",
+  "zona": "D",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 34,
+  "alto": 22,
+  "entrada": [
+   "L",
+   13
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Bloques de campana sobre pinchos y doble dash: portal que redirige ↑, orbe y dash ↗ que vuelve a cambiar los bloques",
+  "notas": [
+   "Primera mitad sobre pinchos: saltar hacia la plataforma naranja apagada y encenderla con un dash en el aire;",
+   "luego lo mismo hacia la azul. Checkpoint en el descanso.",
+   "Segunda mitad: naranja en la cara clara, azul en el piso claro. El dash → hacia la cara hace sonar la campana",
+   "(el techo azul se apaga) y el portal lo convierte en un dash ↑ que pasa por donde estaba el techo y por el orbe.",
+   "Con el dash del orbe, ↗ hasta la salida: ese dash vuelve a encender el techo azul, que queda debajo como red."
+  ],
+  "tiempo_s": 28,
+  "filas": [
+   "##################################",
+   "##################################",
+   "..................................",
+   "..................................",
+   "..................................",
+   "............................######",
+   "............................######",
+   ".....................o......######",
+   "............................######",
+   "............................######",
+   "................C..uuuu.....######",
+   "..........uuu..###..........######",
+   ".C...nnn.......###..........######",
+   "###............###..........######",
+   "###............###..........######",
+   "###............###........########",
+   "###............###........########",
+   "###............###........P#######",
+   "###............###........P#######",
+   "###............#####PP############",
+   "###............###################",
+   "###^^^^^^^^^^^^###################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "23",
+  "metas": {
+   "oro": 9.0,
+   "plata": 15.0
+  },
+  "verificada": {
+   "t": 6.52,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "32",
+  "nombre": "Muro Alto",
+  "zona": "E",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 24,
+  "alto": 26,
+  "entrada": [
+   "L",
+   23
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Wall bounce: pegado al muro, dash ↑ + salto sale disparado hacia arriba y DEVUELVE el dash",
+  "notas": [
+   "Aviso de primer encuentro: PEGADO AL MURO, DASH ↑ Y SALTA: REBOTAS ALTÍSIMO Y RECUPERAS EL DASH.",
+   "El tramo de enredadera es corto (6 tiles) y arriba hay piedra lisa: trepando solo se llega a su borde.",
+   "La repisa está 10.5 tiles sobre ese borde. Salto de muro + dash ↑ desde ahí sube 9.3; wall bounce (+5.8)",
+   "y el dash que devuelve (+6) suben 11.8. La repisa es de un sentido: se atraviesa desde abajo.",
+   "Caer no mata: el piso ataja y se reintenta en dos segundos."
+  ],
+  "tiempo_s": 15,
+  "filas": [
+   "########################",
+   "########################",
+   "####....................",
+   "####....................",
+   "####....................",
+   "####..=====.......######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "####..............######",
+   "...W..............######",
+   "...W..............######",
+   "...W..............######",
+   "...W..............######",
+   "...W..............######",
+   "...W..............######",
+   "..................######",
+   ".C................######",
+   "########################",
+   "########################",
+   "########################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "24",
+  "metas": {
+   "oro": 7.0,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 4.94,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "33",
+  "nombre": "Ventanal del Norte",
+  "zona": "E",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 32,
+  "alto": 24,
+  "entrada": [
+   "L",
+   21
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Corriente ascendente y ráfagas en contra; cruzar en la calma y rematar con wall bounce",
+  "notas": [
+   "Una corriente de aire sube por el hueco del ventanal: el gato flota hasta arriba (siempre sopla).",
+   "Arriba de la columna, el viento del ventanal sopla en contra 1.2 s de cada 2.4 s: se cruza en la calma.",
+   "Del otro lado, un muro de enredadera: trepar hasta su borde, wall bounce y dash ↗ hasta la salida.",
+   "GEMA dentro de la corriente: hay que desviarse hacia ella mientras se sube."
+  ],
+  "tiempo_s": 25,
+  "filas": [
+   "################################",
+   "################################",
+   "................................",
+   "................................",
+   "................................",
+   ".......................#########",
+   ".......................#########",
+   "......................W#########",
+   "......................W#########",
+   ".......G..####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........W#########",
+   "..........####........##########",
+   "..........####........##########",
+   "..........####........##########",
+   ".C........####^^^^^^^^##########",
+   "######....######################",
+   "######....######################",
+   "######^^^^######################"
+  ],
+  "entidades": [
+   {
+    "rect": [
+     6,
+     6,
+     9,
+     22
+    ],
+    "dy": 1,
+    "speed": 10.0,
+    "type": "wind"
+   },
+   {
+    "rect": [
+     14,
+     4,
+     20,
+     9
+    ],
+    "dx": -1,
+    "speed": 10.0,
+    "period": 2.4,
+    "duty": 1.2,
+    "offset": 0.0,
+    "type": "wind"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "25",
+  "metas": {
+   "oro": 15.5,
+   "plata": 25.0
+  },
+  "verificada": {
+   "t": 11.74,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "34",
+  "nombre": "Cámara Ingrávida",
+  "zona": "E",
+  "tipo": "Agilidad",
+  "ritmo": "presentar",
+  "ancho": 46,
+  "alto": 26,
+  "entrada": [
+   "L",
+   22
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Zona de Levedad (gravedad × 0.35) y Cañón de Campana (dispara en el medio golpe a 26 u/s)",
+  "notas": [
+   "Mitad 1: el aire brilla con motas que suben despacio; ahí la gravedad es un tercio y la caída máxima 8 u/s.",
+   "El salto sube 9 tiles y flota: con un dash ↗ en lo alto se llega a la repisa, 10 tiles arriba y 10 a la derecha.",
+   "Mitad 2: el Cañón de Campana se carga al entrar y dispara en el siguiente medio golpe del reloj (0.6 s) a 26 u/s",
+   "en su dirección (↗). El tiro pega en el techo y planea hasta la salida, 7 tiles arriba y 13 a la derecha.",
+   "Sin levedad no se sube a la repisa; sin cañón no se llega a la salida."
+  ],
+  "tiempo_s": 14,
+  "filas": [
+   "##############################################",
+   "##############################################",
+   "..............................................",
+   "..............................................",
+   "..............................................",
+   "........................................######",
+   "........................................######",
+   "........................................######",
+   "........................................######",
+   "........................................######",
+   "........................................######",
+   ".....................C..................######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   "....................########............######",
+   ".C..................########............######",
+   "##########..........########............######",
+   "##########..........########............######",
+   "##########..........########............######",
+   "##########^^^^^^^^^^########^^^^^^^^^^^^######"
+  ],
+  "entidades": [
+   {
+    "rect": [
+     6,
+     2,
+     24,
+     21
+    ],
+    "type": "lowgrav"
+   },
+   {
+    "c": 26,
+    "r": 11,
+    "dir": [
+     1,
+     1
+    ],
+    "type": "cannon"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 8.5,
+   "plata": 14.0
+  },
+  "verificada": {
+   "t": 6.18,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "35",
+  "nombre": "Escalera de Virotes",
+  "zona": "E",
+  "tipo": "Híbrido",
+  "ritmo": "presionar",
+  "ancho": 24,
+  "alto": 26,
+  "entrada": [
+   "L",
+   23
+  ],
+  "salida": [
+   "R",
+   6
+  ],
+  "habilidad": "Subir solo por virotes clavados y rematar con wall bounce en la enredadera de arriba",
+  "notas": [
+   "Tres ballestas arman una escalera de virotes en los tablones (como en la sala 15, pero sin piso intermedio).",
+   "Desde el tercer virote se salta a la enredadera: wall bounce y el dash que devuelve llevan a la salida,",
+   "17 tiles sobre el piso. Las ballestas siguen disparando mientras se sube: cuidado al cruzar sus líneas."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "########################",
+   "########################",
+   "###.....................",
+   "###.....................",
+   "###.....................",
+   "###.....................",
+   "###................#####",
+   "###................W####",
+   "###................W####",
+   "###................W####",
+   "###................W####",
+   "###................W####",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "###................DDDDD",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "###................DDDDD",
+   "###................DDDDD",
+   "##}................DDDDD",
+   "...................DDDDD",
+   "...................DDDDD",
+   ".C............#####DDDDD",
+   "########################",
+   "########################",
+   "########################"
+  ],
+  "entidades": [
+   {
+    "c": 2,
+    "r": 19,
+    "dir": 1,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "crossbow"
+   },
+   {
+    "c": 2,
+    "r": 16,
+    "dir": 1,
+    "period": 2.4,
+    "offset": -0.6,
+    "type": "crossbow"
+   },
+   {
+    "c": 2,
+    "r": 13,
+    "dir": 1,
+    "period": 2.4,
+    "offset": -1.2,
+    "type": "crossbow"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "26",
+  "metas": {
+   "oro": 10.0,
+   "plata": 16.0
+  },
+  "verificada": {
+   "t": 7.34,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "36",
+  "nombre": "Braseros del Viento",
+  "zona": "E",
+  "tipo": "Agilidad",
+  "ritmo": "presionar",
+  "ancho": 26,
+  "alto": 24,
+  "entrada": [
+   "L",
+   21
+  ],
+  "salida": [
+   "R",
+   5
+  ],
+  "habilidad": "Subida a resortes cruzando flamas horizontales y una ráfaga en contra",
+  "notas": [
+   "Tres resortes en escalera (cada uno lanza 5.3 tiles). Una flama sale de la pared izquierda y cruza el",
+   "vuelo del primer resorte; otra, a contratiempo, sale de la columna de la repisa 2.",
+   "Arriba sopla una ráfaga en contra en el medio compás: el tercer salto se hace en la calma.",
+   "De la repisa 3, salto + dash a la salida."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "##########################",
+   "##########################",
+   "#.........................",
+   "#.........................",
+   "#.........................",
+   "#.....................####",
+   "#.....................####",
+   "#.....................####",
+   "#.....................####",
+   "#.................########",
+   "#.....................####",
+   "#.....................####",
+   "#..............Y......####",
+   "#............####.....####",
+   "#.....................####",
+   "#.....................####",
+   "#.........Y...........####",
+   "........####..........####",
+   "......................####",
+   "......................####",
+   ".C...Y................####",
+   "##########################",
+   "##########################",
+   "##########################"
+  ],
+  "entidades": [
+   {
+    "c": 0,
+    "r": 15,
+    "dir": "right",
+    "len": 7,
+    "period": 2.4,
+    "duty": 1.2,
+    "offset": 0.0,
+    "type": "flame"
+   },
+   {
+    "c": 17,
+    "r": 11,
+    "dir": "left",
+    "len": 4,
+    "period": 2.4,
+    "duty": 1.2,
+    "offset": 1.2,
+    "type": "flame"
+   },
+   {
+    "rect": [
+     12,
+     3,
+     21,
+     10
+    ],
+    "dx": -1,
+    "speed": 8.0,
+    "period": 2.4,
+    "duty": 1.2,
+    "offset": 0.6,
+    "type": "wind"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "27",
+  "metas": {
+   "oro": 10.5,
+   "plata": 17.0
+  },
+  "verificada": {
+   "t": 7.72,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "37",
+  "nombre": "El Tiro Recto",
+  "zona": "E",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 26,
+  "alto": 26,
+  "entrada": [
+   "L",
+   12
+  ],
+  "salida": [
+   "R",
+   6
+  ],
+  "habilidad": "Portal + wall bounce: salir disparado hacia arriba pegado a la enredadera y rebotar para rematar",
+  "notas": [
+   "Detrás de las rejas, un piso claro al pie de un muro de enredadera de 15 tiles. Desde la repisa no se ve:",
+   "se salta al pozo y en plena caída se disparan los dos (naranja entre los barrotes, azul al fondo claro).",
+   "12 tiles de caída = 24 u/s de salida hacia arriba.",
+   "Subiendo junto a la enredadera: pegarse, wall bounce y el dash ↗ que devuelve llegan a la salida (18 tiles).",
+   "GEMA en lo alto, en el arco del dash final. El orbe sobre el tiro es el seguro si el rebote sale bajo."
+  ],
+  "tiempo_s": 22,
+  "filas": [
+   "##########################",
+   "##########################",
+   "..........H...............",
+   "..........H...............",
+   "..........H.....G.........",
+   "..........H...............",
+   "..........H........#######",
+   "..........H.......W#######",
+   "..........H.......W#######",
+   "..........H.......W#######",
+   "..........H.......W#######",
+   ".C........H...o...W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......W#######",
+   "#####.....H.......########",
+   "#####.....H.......########",
+   "#####.....H.......########",
+   "######PPP####PPP##........",
+   "##################........"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "28",
+  "metas": {
+   "oro": 5.5,
+   "plata": 9.0
+  },
+  "verificada": {
+   "t": 3.98,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "38",
+  "nombre": "Campanario I",
+  "zona": "F",
+  "tipo": "Híbrido largo",
+  "ritmo": "combinar",
+  "ancho": 40,
+  "alto": 22,
+  "entrada": [
+   "L",
+   12
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Síntesis I: piedra suelta, engrane elevador, caída al portal y tiro horizontal rematado con orbe",
+  "notas": [
+   "Dos piedras sueltas sobre el vacío llevan al engrane, que sube 7 tiles hasta la cima del campanario intermedio",
+   "(checkpoint). De ahí, salto al pozo de la derecha: en plena caída azul al fondo claro y naranja en la cara",
+   "clara del campanario (mira a la derecha). 16 tiles de caída: se sale de la pared a 24 u/s hacia la derecha.",
+   "El tiro cae rápido: el orbe a medio camino devuelve el dash y un dash ↗ deja en la salida."
+  ],
+  "tiempo_s": 30,
+  "filas": [
+   "########################################",
+   "########################################",
+   "........................................",
+   "...................C....................",
+   ".................#####..................",
+   ".................#####..................",
+   ".................#####..................",
+   ".................#####..................",
+   ".................####P..................",
+   ".................####P..................",
+   ".................#####.........o....####",
+   ".C........XX.....#####..............####",
+   "####..XX.........#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............#####..............####",
+   "####.............######PPP##........####",
+   "####^^^^^^^^^^^^^###########^^^^^^^^####"
+  ],
+  "entidades": [
+   {
+    "a": [
+     14,
+     11
+    ],
+    "b": [
+     14,
+     4
+    ],
+    "w": 3,
+    "type": "gear"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "29",
+  "metas": {
+   "oro": 8.5,
+   "plata": 14.0
+  },
+  "verificada": {
+   "t": 6.1,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "39",
+  "nombre": "El Gong Mayor",
+  "zona": "F",
+  "tipo": "Híbrido",
+  "ritmo": "combinar",
+  "ancho": 48,
+  "alto": 28,
+  "entrada": [
+   "L",
+   6
+  ],
+  "salida": [
+   "R",
+   16
+  ],
+  "habilidad": "Gong de Prisa: golpearlo a 23 u/s o más abre las rejas rúnicas 3 campanadas; fling de portal y cañón",
+  "notas": [
+   "El Gong de Prisa cuelga a la salida del pozo: solo suena si se le pega a 23 u/s o más (el dash no basta).",
+   "Bajando por el pozo: naranja en la cara clara de la pared, azul en el fondo. El fling sale a 24 u/s, golpea el",
+   "gong y las rejas rúnicas de la salida se abren durante 3 campanadas (3.6 s; tic-tac en la última).",
+   "La runa lleva al Cañón de Campana, que dispara → en el siguiente medio golpe por encima del foso y entre las",
+   "rejas abiertas. Ruta rápida: saltar el pozo y un hyperdash ← en la galería también hace sonar el gong."
+  ],
+  "tiempo_s": 16,
+  "filas": [
+   "################################################",
+   "################################################",
+   "..............................Q.................",
+   "..............................Q.................",
+   "..............................Q.................",
+   ".C............................Q.................",
+   "######........................Q.................",
+   "######........................Q.................",
+   "######........................Q.................",
+   "#####P........................Q.................",
+   "#####P........................Q.................",
+   "######........................Q.................",
+   "######........................Q.................",
+   "######......#####)))))#.......Q.................",
+   "######....#.###########.......Q.................",
+   "######....#.###########.......Q.................",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######....#.###########...........##############",
+   "######PPPP#.###########...........##############",
+   "###########.###########^^^^^^^^^^^##############"
+  ],
+  "entidades": [
+   {
+    "c": 13,
+    "r": 11,
+    "type": "gong"
+   },
+   {
+    "c": 22,
+    "r": 12,
+    "dir": [
+     1,
+     0
+    ],
+    "type": "cannon"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
+  "verificada": {
+   "t": 4.34,
+   "teleports": 1,
+   "ruta_tecnica": 4.94
+  }
+ },
+ {
+  "id": "40",
+  "nombre": "Campanario II",
+  "zona": "F",
+  "tipo": "Híbrido largo",
+  "ritmo": "combinar",
+  "ancho": 40,
+  "alto": 22,
+  "entrada": [
+   "L",
+   19
+  ],
+  "salida": [
+   "R",
+   6
+  ],
+  "habilidad": "Síntesis II: armadura bajo el péndulo, bloques de campana y dash redirigido con el orden correcto de campanadas",
+  "notas": [
+   "Salón con una armadura que patrulla bajo un péndulo gigante: hay que seguirla y derribarla por la espalda",
+   "cuando la hoja va del otro lado. GEMA arriba del péndulo: salto + dash ↑ justo detrás de la hoja.",
+   "Checkpoint. El muro azul se cruza con un dash: esa campanada enciende el techo naranja sobre el piso claro.",
+   "Naranja en la cara clara, azul en el piso claro. El dash → hacia la cara apaga el techo naranja (segunda",
+   "campanada) y el portal lo convierte en dash ↑ que pasa por el orbe; dash ↗ a la salida.",
+   "Si se hace un dash de más antes, el techo queda encendido y el tiro choca: hay que contar las campanadas."
+  ],
+  "tiempo_s": 32,
+  "filas": [
+   "########################################",
+   "########################################",
+   "...............####.u...................",
+   "...............####.u...................",
+   "...............####.u...................",
+   "...............####.u...................",
+   "...............####.u...........########",
+   "...............####.u......o....########",
+   "...............####.u...........########",
+   ".........G.....####.u...........########",
+   "...............####.u...........########",
+   "...............####.u...........########",
+   "...............####.u....nnnn...########",
+   "....................u...........########",
+   "....................u...........########",
+   "....................u.........##########",
+   "....................u.........##########",
+   "....................u.........P#########",
+   ".C...............C..u.........P#########",
+   "##########################PP############",
+   "########################################",
+   "########################################"
+  ],
+  "entidades": [
+   {
+    "xmin": 4,
+    "xmax": 13,
+    "start": 6,
+    "r": 19,
+    "type": "armor"
+   },
+   {
+    "c": 9,
+    "r": 2,
+    "L": 15.6,
+    "amp": 35,
+    "period": 2.4,
+    "offset": 0.0,
+    "type": "pendulum"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "30",
+  "metas": {
+   "oro": 11.0,
+   "plata": 18.0
+  },
+  "verificada": {
+   "t": 8.18,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "41",
+  "nombre": "La Niebla Maldita",
+  "zona": "F",
+  "tipo": "Persecución",
+  "ritmo": "persecución",
+  "ancho": 28,
+  "alto": 26,
+  "entrada": [
+   "L",
+   23
+  ],
+  "salida": [
+   "R",
+   4
+  ],
+  "habilidad": "Persecución: la Niebla Maldita sube desde abajo; piedras sueltas y orbes dobles hasta la cima",
+  "notas": [
+   "La niebla morada empieza a subir un segundo después de entrar (2.5 u/s) y tocarla mata.",
+   "Tres piedras sueltas en escalera hasta el descanso (checkpoint: la niebla vuelve a empezar desde abajo).",
+   "Del descanso hacia la izquierda: orbe doble (deja DOS dashes) y dash ↖ a la cuarta piedra suelta;",
+   "de ahí, salto al segundo orbe doble bajo el techo y dos dash → seguidos hasta la cornisa de salida.",
+   "No hay tiempo para pensar: es ejecución pura."
+  ],
+  "tiempo_s": 20,
+  "filas": [
+   "############################",
+   "############################",
+   ".................O..........",
+   "............................",
+   "........................####",
+   "........................####",
+   "............XXX.........####",
+   "...................O....####",
+   "........................####",
+   "........................####",
+   "......................C.####",
+   ".....................#######",
+   ".....................#######",
+   ".....................#######",
+   "................XXX..#######",
+   ".....................#######",
+   ".....................#######",
+   "...........XXX.......#######",
+   ".....................#######",
+   ".....................#######",
+   "......XXX............#######",
+   ".....................#######",
+   ".C...................#######",
+   "############################",
+   "############################",
+   "############################"
+  ],
+  "entidades": [
+   {
+    "row": 26,
+    "speed": 2.5,
+    "delay": 1.0,
+    "type": "fog"
+   }
+  ],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "31",
+  "metas": {
+   "oro": 8.0,
+   "plata": 13.0
+  },
+  "verificada": {
+   "t": 5.66,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "42",
+  "nombre": "Azotea de la Torre",
+  "zona": "F",
+  "tipo": "Descanso",
+  "ritmo": "respiro",
+  "ancho": 32,
+  "alto": 14,
+  "entrada": [
+   "L",
+   11
+  ],
+  "salida": [
+   "R",
+   11
+  ],
+  "habilidad": "Llegada: cielo estrellado, la Hechicera y el adelanto del villano de la Fortaleza",
+  "notas": [
+   "Nada mata. La azotea bajo el cielo estrellado: la campana mayor deja de sonar.",
+   "La Hechicera espera junto a la meta; escena corta y adelanto del villano de la Fortaleza (Nivel 3).",
+   "Al tocar la meta se guardan gemas, tiempo y muertes y se vuelve al mapa."
+  ],
+  "tiempo_s": 15,
+  "filas": [
+   "################################",
+   "################################",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   "................................",
+   ".C......==................M.....",
+   "################################",
+   "################################",
+   "################################"
+  ],
+  "entidades": [],
+  "cara_b": false,
+  "acceso": "",
+  "antes": "32",
+  "metas": {
+   "oro": 5.0,
+   "plata": 9.0
+  },
+  "verificada": {
+   "t": 3.54,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "AB",
+  "nombre": "Carrera de Campanillas",
+  "zona": "A",
+  "tipo": "Cara B · velocidad",
+  "ritmo": "cara B",
+  "ancho": 58,
+  "alto": 16,
+  "entrada": [
+   "L",
+   10
+  ],
+  "salida": [
+   "R",
+   8
+  ],
+  "habilidad": "Seis campanillas fugaces sobre tres sendas de prisa: 2.6 s desde la primera, sin frenar nunca",
+  "notas": [
+   "Se entra por un pasadizo detrás de los estandartes de la sala 06.",
+   "Todo es senda de prisa sobre pinchos: frenar es caer. Las runas devuelven los 16 u/s entre senda y senda.",
+   "Al final de la senda 2, salto con la velocidad intacta a la senda 3, dos tiles más arriba.",
+   "Las campanillas van a ras de la senda: tocar la primera arranca 2.6 s; si no se juntan todas, se reinician.",
+   "Premio: el cascabel de la zona A."
   ],
   "tiempo_s": 10,
-  "gema": false,
   "filas": [
-   "#........................#",
-   "#........................#",
-   "#........................#",
-   "#........................#",
-   "#........................#",
-   "#........................#",
-   "#........................#",
-   "#............M...........#",
-   "#.........######.........#",
-   "#........................#",
-   "#........................#",
-   "#........========........#",
-   "#........................#",
-   "#........................#",
-   "#####====........====#####",
-   "#####................#####",
-   "#####........C.......#####",
-   "############====##########"
+   "##########################################################",
+   "##########################################################",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   "..........................................................",
+   "....................................................G.....",
+   "......................................kkkkkkkkkkkk########",
+   ".C................................................########",
+   "##))))kkkkkkkkkkkk))))kkkkkkkkkkkk................########",
+   "######............####............................########",
+   "######............####............................########",
+   "######............####............................########",
+   "######............####............................########",
+   "######^^^^^^^^^^^^####^^^^^^^^^^^^^^^^^^^^^^^^^^^^########"
   ],
+  "entidades": [
+   {
+    "pts": [
+     [
+      9,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      26,
+      9
+     ],
+     [
+      32,
+      9
+     ],
+     [
+      42,
+      7
+     ],
+     [
+      46,
+      7
+     ]
+    ],
+    "limit": 2.6,
+    "type": "rush"
+   }
+  ],
+  "cara_b": true,
+  "acceso": "06",
+  "antes": "",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
   "verificada": {
-   "t": 2.76,
+   "t": 4.3,
    "teleports": 0,
-   "armaduras": 0
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "BB",
+  "nombre": "Chimenea del Éter",
+  "zona": "B",
+  "tipo": "Cara B · sin piso",
+  "ritmo": "cara B",
+  "ancho": 24,
+  "alto": 40,
+  "entrada": [
+   "L",
+   36
+  ],
+  "salida": [
+   "R",
+   6
+  ],
+  "habilidad": "Chimenea de 30 tiles con paredes de pinchos: dos burbujas, un orbe doble y cuatro campanillas en 2.2 s",
+  "notas": [
+   "Se entra por la rejilla rota del techo de la sala 15.",
+   "Burbuja ↑ hasta la segunda burbuja, que dispara ↗; en el aire, el orbe doble deja dos dashes: ↑ y ↗ hasta",
+   "la cornisa. Las paredes son de pinchos: apuntar mal la burbuja es morir.",
+   "Premio: el cascabel de la zona B."
+  ],
+  "tiempo_s": 8,
+  "filas": [
+   "########################",
+   "########################",
+   "#>......................",
+   "#>.................G....",
+   "#>......................",
+   "#>......................",
+   "#>...............#######",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>............O......<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>...................<##",
+   "#>C..................<##",
+   "######...............<##",
+   "######...............<##",
+   "######...............<##",
+   "######^^^^^^^^^^^^^^^^##"
+  ],
+  "entidades": [
+   {
+    "c": 8,
+    "r": 34,
+    "type": "bubble"
+   },
+   {
+    "c": 8,
+    "r": 19,
+    "type": "bubble"
+   },
+   {
+    "pts": [
+     [
+      8,
+      27
+     ],
+     [
+      11,
+      15
+     ],
+     [
+      15,
+      11
+     ],
+     [
+      15,
+      5
+     ]
+    ],
+    "limit": 2.2,
+    "type": "rush"
+   }
+  ],
+  "cara_b": true,
+  "acceso": "15",
+  "antes": "",
+  "metas": {
+   "oro": 5.5,
+   "plata": 9.0
+  },
+  "verificada": {
+   "t": 3.72,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "CB",
+  "nombre": "Pista de Escarcha",
+  "zona": "C",
+  "tipo": "Cara B · técnica",
+  "ritmo": "cara B",
+  "ancho": 66,
+  "alto": 18,
+  "entrada": [
+   "L",
+   10
+  ],
+  "salida": [
+   "R",
+   10
+  ],
+  "habilidad": "Hyperdash sin perder la velocidad: escarcha, salto a 25 u/s y un centinela derribado en pleno vuelo",
+  "notas": [
+   "Se entra por la armería vacía detrás de la cerradura de la sala 22.",
+   "Hyperdash desde la pista; en la escarcha del descanso no se frena; salto a 25 u/s.",
+   "A mitad del foso largo hay un centinela de espaldas en un pilar: el dash que lo derriba devuelve el dash",
+   "para el último tramo. Cuatro campanillas en 2 s marcan la línea.",
+   "Premio: el cascabel de la zona C."
+  ],
+  "tiempo_s": 8,
+  "filas": [
+   "##################################################################",
+   "##################################################################",
+   "..................................................................",
+   "..................................................................",
+   "..................................................................",
+   "..................................................................",
+   "...............................................G..................",
+   "..................................................................",
+   "............................................#.....................",
+   ".C..........................................#.....................",
+   "iiiiiiiiiii...............iiiiiiii..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########...............########..........#.......##############",
+   "###########^^^^^^^^^^^^^^^########^^^^^^^^^^#^^^^^^^##############"
+  ],
+  "entidades": [
+   {
+    "xmin": 44,
+    "xmax": 44,
+    "r": 8,
+    "face": 1,
+    "type": "armor"
+   },
+   {
+    "pts": [
+     [
+      15,
+      7
+     ],
+     [
+      22,
+      7
+     ],
+     [
+      37,
+      6
+     ],
+     [
+      50,
+      7
+     ]
+    ],
+    "limit": 2.0,
+    "type": "rush"
+   }
+  ],
+  "cara_b": true,
+  "acceso": "22",
+  "antes": "",
+  "metas": {
+   "oro": 7.0,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 4.94,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "DB",
+  "nombre": "El Reloj Roto",
+  "zona": "D",
+  "tipo": "Cara B · puzle",
+  "ritmo": "cara B",
+  "ancho": 40,
+  "alto": 24,
+  "entrada": [
+   "L",
+   20
+  ],
+  "salida": [
+   "R",
+   9
+  ],
+  "habilidad": "Periscopio de espejos, bloque de campana y superficie de campana: un portal con 1.2 s de vida",
+  "notas": [
+   "Se entra por la esfera rota del reloj de la sala 31.",
+   "El rayo del periscopio choca con un muro de campana azul: un dash cualquiera lo apaga (y enciende los naranjas).",
+   "La cima de la galería es superficie de campana: solo acepta portal mientras suena (1.2 s de cada 2.4 s) y al",
+   "callarse cierra el portal. Hay que disparar el naranja por el periscopio al inicio de la campanada, el azul",
+   "al piso claro y dejarse caer antes de que se calle.",
+   "Premio: el cascabel de la zona D."
+  ],
+  "tiempo_s": 18,
+  "filas": [
+   "########################################",
+   "########################################",
+   "....................u...................",
+   "....................u...................",
+   "........../.........u..........\\........",
+   "....................u.............G.....",
+   "....................u...................",
+   "....................u...................",
+   "....................u...................",
+   "........................######ppp#######",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   "........................################",
+   ".C......................################",
+   "####PPP###########......################",
+   "##################......################",
+   "##################......################",
+   "##################^^^^^^################"
+  ],
+  "entidades": [],
+  "cara_b": true,
+  "acceso": "31",
+  "antes": "",
+  "metas": {
+   "oro": 6.0,
+   "plata": 10.0
+  },
+  "verificada": {
+   "t": 4.3,
+   "teleports": 1,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "EB",
+  "nombre": "Ojo del Huracán",
+  "zona": "E",
+  "tipo": "Cara B · aire",
+  "ritmo": "cara B",
+  "ancho": 40,
+  "alto": 30,
+  "entrada": [
+   "L",
+   26
+  ],
+  "salida": [
+   "R",
+   8
+  ],
+  "habilidad": "Cañón ↑ en la levedad, corriente de viento hasta la enredadera y wall bounce para rematar",
+  "notas": [
+   "Se entra por la ventana rota de la sala 37.",
+   "El cañón dispara ↑ en el medio golpe: con la gravedad a un tercio, el gato sube hasta la bóveda y flota.",
+   "La corriente lo arrastra a 10 u/s hacia la enredadera; pegado a ella, dash ↑ + salto (wall bounce) y a la",
+   "cima. Cinco campanillas en 2.4 s a lo largo del vuelo.",
+   "Premio: el cascabel de la zona E."
+  ],
+  "tiempo_s": 10,
+  "filas": [
+   "########################################",
+   "########################################",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "..............................##########",
+   "..............................W#########",
+   "...........................G..W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   "..............................W#########",
+   ".C............................W#########",
+   "########......................##########",
+   "########......................##########",
+   "########......................##########",
+   "########^^^^^^^^^^^^^^^^^^^^^^##########"
+  ],
+  "entidades": [
+   {
+    "c": 5,
+    "r": 25,
+    "dir": [
+     0,
+     1
+    ],
+    "type": "cannon"
+   },
+   {
+    "rect": [
+     0,
+     2,
+     29,
+     24
+    ],
+    "type": "lowgrav"
+   },
+   {
+    "rect": [
+     8,
+     3,
+     29,
+     12
+    ],
+    "dx": 1,
+    "speed": 10.0,
+    "period": 2.4,
+    "duty": 2.4,
+    "type": "wind"
+   },
+   {
+    "pts": [
+     [
+      5,
+      14
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      25,
+      8
+     ]
+    ],
+    "limit": 2.4,
+    "type": "rush"
+   }
+  ],
+  "cara_b": true,
+  "acceso": "37",
+  "antes": "",
+  "metas": {
+   "oro": 7.0,
+   "plata": 11.0
+  },
+  "verificada": {
+   "t": 5.0,
+   "teleports": 0,
+   "ruta_tecnica": null
+  }
+ },
+ {
+  "id": "FB",
+  "nombre": "Huida por el Campanario",
+  "zona": "F",
+  "tipo": "Cara B · persecución",
+  "ritmo": "cara B",
+  "ancho": 28,
+  "alto": 40,
+  "entrada": [
+   "L",
+   36
+  ],
+  "salida": [
+   "R",
+   11
+  ],
+  "habilidad": "Persecución: la niebla sube y el portal es la única salida; el cañón hace sonar el gong que abre las rejas",
+  "notas": [
+   "Se entra por la trampilla del techo de la sala 41.",
+   "La niebla sube a 2.5 u/s. Dos andamios llevan a una repisa con piso claro, pero el balcón está 16 tiles más",
+   "arriba: azul en el piso de la repisa, naranja en la cara clara de arriba a la izquierda (se ve por el hueco",
+   "junto al balcón) y dejarse caer al azul. El portal escupe al gato sobre el balcón, lejos de la niebla.",
+   "El cañón del balcón dispara → en el medio golpe a 26 u/s: suena el gong y las rejas se abren al paso.",
+   "Premio: el cascabel de la zona F."
+  ],
+  "tiempo_s": 12,
+  "filas": [
+   "############################",
+   "############################",
+   ".........................Q..",
+   ".........................Q..",
+   ".........................Q..",
+   "##.......................Q..",
+   "##.......................Q..",
+   "#P.......................Q..",
+   "#P.......................Q..",
+   "##.......................Q..",
+   "##...................G...Q..",
+   "##....######################",
+   "##....######################",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "............................",
+   "..##PPP##...................",
+   "............................",
+   "............................",
+   "............=====...........",
+   "............................",
+   "............................",
+   "........=====...............",
+   "............................",
+   ".C..........................",
+   "############################",
+   "############################",
+   "############################",
+   "############################"
+  ],
+  "entidades": [
+   {
+    "c": 18,
+    "r": 10,
+    "dir": [
+     1,
+     0
+    ],
+    "type": "cannon"
+   },
+   {
+    "c": 22,
+    "r": 10,
+    "type": "gong"
+   },
+   {
+    "row": 39,
+    "speed": 2.5,
+    "delay": 1.5,
+    "type": "fog"
+   }
+  ],
+  "cara_b": true,
+  "acceso": "41",
+  "antes": "",
+  "metas": {
+   "oro": 8.0,
+   "plata": 13.0
+  },
+  "verificada": {
+   "t": 5.8,
+   "teleports": 1,
+   "ruta_tecnica": null
   }
  }
 ]

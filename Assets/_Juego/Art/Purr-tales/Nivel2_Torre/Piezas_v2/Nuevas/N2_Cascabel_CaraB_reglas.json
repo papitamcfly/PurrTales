@@ -1,0 +1,36 @@
+{
+ "archivo": "N2_Cascabel_CaraB.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 8,
+ "columnas": 8,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   7
+  ]
+ },
+ "bucle": true,
+ "notas": "Cascabel de cara B (premio de cada sala opcional), morado arcano para distinguirlo de las gemas."
+}

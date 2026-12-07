@@ -1,0 +1,48 @@
+{
+ "archivo": "N2_Canon_Campana.png",
+ "cuadro": [
+  24,
+  24
+ ],
+ "cuadros": 12,
+ "columnas": 12,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  50,
+  60,
+  80,
+  120
+ ],
+ "etiquetas": {
+  "espera": [
+   0,
+   3
+  ],
+  "carga": [
+   4,
+   7
+  ],
+  "disparo": [
+   8,
+   11
+  ]
+ },
+ "bucle": true,
+ "notas": "Cañón de Campana (mira a la derecha; rotar en Unity a su dirección): espera, carga al compás y disparo."
+}

@@ -540,6 +540,23 @@ namespace PurrTales.EditorTools
         /// Configura y recorta solo las texturas indicadas con las mismas reglas que "Integrar Arte".
         /// Lo usa PurrTalesMenuBuilder para la pantalla de inicio y el mapa.
         /// </summary>
+        /// <summary>
+        /// Registra (o reemplaza) la regla de recorte de una hoja: celdas de <paramref name="w"/>×<paramref name="h"/> px
+        /// a 16 px por unidad con el pivote indicado. La usa el constructor del Nivel 2 con los *_reglas.json del arte.
+        /// </summary>
+        public static void AddSliceRule(string assetPath, int w, int h, Vector2 pivot)
+        {
+            bool center = Mathf.Abs(pivot.x - 0.5f) < 0.001f && Mathf.Abs(pivot.y - 0.5f) < 0.001f;
+            SliceRules[assetPath] = new SliceSpec(w, h, WorldPPU, center ? SpriteAlignment.Center : SpriteAlignment.Custom, pivot);
+        }
+
+        /// <summary>Hoja de un solo sprite a 16 px por unidad con pivote propio (fondos, props grandes).</summary>
+        public static void AddSingleRule(string assetPath, Vector2 pivot)
+        {
+            bool center = Mathf.Abs(pivot.x - 0.5f) < 0.001f && Mathf.Abs(pivot.y - 0.5f) < 0.001f;
+            SliceRules[assetPath] = new SliceSpec(1, 1, WorldPPU, center ? SpriteAlignment.Center : SpriteAlignment.Custom, pivot, false);
+        }
+
         public static void ConfigureTextures(IList<string> assetPaths)
         {
             var factory = new SpriteDataProviderFactories();

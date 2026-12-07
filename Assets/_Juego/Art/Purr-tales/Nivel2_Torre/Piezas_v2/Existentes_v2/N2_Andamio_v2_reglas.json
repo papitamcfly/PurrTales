@@ -1,0 +1,38 @@
+{
+ "archivo": "N2_Andamio_v2.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 6,
+ "columnas": 3,
+ "filas": 2,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  100,
+  100,
+  100,
+  100,
+  100
+ ],
+ "etiquetas": {
+  "piedra": [
+   0,
+   2
+  ],
+  "piedra_y_madera": [
+   3,
+   5
+  ]
+ },
+ "bucle": true,
+ "notas": "Andamio de un sentido con remaches y ménsulas (izquierda, centro, derecha; dos variantes)."
+}

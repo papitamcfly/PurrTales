@@ -1,0 +1,40 @@
+{
+ "archivo": "N2_Gong_Prisa.png",
+ "cuadro": [
+  24,
+  32
+ ],
+ "cuadros": 8,
+ "columnas": 8,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  400,
+  150,
+  60,
+  60,
+  80,
+  100,
+  120,
+  140
+ ],
+ "etiquetas": {
+  "espera": [
+   0,
+   1
+  ],
+  "suena": [
+   2,
+   7
+  ]
+ },
+ "bucle": true,
+ "notas": "Gong de Prisa: brilla esperando el golpe; al sonar se mece y suelta ondas."
+}

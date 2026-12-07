@@ -1,0 +1,54 @@
+{
+ "archivo": "N2_Armadura_v2.png",
+ "cuadro": [
+  24,
+  24
+ ],
+ "cuadros": 18,
+ "columnas": 18,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  140,
+  140,
+  140,
+  140,
+  140,
+  140,
+  100,
+  100,
+  100,
+  100,
+  80,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140
+ ],
+ "etiquetas": {
+  "patrulla": [
+   0,
+   5
+  ],
+  "aviso_giro": [
+   6,
+   9
+  ],
+  "derribo": [
+   10,
+   17
+  ]
+ },
+ "bucle": true,
+ "notas": "Armadura v2: patrulla con rebote y ojos que parpadean, aviso de giro (se detiene 0.4 s, levanta la espada, '!' dorado) y derribo con piezas que se esparcen."
+}

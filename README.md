@@ -106,6 +106,21 @@ Queda en Build Settings, así que el nodo **Grutas** del mapa ya la abre.
 
 El plano (tabla, mapas ASCII, notas y la verificación de cada sala) está en `Docs/Nivel1_v2/`.
 
+## Nivel 2: La Torre (plano rediseñado)
+El plano está en `Docs/Nivel2/` (`Plano_Nivel2.md`, renders por sala y por zona, hoja de caras B y plano general):
+42 salas en 6 zonas más 6 caras B opcionales, con la velocidad y los portales como protagonistas. Cada sala se verificó
+en un simulador que reproduce la física del gato (wavedash, hyperdash y wall bounce incluidos), todas las piezas de la
+torre y 12 elementos nuevos: runa de impulso, senda y velo de prisa, escarcha lunar, espejo arcano, burbuja de éter,
+cañón de campana, bloque de eco, gong de prisa con rejas rúnicas, llave de bronce, zona de levedad y campanillas fugaces.
+Los datos para el constructor de Unity están en `Assets/_Juego/Levels/Nivel2/Nivel2_Salas.json` (con entidades, caras B,
+metas de tiempo y la especificación de valores). La escena jugable es `Assets/_Juego/Scenes/Nivel2_Torre.unity`: se construye
+sola al abrir el proyecto (o con **Purr-tales / Construir Nivel 2 (Torre)**) y queda en Build Settings, así que el nodo
+**Torre** del mapa ya la abre. Las piezas viven en `Assets/_Juego/Scripts/Torre/`. Los valores de cada pieza
+están en `Docs/Nivel2/README.md`. El arte nuevo (fondos de interior por zona, versión v2 de las piezas existentes y los
+elementos nuevos, cada PNG con su `_reglas.json`) está en `Assets/_Juego/Art/Purr-tales/Nivel2_Torre/Interior` y
+`Nivel2_Torre/Piezas_v2`, y se regenera con `Docs/Nivel2/arte/genera_arte_torre.py`.
+
 | Capa | Uso |
 |---|---|
 | `OneWay` | Andamios de madera: se pisan desde arriba y se atraviesan desde abajo; el rayo del portal pasa por ellos. |
+| `RayPass` | Rejas, senda de prisa y velo de prisa de la Torre: el gato choca con ellos y el rayo del portal los atraviesa. |

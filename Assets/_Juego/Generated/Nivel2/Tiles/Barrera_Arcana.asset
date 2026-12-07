@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Barrera_Arcana
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 6862057179056233555, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  - {fileID: -6762679640235109607, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  - {fileID: 6168431711959674783, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  - {fileID: -4424393750315613423, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  - {fileID: -3827745846111796198, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  - {fileID: -7458956732711367274, guid: 0cfb1beecb1d622479fa43e3fc62feb9, type: 3}
+  m_MinSpeed: 11
+  m_MaxSpeed: 11
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

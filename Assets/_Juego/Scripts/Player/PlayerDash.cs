@@ -58,6 +58,8 @@ namespace PurrTales
         public GameObject dashRechargeVfxPrefab;
 
         public bool IsDashing { get; private set; }
+        /// <summary>Se dispara al empezar cada dash con su dirección (bloques de campana, bloque de eco...).</summary>
+        public event System.Action<Vector2> DashStarted;
         public Vector2 DashDirection { get; private set; }
         public int Charges { get; private set; }
         public float CurrentDashSpeed { get; private set; }
@@ -131,7 +133,8 @@ namespace PurrTales
             if (input.DashPressed) lastDashPressedTime = Time.time;
 
             bool buffered = Time.time - lastDashPressedTime <= dashInputBuffer;
-            if (buffered && !IsDashing && Charges > 0 && Time.time - lastDashTime >= dashCooldown)
+            bool captured = movement != null && movement.IsCaptured;
+            if (buffered && !IsDashing && !captured && Charges > 0 && Time.time - lastDashTime >= dashCooldown)
             {
                 lastDashPressedTime = -999f;
                 StartDash(GetDashDirection());
@@ -239,6 +242,7 @@ namespace PurrTales
 
             rb.gravityScale = 0f;
             rb.linearVelocity = DashDirection * CurrentDashSpeed;
+            if (movement != null) movement.EndLaunch();
 
             if (trail != null)
             {
@@ -246,6 +250,29 @@ namespace PurrTales
                 trail.emitting = true;
             }
             RefreshTint();
+            if (DashStarted != null) DashStarted(DashDirection);
+        }
+
+        /// <summary>Dirección en 8 sentidos que tendría un dash ahora (la usan las burbujas para lanzar).</summary>
+        public Vector2 AimDirection()
+        {
+            return GetDashDirection();
+        }
+
+        /// <summary>Sube las cargas hasta <paramref name="charges"/> aunque pase de maxCharges (orbe doble).</summary>
+        public void GiveCharges(int charges)
+        {
+            if (Charges >= charges) return;
+            bool wasDepleted = Charges <= 0;
+            Charges = charges;
+            RefreshTint();
+            if (wasDepleted && dashRechargeVfxPrefab != null)
+            {
+                Transform anchor = spriteRenderer != null ? spriteRenderer.transform : transform;
+                GameObject vfx = Instantiate(dashRechargeVfxPrefab, anchor.position, Quaternion.identity);
+                AutoDestroyVFX autoDestroy = vfx.GetComponent<AutoDestroyVFX>();
+                if (autoDestroy != null) autoDestroy.followTarget = anchor;
+            }
         }
 
         void EndDash()

@@ -1,0 +1,51 @@
+{
+ "archivo": "N2_Bloques_Campana.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 7,
+ "columnas": 7,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100
+ ],
+ "etiquetas": {
+  "azul_solido": [
+   0,
+   0
+  ],
+  "azul_apagado": [
+   1,
+   1
+  ],
+  "naranja_solido": [
+   2,
+   2
+  ],
+  "naranja_apagado": [
+   3,
+   3
+  ],
+  "destello": [
+   4,
+   6
+  ]
+ },
+ "bucle": true,
+ "notas": "Bloques de campana: sólido y contorno punteado de cada color, más el destello del cambio."
+}

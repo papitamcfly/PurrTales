@@ -11,6 +11,8 @@ namespace PurrTales
     ///  · Modo Chase: espera al jugador, avisa (<see cref="warnTime"/>) y sube sin parar a <see cref="chaseSpeed"/> u/s
     ///    hasta <see cref="highY"/>. Al reaparecer vuelve a su altura inicial y espera de nuevo.
     /// Mata al contacto como el ácido estático (hitbox al 85 % del alto de tile).
+    /// Visual: la superficie usa el tile animado del ácido y el cuerpo es un volumen translúcido en degradado
+    /// (<see cref="gradientBody"/>), así la marea se lee como líquido que sube sin tapar la sala con un patrón.
     /// El objeto se coloca en el borde izquierdo de la marea (transform.position.x); el ancho es <see cref="width"/>.
     /// </summary>
     [DisallowMultipleComponent]
@@ -73,6 +75,12 @@ namespace PurrTales
         public Vector2 bubbleInterval = new Vector2(1.2f, 4f);
         public Vector2 warnBubbleInterval = new Vector2(0.1f, 0.35f);
 
+        [Header("Cuerpo limpio")]
+        [Tooltip("Dibuja el cuerpo de la marea como un volumen translúcido en degradado (se ve el fondo a través) en vez de "
+                 + "repetir el tile de ácido en toda la altura, que tapaba la sala con un patrón pesado.")]
+        public bool gradientBody = true;
+        [Range(0f, 1f)] public float bodyOpacity = 0.78f;
+
         [Header("Aviso")]
         public float warnShakeAmplitude = 0.035f;
 
@@ -105,7 +113,17 @@ namespace PurrTales
             baseY = transform.position.y;
             surface = Low;
             if (surfaceRenderer != null) HazardUtil.SetTiled(surfaceRenderer, surfaceRenderer.sprite, new Vector2(width, 1f));
-            if (bodyRenderer != null) HazardUtil.SetTiled(bodyRenderer, bodyRenderer.sprite, new Vector2(width, 1f));
+            if (bodyRenderer != null)
+            {
+                if (gradientBody)
+                {
+                    bodyRenderer.sprite = GradientSprite();
+                    bodyRenderer.drawMode = SpriteDrawMode.Sliced;
+                    bodyRenderer.size = new Vector2(width, 1f);
+                    bodyRenderer.color = new Color(1f, 1f, 1f, bodyOpacity);
+                }
+                else HazardUtil.SetTiled(bodyRenderer, bodyRenderer.sprite, new Vector2(width, 1f));
+            }
             if (mode == TideMode.Chase)
                 HazardRegistry.Register(this, "tide-chase", "EL ÁCIDO SUBE", "NO PARA DE SUBIR - SIGUE ESCALANDO, NO TE DETENGAS");
             else
@@ -256,18 +274,26 @@ namespace PurrTales
                 bodyRenderer.enabled = visible && h > 0.01f;
                 if (bodyRenderer.enabled)
                 {
-                    HazardUtil.SetTiled(bodyRenderer, bodySprite != null ? bodySprite : bodyRenderer.sprite, new Vector2(width, h));
+                    if (gradientBody)
+                    {
+                        bodyRenderer.size = new Vector2(width, h);
+                        // al subir, el volumen se aclara un poco (se ve "fresco"); quieto, vuelve a su opacidad
+                        float a = state == TideState.Rising ? Mathf.Min(1f, bodyOpacity + 0.08f) : bodyOpacity;
+                        bodyRenderer.color = new Color(1f, 1f, 1f, a);
+                    }
+                    else HazardUtil.SetTiled(bodyRenderer, bodySprite != null ? bodySprite : bodyRenderer.sprite, new Vector2(width, h));
                     bodyRenderer.transform.position = new Vector3(transform.position.x + width * 0.5f, floor + h * 0.5f, transform.position.z);
                 }
             }
             if (glow != null)
             {
-                glow.enabled = warning || (risen && state != TideState.Idle);
+                // el brillo solo avisa (y acompaña la subida); arriba y bajando ya no tapa la sala
+                glow.enabled = warning || state == TideState.Rising;
                 Color c = glow.color;
-                c.a = warning ? 0.35f + 0.2f * Mathf.Sin(Time.time * 18f) : 0.18f;
+                c.a = warning ? 0.28f + 0.14f * Mathf.Sin(Time.time * 18f) : 0.16f;
                 glow.color = c;
                 glow.transform.position = new Vector3(transform.position.x + width * 0.5f, surfPx + 0.2f, transform.position.z);
-                glow.transform.localScale = new Vector3(width * 1.1f + 1f, 1.8f, 1f);
+                glow.transform.localScale = new Vector3(width + 0.5f, 1.2f, 1f);
             }
 
             // Burbujas: más rápidas durante el aviso.
@@ -289,6 +315,46 @@ namespace PurrTales
                 nextShake = Time.time + 0.2f;
                 HazardUtil.Shake(warnShakeAmplitude, 0.22f);
             }
+        }
+
+        // ------------------------------------------------------------------ volumen en degradado
+        static Sprite gradient;
+
+        /// <summary>
+        /// Sprite de 4 × 32 px (16 px por unidad) con bandas de la paleta: línea de espuma, verde vivo y verde profundo.
+        /// Se dibuja en modo Sliced con borde superior de 10 px, así la espuma y la franja clara miden siempre lo mismo
+        /// y solo el fondo oscuro se estira con la altura de la marea.
+        /// </summary>
+        static Sprite GradientSprite()
+        {
+            if (gradient != null) return gradient;
+            const int W = 4, H = 32;
+            var tex = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            tex.filterMode = FilterMode.Point;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            Color foam = Hex(0x9BE36B, 0.95f), bright = Hex(0x3FA34D, 0.80f), mid = Hex(0x1F5A35, 0.86f), deep = Hex(0x12301F, 0.92f);
+            for (int y = 0; y < H; y++)
+            {
+                int fromTop = H - 1 - y;
+                Color col = fromTop < 1 ? foam : fromTop < 4 ? bright : fromTop < 10 ? mid : deep;
+                // tramado de 2 px entre bandas para que no se vea un corte duro
+                for (int x = 0; x < W; x++)
+                {
+                    Color cc = col;
+                    if ((fromTop == 4 || fromTop == 10) && ((x + y) & 1) == 0) cc = fromTop == 4 ? bright : mid;
+                    tex.SetPixel(x, y, cc);
+                }
+            }
+            tex.Apply(false, true);
+            gradient = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 16f, 0, SpriteMeshType.FullRect,
+                                     new Vector4(0f, 0f, 0f, 10f));
+            gradient.name = "Marea_Degradado";
+            return gradient;
+        }
+
+        static Color Hex(int rgb, float a)
+        {
+            return new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, a);
         }
 
         void FixedUpdate()

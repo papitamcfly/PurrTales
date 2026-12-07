@@ -13,6 +13,7 @@ def run(sim, script, max_t=40.0):
         try:
             next(gen)
         except StopIteration:
+            # sin más órdenes: mantener el último input unos segundos
             for _ in range(int(3.0 / S.DT)):
                 if sim.dead or sim.exited:
                     break

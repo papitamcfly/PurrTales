@@ -1,0 +1,46 @@
+{
+ "archivo": "N2_Engrane_Elevador.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 10,
+ "columnas": 10,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100
+ ],
+ "etiquetas": {
+  "plataforma": [
+   0,
+   2
+  ],
+  "engrane": [
+   3,
+   6
+  ],
+  "chispas": [
+   7,
+   9
+  ]
+ },
+ "bucle": true,
+ "notas": "Engrane elevador: plataforma (izq, centro, der), engrane que gira y chispas al arrancar."
+}

@@ -3,6 +3,20 @@ using UnityEngine;
 
 namespace PurrTales
 {
+    /// <summary>Superficie que decide en qué caras (o en qué momento) acepta un portal.</summary>
+    public interface IPortalSurfaceFilter
+    {
+        bool AcceptsPortal(Vector2 normal);
+    }
+
+    /// <summary>Superficie móvil: al salir de un portal pegado a ella, su velocidad empuja al viajero.</summary>
+    public interface IPortalHostVelocity
+    {
+        Vector2 HostVelocity { get; }
+        /// <summary>Centro de la superficie en este paso de física (el portal pegado a ella lo sigue).</summary>
+        Vector2 HostCenter { get; }
+    }
+
     /// <summary>
     /// Gestiona el par de portales (Azul / Naranja): colocación sobre PortalSurface,
     /// teletransporte con conservación de inercia y limpieza al morir.
@@ -113,7 +127,29 @@ namespace PurrTales
         public bool TryPlacePortal(PortalColor color, RaycastHit2D hit)
         {
             if (hit.collider == null || !IsPortalSurface(hit.collider)) return false;
-            return TryPlacePortal(color, hit.point, hit.normal);
+            if (!SurfaceAccepts(hit.collider, hit.normal)) return false;
+            if (!TryPlacePortal(color, hit.point, hit.normal)) return false;
+            Portal p = GetPortal(color);
+            if (p != null) p.AttachTo(hit.collider);
+            return true;
+        }
+
+        /// <summary>True si la superficie no tiene filtro o su filtro acepta un portal con esa normal.</summary>
+        public bool SurfaceAccepts(Collider2D col, Vector2 normal)
+        {
+            if (col == null) return false;
+            IPortalSurfaceFilter f = col.GetComponent<IPortalSurfaceFilter>();
+            return f == null || f.AcceptsPortal(normal);
+        }
+
+        /// <summary>Cierra los portales abiertos sobre <paramref name="host"/> (superficie que dejó de ser clara).</summary>
+        public void ClearPortalsOn(Collider2D host)
+        {
+            if (host == null) return;
+            bool any = false;
+            if (BluePortal != null && BluePortal.IsActive && BluePortal.Host == host) { BluePortal.Deactivate(); any = true; }
+            if (OrangePortal != null && OrangePortal.IsActive && OrangePortal.Host == host) { OrangePortal.Deactivate(); any = true; }
+            if (any && PortalsCleared != null) PortalsCleared();
         }
 
         public bool TryPlacePortal(PortalColor color, Vector2 point, Vector2 normal)
@@ -164,6 +200,7 @@ namespace PurrTales
             Vector2 start = point + normal * ProbeHeight;
             RaycastHit2D h = Physics2D.Raycast(start, -normal, ProbeHeight + 0.1f, surfaceProbeMask);
             if (h.collider == null || !IsPortalSurface(h.collider)) return false;
+            if (!SurfaceAccepts(h.collider, normal)) return false;
             return Mathf.Abs(h.distance - ProbeHeight) < 0.06f && Vector2.Dot(h.normal, normal) > 0.95f;
         }
 
@@ -223,6 +260,19 @@ namespace PurrTales
                 newVelocity = exitDir * speed;
                 body.linearVelocity = newVelocity;
             }
+
+            // Salida en una superficie móvil: su velocidad en la dirección de salida se suma.
+            IPortalHostVelocity hostVel = exit.Host != null ? exit.Host.GetComponentInParent<IPortalHostVelocity>() : null;
+            if (hostVel != null)
+            {
+                float push = Vector2.Dot(hostVel.HostVelocity, exitDir);
+                if (push > 0f)
+                {
+                    newVelocity += exitDir * push;
+                    body.linearVelocity = newVelocity;
+                }
+            }
+            if (movement != null) movement.OnTeleported(newVelocity);
 
             traveler.StartCooldown(teleportCooldown);
             traveler.NotifyTeleported(newVelocity);

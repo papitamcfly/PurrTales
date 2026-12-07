@@ -1,0 +1,42 @@
+{
+ "archivo": "N2_Zona_Levedad.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 10,
+ "columnas": 10,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  160,
+  160,
+  160,
+  160,
+  160,
+  160,
+  120,
+  120,
+  120,
+  120
+ ],
+ "etiquetas": {
+  "motas": [
+   0,
+   5
+  ],
+  "borde": [
+   6,
+   9
+  ]
+ },
+ "bucle": true,
+ "notas": "Zona de Levedad: motas moradas que suben despacio y borde punteado."
+}

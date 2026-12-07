@@ -1,0 +1,45 @@
+{
+ "archivo": "N2_Pinchos_Retractiles.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 5,
+ "columnas": 5,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  100,
+  200,
+  60,
+  60,
+  120
+ ],
+ "etiquetas": {
+  "escondido": [
+   0,
+   0
+  ],
+  "asoma": [
+   1,
+   1
+  ],
+  "sale": [
+   2,
+   3
+  ],
+  "brillo": [
+   4,
+   4
+  ]
+ },
+ "bucle": true,
+ "notas": "Pinchos retráctiles: asoman 2 px y brillan 0.2 s antes de salir."
+}

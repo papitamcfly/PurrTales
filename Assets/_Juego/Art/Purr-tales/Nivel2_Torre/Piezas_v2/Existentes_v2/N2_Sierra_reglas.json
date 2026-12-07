@@ -1,0 +1,39 @@
+{
+ "archivo": "N2_Sierra.png",
+ "cuadro": [
+  24,
+  24
+ ],
+ "cuadros": 7,
+ "columnas": 7,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  50,
+  50,
+  50,
+  50,
+  50,
+  50,
+  50
+ ],
+ "etiquetas": {
+  "gira": [
+   0,
+   3
+  ],
+  "chispas": [
+   4,
+   6
+  ]
+ },
+ "bucle": true,
+ "notas": "Sierra en riel: gira siempre (4 cuadros) y suelta chispas al tocar el riel."
+}

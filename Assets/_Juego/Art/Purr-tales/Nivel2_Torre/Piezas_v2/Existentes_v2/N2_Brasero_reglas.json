@@ -1,0 +1,47 @@
+{
+ "archivo": "N2_Brasero.png",
+ "cuadro": [
+  16,
+  48
+ ],
+ "cuadros": 11,
+ "columnas": 11,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  75,
+  75,
+  75,
+  75,
+  100
+ ],
+ "etiquetas": {
+  "llama": [
+   0,
+   5
+  ],
+  "aviso": [
+   6,
+   9
+  ],
+  "apagado": [
+   10,
+   10
+  ]
+ },
+ "bucle": true,
+ "notas": "Brasero y llamarada de 3 tiles (hacia arriba; rotar para otras direcciones). Aviso de chispas 0.3 s antes."
+}

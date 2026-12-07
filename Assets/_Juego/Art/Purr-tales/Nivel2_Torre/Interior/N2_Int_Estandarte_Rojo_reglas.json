@@ -1,0 +1,36 @@
+{
+ "archivo": "N2_Int_Estandarte_Rojo.png",
+ "cuadro": [
+  16,
+  40
+ ],
+ "cuadros": 8,
+ "columnas": 8,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   7
+  ]
+ },
+ "bucle": true,
+ "notas": "Estandarte que ondea (8 cuadros). También sirve como decoración en las salas."
+}

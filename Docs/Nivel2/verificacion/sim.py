@@ -1,12 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Simulador de la física de Purr-tales — Nivel 2: La Torre (Ascenso).
-Réplica exacta de PlayerMovement.cs, PlayerDash.cs (incluyendo Wavedash, Hyperdash y Wall Bounce),
-PortalManager/PortalGun, más las mecánicas exclusivas de la Torre:
-  - Plataformas que se desmoronan (D): sólidas al pisarlas, tiemblan 0.50 s, colapsan y reaparecen en 2.50 s.
-  - Armadura animada (A): patrulla horizontalmente su cornisa; tocarla sin dash mata, atravesarla con dash
-    la derrota y recarga el dash.
-  - Transiciones verticales (B/T) y horizontales (L/R), más meta (M).
+Simulador de la física de Purr-tales (port de PlayerMovement, PlayerDash, PortalManager/PortalGun).
+Sirve para comprobar que cada sala del plano se puede pasar con una solución concreta (TAS) y
+que las salas "solo con portal" no se pueden pasar sin él.
 
 Mundo: x a la derecha, y hacia ARRIBA, 1 tile = 1 unidad. La sala ASCII (fila 0 = arriba)
 se convierte: el tile (c, r) ocupa x∈[c, c+1], y∈[H-r-1, H-r].
@@ -16,7 +12,7 @@ import math
 
 DT = 0.02
 G = 9.81
-# ---- PlayerMovement (valores exactos de la escena / Nivel 1) ----
+# ---- PlayerMovement (valores de la escena) ----
 MAX_RUN = 9.0
 GROUND_ACC, GROUND_DEC = 95.0, 120.0
 AIR_ACC, AIR_DEC = 70.0, 40.0
@@ -41,14 +37,7 @@ DASH_SPEED = 22.0
 DASH_TIME = 0.16
 DASH_END = 0.55
 DASH_COOLDOWN = 0.05
-DASH_BUFFER = 0.08
 REDIRECT_LOCK = 0.15
-# ---- Wavedash / Hyperdash / Wall Bounce (PlayerDash.cs) ----
-WAVEDASH_VX = 25.0
-WAVEDASH_JUMP_SCALE = 0.85
-WALL_BOUNCE_VY_SCALE = 1.2
-WALL_WAVEDASH_VX_SCALE = 1.0
-WAVEDASH_MIN_AIR = 0.05
 # ---- Portales ----
 PORTAL_W = 1.6
 TRIGGER_W, TRIGGER_D = 1.44, 0.6
@@ -59,12 +48,7 @@ EXIT_CLEAR = 0.15
 GUN_RANGE = 40.0
 # ---- Jugador ----
 PW, PH = 0.70, 0.85
-# ---- Mecánicas Nivel 2: Torre ----
-CRUMBLE_SHAKE = 0.50
-CRUMBLE_RESPAWN = 2.50
-ARMOR_W, ARMOR_H = 0.90, 1.25
-ARMOR_SPEED = 2.2
-# ---- Enemigos heredados (compatibilidad) ----
+# ---- Enemigos (diseño propuesto) ----
 BAT_R = 0.45
 SLIME_W, SLIME_H = 0.8, 0.6
 SLIME_BOUNCE = 11.0
@@ -94,12 +78,11 @@ class Inputs:
 
 
 class Room:
-    def __init__(self, rows, exit_side, goal=None):
+    def __init__(self, rows, exit_side, exit_rows=None):
         self.rows = rows
         self.h = len(rows)
         self.w = len(rows[0])
         self.exit_side = exit_side
-        self.goal = goal  # (gx, gy) si exit_side == "M"
 
     def cell(self, cx, cy):
         """Tile en coordenadas de mundo (cx, cy enteros, cy hacia arriba)."""
@@ -109,26 +92,8 @@ class Room:
         return self.rows[r][cx]
 
 
-class CrumbleGroup:
-    def __init__(self, gid, cells):
-        self.id = gid
-        self.cells = cells       # set de (cx, cy)
-        self.state = "intact"    # intact | shaking | gone
-        self.timer = 0.0
-
-
-class Armor:
-    def __init__(self, x, y_floor, min_x, max_x, direction=1):
-        self.x = x
-        self.y = y_floor
-        self.min_x = min_x
-        self.max_x = max_x
-        self.dir = direction if max_x - min_x > 0.35 else 0
-        self.alive = True
-
-
 class Sim:
-    def __init__(self, room, spawn, bats=(), slimes=(), armors=(), gems=()):
+    def __init__(self, room, spawn, bats=(), slimes=(), gems=()):
         self.room = room
         self.x, self.y = spawn  # centro del jugador
         self.vx = self.vy = 0.0
@@ -153,94 +118,31 @@ class Sim:
         self.dash_dir = (1.0, 0.0)
         self.dash_speed = DASH_SPEED
         self.dash_end_t = 0.0
-        self.dash_start_t = -999.0
-        self.dash_started_in_air = False
-        self.dash_touched_ground = False
-        self.dash_air_duration = 0.0
-        self.require_air_before_recharge = False
         self.last_dash_t = -999.0
-        self.last_dash_pressed = -999.0
         self.charges = 1
         self.redirected = False
-        self.preserved = False
         # portales
         self.portals = {}  # color -> (px, py, nx, ny)
         self.portal_cd_until = -999.0
         self.prestep = (0.0, 0.0)
         self.teleports = 0
-        # plataformas que se desmoronan (agrupadas por tramo horizontal contiguo)
-        self.crumble_groups = []
-        self.crumble_by_cell = {}
-        self._init_crumbles()
         # entidades
-        self.bats = [list(b) + [True] for b in bats]
-        self.slimes = [list(s) + [True] for s in slimes]
-        self.armors = [self._make_armor(ax, ay) for (ax, ay) in armors]
+        self.bats = [list(b) + [True] for b in bats]      # (x, y, vivo)
+        self.slimes = [list(s) + [True] for s in slimes]  # (x, y_suelo, vivo)
         self.gems = [list(g) + [False] for g in gems]
         self.dead = False
         self.death_reason = ""
         self.exited = False
         self.trace = []
 
-    def _init_crumbles(self):
-        gid = 0
-        for cy in range(self.room.h):
-            cx = 0
-            while cx < self.room.w:
-                if self.room.cell(cx, cy) == "D":
-                    cells = set()
-                    while cx < self.room.w and self.room.cell(cx, cy) == "D":
-                        cells.add((cx, cy))
-                        cx += 1
-                    grp = CrumbleGroup(gid, cells)
-                    self.crumble_groups.append(grp)
-                    for cell in cells:
-                        self.crumble_by_cell[cell] = grp
-                    gid += 1
-                else:
-                    cx += 1
-
-    def _make_armor(self, ax, ay):
-        """Calcula los límites de patrulla horizontal de una armadura sobre su cornisa."""
-        cx0 = int(math.floor(ax))
-        cy_floor = int(round(ay))
-        floor_kinds = SOLID | {"=", "D"}
-
-        def walkable(cx):
-            if cx < 0 or cx >= self.room.w:
-                return False
-            below = self.room.cell(cx, cy_floor - 1)
-            at = self.room.cell(cx, cy_floor)
-            above = self.room.cell(cx, cy_floor + 1)
-            return (below in floor_kinds) and (at not in SOLID | HAZARD) and (above not in SOLID | HAZARD)
-
-        lx = cx0
-        while walkable(lx - 1):
-            lx -= 1
-        rx = cx0
-        while walkable(rx + 1):
-            rx += 1
-        min_x = lx + 0.5
-        max_x = rx + 0.5
-        if max_x < min_x:
-            min_x = max_x = ax
-        return Armor(ax, float(cy_floor), min_x, max_x, 1)
-
     # ------------------------------------------------------------ geometría
     def aabb(self):
         return (self.x - PW / 2, self.y - PH / 2, self.x + PW / 2, self.y + PH / 2)
 
-    def is_crumble_solid(self, cx, cy):
-        grp = self.crumble_by_cell.get((cx, cy))
-        return grp is not None and grp.state != "gone"
-
-    def overlaps(self, x0, y0, x1, y1, kinds, include_crumble=False):
+    def overlaps(self, x0, y0, x1, y1, kinds):
         for cx in range(int(math.floor(x0)), int(math.floor(x1 - 1e-9)) + 1):
             for cy in range(int(math.floor(y0)), int(math.floor(y1 - 1e-9)) + 1):
-                c = self.room.cell(cx, cy)
-                if c in kinds:
-                    return True
-                if include_crumble and c == "D" and self.is_crumble_solid(cx, cy):
+                if self.room.cell(cx, cy) in kinds:
                     return True
         return False
 
@@ -248,33 +150,21 @@ class Sim:
         c = self.room.cell(cx, cy)
         if c in SOLID:
             return True
-        if c == "D":
-            return self.is_crumble_solid(cx, cy)
         if c == "=" and moving_down_from is not None:
             return moving_down_from >= cy + 1 - 1e-6
         return False
 
-    def check_ground(self, trigger_crumble=False):
+    def check_ground(self):
         x0, y0, x1, y1 = self.aabb()
         w = PW * 0.9
         bx0, bx1, by0, by1 = self.x - w / 2, self.x + w / 2, y0 - GROUND_CHECK, y0
-        hit = False
+        if self.overlaps(bx0, by0, bx1, by1, SOLID):
+            return True
         for cx in range(int(math.floor(bx0)), int(math.floor(bx1 - 1e-9)) + 1):
             for cy in range(int(math.floor(by0)), int(math.floor(by1 - 1e-9)) + 1):
-                c = self.room.cell(cx, cy)
-                if c in SOLID:
-                    hit = True
-                elif c == "D" and self.is_crumble_solid(cx, cy) and y0 >= cy + 1 - 0.12:
-                    hit = True
-                    if trigger_crumble:
-                        grp = self.crumble_by_cell[(cx, cy)]
-                        if grp.state == "intact":
-                            grp.state = "shaking"
-                            grp.timer = self.t + CRUMBLE_SHAKE
-                            self.trace.append(("desmorona", grp.id, round(self.t, 2)))
-                elif c == "=" and y0 >= cy + 1 - 0.05:
-                    hit = True
-        return hit
+                if self.room.cell(cx, cy) == "=" and y0 >= cy + 1 - 0.05:
+                    return True
+        return False
 
     def check_wall(self):
         x0, y0, x1, y1 = self.aabb()
@@ -293,44 +183,27 @@ class Sim:
     def step(self):
         inp = self.inp
         t = self.t
-
-        # ---- Update(): input de salto/dash/portal ----
+        # ---- Update(): input de salto/dash (PlayerMovement.Update / PlayerDash.Update) ----
         if inp.jump_pressed:
             self.last_jump_pressed = t
         if self.prev_jump_held and not inp.jump_held:
             self.pending_cut = True
         self.prev_jump_held = inp.jump_held
-        if inp.dash_pressed:
-            self.last_dash_pressed = t
-
         if self.dashing:
             if abs(self.dash_dir[0]) > 0.01:
                 self.facing = 1 if self.dash_dir[0] > 0 else -1
         elif t >= self.hlock_until and abs(inp.mx) > 0.2:
             self.facing = 1 if inp.mx > 0 else -1
-
-        dash_buffered = (t - self.last_dash_pressed) <= DASH_BUFFER
-        if dash_buffered and not self.dashing and self.charges > 0 and t - self.last_dash_t >= DASH_COOLDOWN:
-            self.last_dash_pressed = -999.0
+        if inp.dash_pressed and not self.dashing and self.charges > 0 and t - self.last_dash_t >= DASH_COOLDOWN:
             self.start_dash()
-
         if inp.fire:
             self.fire(*inp.fire)
-        jump_pressed_this_step = inp.jump_pressed
         inp.jump_pressed = False
         inp.dash_pressed = False
         inp.fire = None
 
-        # ---- Actualizar plataformas que se desmoronan ----
-        for grp in self.crumble_groups:
-            if grp.state == "shaking" and t >= grp.timer - 1e-9:
-                grp.state = "gone"
-                grp.timer = t + CRUMBLE_RESPAWN
-            elif grp.state == "gone" and t >= grp.timer - 1e-9:
-                grp.state = "intact"
-
         # ---- FixedUpdate de PlayerMovement ----
-        self.grounded = self.check_ground(trigger_crumble=(self.vy <= 0.1)) and self.vy <= 0.1
+        self.grounded = self.check_ground() and self.vy <= 0.1
         self.touch_wall, self.wall_side = self.check_wall()
         if self.grounded:
             self.last_grounded = t
@@ -340,40 +213,12 @@ class Sim:
             self.last_wall_side = self.wall_side
 
         if self.dashing:
-            # Seguimiento de tiempo en aire para recarga de Wavedash / Wall Bounce
-            if self.dash_started_in_air and not self.dash_touched_ground:
-                if self.grounded or self.check_ground():
-                    self.dash_touched_ground = True
-                    self.dash_air_duration = t - self.dash_start_t
-                else:
-                    self.dash_air_duration = t - self.dash_start_t
-
-            # Jump-cancel durante dash: Wavedash / Hyperdash / Wall Bounce / Wall Wavedash
-            jump_req = (t - self.last_jump_pressed <= BUFFER) or jump_pressed_this_step
-            cancelled = False
-            if jump_req:
-                touches_ground = self.grounded or self.check_ground() or (t - self.last_grounded <= COYOTE)
-                valid_ground_dir = self.dash_dir[1] < -0.1 or (touches_ground and abs(self.dash_dir[0]) > 0.1)
-                if touches_ground and valid_ground_dir:
-                    self.execute_wavedash()
-                    cancelled = True
-                else:
-                    tw, ws = self.check_wall()
-                    touches_wall = (self.touch_wall and not self.grounded) or tw or (t - self.last_wall <= WALL_COYOTE and self.last_wall_side != 0)
-                    if ws == 0:
-                        ws = self.wall_side if self.wall_side != 0 else self.last_wall_side
-                    if touches_wall and ws != 0:
-                        self.execute_wall_wavedash(ws)
-                        cancelled = True
-
-            if not cancelled:
-                self.wall_sliding = False
-                self.pending_cut = False
-                self.gs = 0.0
-                self.vx = self.dash_dir[0] * self.dash_speed
-                self.vy = self.dash_dir[1] * self.dash_speed
-                if t >= self.dash_end_t - 1e-9:
-                    self.end_dash()
+            # PlayerDash.FixedUpdate
+            self.gs = 0.0
+            self.vx = self.dash_dir[0] * self.dash_speed
+            self.vy = self.dash_dir[1] * self.dash_speed
+            if t >= self.dash_end_t - 1e-9:
+                self.end_dash()
         else:
             vx, vy = self.vx, self.vy
             mx = inp.mx if abs(inp.mx) >= 0.2 else 0
@@ -426,12 +271,8 @@ class Sim:
             elif vy < -MAX_FALL:
                 vy = -MAX_FALL
             self.vx, self.vy = vx, vy
-
-            # recarga del dash en el suelo (respetando require_air_before_recharge tras Hyperdash)
-            if self.require_air_before_recharge:
-                if not self.grounded and not self.check_ground():
-                    self.require_air_before_recharge = False
-            elif self.grounded and self.charges < 1 and t - self.last_dash_t > 0.02:
+            # recarga del dash en el suelo
+            if self.grounded and self.charges < 1 and t - self.last_dash_t > 0.02:
                 self.charges = 1
 
         # PortalTraveler (orden 1000): velocidad previa al paso de física
@@ -442,23 +283,11 @@ class Sim:
         self.move_axis(self.vx * DT, 0)
         self.move_axis(0, self.vy * DT)
 
-        # ---- Movimiento de armaduras patrullando ----
-        for a in self.armors:
-            if not a.alive or a.dir == 0:
-                continue
-            a.x += a.dir * ARMOR_SPEED * DT
-            if a.x >= a.max_x:
-                a.x = a.max_x
-                a.dir = -1
-            elif a.x <= a.min_x:
-                a.x = a.min_x
-                a.dir = 1
-
         # ---- Triggers ----
         self.check_portals()
         self.check_entities()
         if self.hazard_hit():
-            self.die("pinchos")
+            self.die("pinchos/ácido")
         if self.y < -2:
             self.die("caída al vacío")
         self.check_exit()
@@ -466,7 +295,7 @@ class Sim:
         self.trace.append((self.x, self.y))
 
     def hazard_hit(self):
-        """Pinchos: hitbox de medio tile del lado de la base (como Celeste)."""
+        """Pinchos: hitbox de medio tile del lado de la base (como Celeste). Ácido: tile completo."""
         m = 0.06
         x0, y0, x1, y1 = self.aabb()
         x0, y0, x1, y1 = x0 + m, y0 + m, x1 - m, y1 - m
@@ -529,7 +358,7 @@ class Sim:
                     self.vy = 0.0
                 return
 
-    # ------------------------------------------------------------ dash / wavedash / wall-bounce
+    # ------------------------------------------------------------ dash
     def dash_direction(self):
         mx, my = self.inp.mx, self.inp.my
         if math.hypot(mx, my) < 0.3:
@@ -537,12 +366,6 @@ class Sim:
         step = math.pi / 4
         a = round(math.atan2(my, mx) / step) * step
         return (math.cos(a), math.sin(a))
-
-    def can_wavedash_recharge(self):
-        if not self.dash_started_in_air:
-            return False
-        air_t = self.dash_air_duration if self.dash_touched_ground else (self.t - self.dash_start_t)
-        return air_t >= WAVEDASH_MIN_AIR - 1e-9
 
     def start_dash(self):
         d = self.dash_direction()
@@ -556,19 +379,12 @@ class Sim:
         self.dash_speed = prev if self.preserved else DASH_SPEED
         self.dash_end_t = self.t + DASH_TIME
         self.last_dash_t = self.t
-        self.dash_start_t = self.t
-        self.dash_started_in_air = not self.grounded and not self.check_ground()
-        self.dash_touched_ground = False
-        self.dash_air_duration = 0.0
         self.gs = 0.0
         self.vx = d[0] * self.dash_speed
         self.vy = d[1] * self.dash_speed
 
     def end_dash(self):
         self.dashing = False
-        self.dash_started_in_air = False
-        self.dash_touched_ground = False
-        self.dash_air_duration = 0.0
         if self.redirected:
             self.vx = self.dash_dir[0] * self.dash_speed
             self.vy = self.dash_dir[1] * self.dash_speed
@@ -581,62 +397,9 @@ class Sim:
             self.vy = self.dash_dir[1] * self.dash_speed * DASH_END
         self.gs = BASE_GS
 
-    def execute_wavedash(self):
-        is_from_air = self.can_wavedash_recharge()
-        self.dashing = False
-        self.redirected = False
-        self.last_dash_pressed = -999.0
-        dir_x = sign(self.dash_dir[0]) if abs(self.dash_dir[0]) >= 0.01 else self.facing
-        self.gs = BASE_GS
-        self.vx = dir_x * WAVEDASH_VX
-        self.vy = JUMP_V * WAVEDASH_JUMP_SCALE
-        if is_from_air:
-            self.charges = 1
-        else:
-            self.charges = 0
-            self.require_air_before_recharge = True
-        self.dash_started_in_air = False
-        self.dash_touched_ground = False
-        self.dash_air_duration = 0.0
-        self.facing = int(dir_x)
-        self.jump_rising = True
-        self.last_grounded = -999.0
-        self.consume_jump()
-        self.trace.append(("wavedash" if is_from_air else "hyperdash", round(self.t, 2)))
-
-    def execute_wall_wavedash(self, wall_side):
-        is_from_air = self.can_wavedash_recharge()
-        self.dashing = False
-        self.redirected = False
-        self.last_dash_pressed = -999.0
-        away = -wall_side if wall_side != 0 else -self.facing
-        is_upward = self.dash_dir[1] > 0.1
-        self.gs = BASE_GS
-        if is_upward:
-            self.vx = away * (WAVEDASH_VX * 0.45)
-            self.vy = JUMP_V * WALL_BOUNCE_VY_SCALE
-        else:
-            self.vx = away * (WAVEDASH_VX * WALL_WAVEDASH_VX_SCALE)
-            self.vy = JUMP_V * WAVEDASH_JUMP_SCALE
-        if is_from_air:
-            self.charges = 1
-        else:
-            self.charges = 0
-            self.require_air_before_recharge = True
-        self.dash_started_in_air = False
-        self.dash_touched_ground = False
-        self.dash_air_duration = 0.0
-        self.facing = away
-        self.jump_rising = True
-        self.last_wall = -999.0
-        self.last_grounded = -999.0
-        self.consume_jump()
-        self.hlock_until = max(self.hlock_until, self.t + WJ_LOCK)
-        self.trace.append(("wallbounce" if is_upward else "wallwavedash", round(self.t, 2)))
-
     # ------------------------------------------------------------ portales
     def raycast(self, ox, oy, tx, ty):
-        """Primer tile sólido/peligro que toca el rayo. Devuelve (cx, cy, nx, ny, hx, hy, ch) o None."""
+        """Primer tile sólido/peligro que toca el rayo. Devuelve (cx, cy, nx, ny, hx, hy) o None."""
         dx, dy = tx - ox, ty - oy
         L = math.hypot(dx, dy)
         if L < 1e-6:
@@ -662,16 +425,15 @@ class Sim:
                 cy += stepy
                 n = (0, -stepy)
             c = self.room.cell(cx, cy)
-            if c in SOLID or c in HAZARD or (c == "D" and self.is_crumble_solid(cx, cy)):
+            if c in SOLID or c in HAZARD:
                 return (cx, cy, n[0], n[1], ox + dx * tt, oy + dy * tt, c)
         return None
 
     def surface_under(self, px, py, nx, ny):
+        # El punto debe estar sobre una cara P expuesta con normal (nx, ny).
         inside = (math.floor(px - nx * 0.05), math.floor(py - ny * 0.05))
         outside = (math.floor(px + nx * 0.2), math.floor(py + ny * 0.2))
-        out_ch = self.room.cell(*outside)
-        out_blocked = (out_ch in SOLID | HAZARD) or (out_ch == "D" and self.is_crumble_solid(*outside))
-        return self.room.cell(*inside) == "P" and not out_blocked
+        return self.room.cell(*inside) == "P" and self.room.cell(*outside) not in SOLID | HAZARD
 
     def fire(self, color, target):
         hit = self.raycast(self.x, self.y, target[0], target[1])
@@ -764,20 +526,6 @@ class Sim:
                 self.trace.append(("slime-dash", round(self.t, 2)))
             else:
                 self.die("slime")
-        for a in self.armors:
-            if not a.alive:
-                continue
-            ax0, ax1 = a.x - ARMOR_W / 2, a.x + ARMOR_W / 2
-            ay0, ay1 = a.y, a.y + ARMOR_H
-            if x1 < ax0 or x0 > ax1 or y1 < ay0 or y0 > ay1:
-                continue
-            if self.dashing:
-                a.alive = False
-                self.charges = 1
-                self.require_air_before_recharge = False
-                self.trace.append(("armadura", round(self.t, 2)))
-            else:
-                self.die("armadura animada")
         for g in self.gems:
             if not g[2] and x0 <= g[0] <= x1 and y0 - 0.3 <= g[1] <= y1 + 0.3:
                 g[2] = True
@@ -795,12 +543,7 @@ class Sim:
             self.exited = True
         elif side == "L" and self.x < -0.1:
             self.exited = True
-        elif side == "M" and self.room.goal is not None:
-            gx, gy = self.room.goal
-            x0, y0, x1, y1 = self.aabb()
-            if x1 >= gx - 0.55 and x0 <= gx + 0.55 and y1 >= gy - 0.55 and y0 <= gy + 0.55:
-                self.exited = True
+        elif side == "B" and self.y < 0.5 and self.x > 0:
+            pass
         if side != "L" and self.x < -0.3:
             self.die("salió por la izquierda")
-        if side != "R" and self.x > self.room.w + 0.3:
-            self.die("salió por la derecha")

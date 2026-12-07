@@ -1,0 +1,22 @@
+{
+ "archivo": "N2_Int_Polvo.png",
+ "cuadro": [
+  320,
+  180
+ ],
+ "cuadros": 8,
+ "pixeles_por_unidad": 16,
+ "filtro": "Point",
+ "duracion_ms": [
+  160,
+  160,
+  160,
+  160,
+  160,
+  160,
+  160,
+  160
+ ],
+ "parallax": 0.9,
+ "notas": "Polvo flotando en el aire de la torre (capa de partículas, 8 cuadros)."
+}

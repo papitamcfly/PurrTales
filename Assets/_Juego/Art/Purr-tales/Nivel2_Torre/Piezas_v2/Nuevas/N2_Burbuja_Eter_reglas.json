@@ -1,0 +1,57 @@
+{
+ "archivo": "N2_Burbuja_Eter.png",
+ "cuadro": [
+  24,
+  24
+ ],
+ "cuadros": 17,
+ "columnas": 17,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  120,
+  120,
+  120,
+  120,
+  120,
+  120,
+  50,
+  50,
+  50,
+  50,
+  50,
+  50,
+  50,
+  50,
+  300,
+  300,
+  300
+ ],
+ "etiquetas": {
+  "flota": [
+   0,
+   5
+  ],
+  "atrapa": [
+   6,
+   9
+  ],
+  "estalla": [
+   10,
+   13
+  ],
+  "reaparece": [
+   14,
+   16
+  ]
+ },
+ "bucle": true,
+ "notas": "Burbuja de Éter: flota, se aprieta al atrapar (0.2 s), estalla al disparar y reaparece en 1 s."
+}

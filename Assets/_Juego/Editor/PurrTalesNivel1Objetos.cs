@@ -252,7 +252,7 @@ namespace PurrTales.EditorTools
             tide.chaseDelay = D(o.delay, 0.5f);
             tide.clock.activeRect = CellRect(r, o.trigger, roomRect);
 
-            SpriteRenderer body = NewSprite(c, go.transform, "Cuerpo", c.art.acidBody[0], Vector3.zero, -3)   // detrás del terreno: los pilares quedan delante de la marea;
+            SpriteRenderer body = NewSprite(c, go.transform, "Cuerpo", c.art.acidBody[0], Vector3.zero, -3);   // detrás del terreno: los pilares quedan delante de la marea;
             SpriteRenderer top = NewSprite(c, go.transform, "Superficie", c.art.acidTop[0], Vector3.zero, -2);
             body.drawMode = SpriteDrawMode.Tiled; body.tileMode = SpriteTileMode.Continuous; body.size = new Vector2(width, 1f);
             top.drawMode = SpriteDrawMode.Tiled; top.tileMode = SpriteTileMode.Continuous; top.size = new Vector2(width, 1f);

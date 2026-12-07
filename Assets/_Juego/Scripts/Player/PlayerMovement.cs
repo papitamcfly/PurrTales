@@ -80,6 +80,35 @@ namespace PurrTales
         public float wavedashJumpScale { get { return dash != null ? dash.wavedashJumpScale : 0.85f; } }
         public float wavedashMinAirTime { get { return dash != null ? dash.wavedashMinAirTime : 0.05f; } }
 
+        // ---------- Extensiones de la Torre (Nivel 2) ----------
+        // Las ponen las piezas del nivel cada paso de física (TowerPlayer); fuera de la Torre quedan neutras.
+        [System.NonSerialized] public float gravityMultiplier = 1f;
+        [System.NonSerialized] public float fallSpeedCap;            // 0 = usa maxFallSpeed
+        [System.NonSerialized] public int slickSurface;              // 0 normal · 1 senda de prisa · 2 escarcha lunar
+        [System.NonSerialized] public float frostAccelFraction = 0.25f;
+        [System.NonSerialized] public float frostDeceleration = 3f;
+        [System.NonSerialized] public bool updraft;                  // viento hacia arriba
+        [Header("Torre: impulso de plataformas")]
+        [Tooltip("Velocidad máxima que se hereda de una plataforma móvil al saltar.")]
+        public float liftCap = 14f;
+        [Tooltip("El impulso de la plataforma se conserva este tiempo después de que frena.")]
+        public float liftGrace = 0.12f;
+
+        /// <summary>Atrapado en una burbuja o un cañón: quieto, sin gravedad ni control.</summary>
+        public bool IsCaptured { get; private set; }
+        /// <summary>Lanzado por una burbuja o un cañón: vuela recto sin gravedad.</summary>
+        public bool IsLaunching { get { return Time.time < launchUntil; } }
+        Vector2 captureAt;
+        Vector2 launchVelocity;
+        float launchUntil = -999f;
+        Vector2 platformVelocity;
+        float platformVelocityTime = -999f;
+        float momentumUntil = -999f;
+        int momentumDir;
+
+        /// <summary>Impulso de runa activo: en el piso no se frena mientras no se presione al lado contrario.</summary>
+        public bool HasMomentum { get { return Time.time < momentumUntil; } }
+
         float lastGroundedTime = -999f;
         float lastJumpPressedTime = -999f;
         float lastWallTime = -999f;
@@ -180,6 +209,17 @@ namespace PurrTales
             float now = Time.time;
             UpdateCollisionChecks();
 
+            if (IsCaptured)
+            {
+                rb.gravityScale = 0f;
+                rb.linearVelocity = Vector2.zero;
+                rb.position = captureAt;
+                IsWallSliding = false;
+                pendingJumpCut = false;
+                isJumpRising = false;
+                return;
+            }
+
             if (IsGrounded)
             {
                 lastGroundedTime = now;
@@ -225,7 +265,26 @@ namespace PurrTales
                 return;
             }
 
+            // ---------- Lanzamiento de burbuja / cañón ----------
+            if (now < launchUntil)
+            {
+                Vector2 cur = rb.linearVelocity;
+                bool hit = (cur - launchVelocity).sqrMagnitude > 0.25f;          // chocó contra algo: termina
+                bool jumpOut = IsGrounded && now - lastJumpPressedTime <= jumpBufferTime;
+                if (!hit && !jumpOut)
+                {
+                    rb.gravityScale = 0f;
+                    rb.linearVelocity = launchVelocity;
+                    pendingJumpCut = false;
+                    isJumpRising = false;
+                    IsWallSliding = false;
+                    return;
+                }
+                launchUntil = -999f;
+            }
+
             Vector2 v = rb.linearVelocity;
+            float vx0 = v.x;
             float inputX = input != null ? input.Move.x : 0f;
             if (Mathf.Abs(inputX) < inputDeadzone) inputX = 0f;
 
@@ -279,6 +338,39 @@ namespace PurrTales
                 }
 
                 v.x = Mathf.MoveTowards(v.x, target, accel * Time.fixedDeltaTime);
+
+                // Impulso de runa: conserva la velocidad unos instantes (sin frenado en el piso).
+                if (now < momentumUntil && Mathf.Abs(vx0) > maxRunSpeed && Mathf.Sign(vx0) == momentumDir &&
+                    !(hasInput && Mathf.Sign(inputX) != momentumDir))
+                    v.x = vx0;
+
+                // Senda de prisa y escarcha lunar: sostener la dirección no frena; en la escarcha casi no hay fricción.
+                if (IsGrounded && slickSurface != 0)
+                {
+                    bool same = hasInput && Mathf.Sign(inputX) == Mathf.Sign(vx0);
+                    if (slickSurface == 1 && Mathf.Abs(vx0) > maxRunSpeed && !(hasInput && !same))
+                    {
+                        v.x = vx0;     // senda de prisa: no frena salvo que presiones al lado contrario
+                    }
+                    else if (same && Mathf.Abs(vx0) > maxRunSpeed)
+                    {
+                        v.x = vx0;
+                    }
+                    else if (slickSurface == 2)
+                    {
+                        if (!hasInput)
+                        {
+                            v.x = Mathf.MoveTowards(vx0, 0f, frostDeceleration * Time.fixedDeltaTime);
+                        }
+                        else
+                        {
+                            float top = Mathf.Max(maxRunSpeed, same ? Mathf.Abs(vx0) : 0f);
+                            float acc = groundAcceleration * frostAccelFraction;
+                            if (Mathf.Abs(vx0) > 0.01f && !same) acc *= turnMultiplier;
+                            v.x = Mathf.MoveTowards(vx0, Mathf.Sign(inputX) * top, acc * Time.fixedDeltaTime);
+                        }
+                    }
+                }
             }
 
             // ---------- Wall Slide ----------
@@ -286,18 +378,26 @@ namespace PurrTales
             IsWallSliding = !IsGrounded && pushingIntoWall && v.y < 0f;
 
             // ---------- Gravedad ----------
-            float g = baseGravityScale;
+            float g = baseGravityScale * gravityMultiplier;
             if (v.y < 0f) g *= fallGravityMultiplier;
             rb.gravityScale = g;
+            float fallCap = fallSpeedCap > 0f ? fallSpeedCap : maxFallSpeed;
 
             if (IsWallSliding)
             {
                 if (v.y < -wallSlideMaxSpeed)
                     v.y = Mathf.MoveTowards(v.y, -wallSlideMaxSpeed, wallSlideDeceleration * Time.fixedDeltaTime);
             }
-            else if (v.y < -maxFallSpeed)
+            else if (v.y < -fallCap)
             {
-                v.y = -maxFallSpeed;
+                v.y = -fallCap;
+            }
+
+            // Corriente de aire hacia arriba: empuja hasta ~7 u/s (compensa la gravedad de este paso).
+            if (updraft)
+            {
+                float gStep = Mathf.Abs(Physics2D.gravity.y) * g * Time.fixedDeltaTime;
+                v.y = Mathf.Min(v.y + 55f * Time.fixedDeltaTime, Mathf.Max(v.y, 7f)) + gStep;
             }
 
             rb.linearVelocity = v;
@@ -306,6 +406,12 @@ namespace PurrTales
         void DoJump(ref Vector2 v)
         {
             v.y = JumpVelocity;
+            // Impulso heredado de la plataforma (riel, engrane, contrapeso, bloque de eco).
+            if (Time.time - platformVelocityTime <= liftGrace)
+            {
+                v.x += Mathf.Clamp(platformVelocity.x, -liftCap, liftCap);
+                v.y += Mathf.Clamp(platformVelocity.y, 0f, liftCap);
+            }
             isJumpRising = true;
             ConsumeJump();
             lastGroundedTime = -999f;
@@ -446,9 +552,86 @@ namespace PurrTales
             horizontalLockUntil = -999f;
         }
 
+        // ------------------------------------------------------------------ Torre
+
+        /// <summary>Lo llaman las plataformas móviles mientras el gato va parado encima.</summary>
+        public void SetPlatformVelocity(Vector2 velocity)
+        {
+            platformVelocity = velocity;
+            platformVelocityTime = Time.time;
+        }
+
+        /// <summary>
+        /// Impulso (runa): lleva la velocidad horizontal a <paramref name="speed"/> en <paramref name="dir"/> si va más lento
+        /// y la sostiene <paramref name="keep"/> segundos sin frenado en el piso.
+        /// </summary>
+        public void Boost(int dir, float speed, float keep)
+        {
+            if (rb == null || dir == 0) return;
+            Vector2 v = rb.linearVelocity;
+            if (v.x * dir < speed) v.x = dir * speed;
+            rb.linearVelocity = v;
+            momentumDir = dir;
+            momentumUntil = Time.time + keep;
+            FacingDirection = dir;
+        }
+
+        /// <summary>Atrapa al gato en un punto (burbuja de éter, cañón de campana).</summary>
+        public void Capture(Vector2 at)
+        {
+            IsCaptured = true;
+            captureAt = at;
+            launchUntil = -999f;
+            if (dash != null && dash.IsDashing) dash.CancelDash();
+            if (rb != null)
+            {
+                rb.position = at;
+                rb.linearVelocity = Vector2.zero;
+                rb.gravityScale = 0f;
+            }
+        }
+
+        /// <summary>Suelta al gato y lo lanza recto, sin gravedad, durante <paramref name="duration"/> segundos.</summary>
+        public void Launch(Vector2 velocity, float duration)
+        {
+            IsCaptured = false;
+            launchVelocity = velocity;
+            launchUntil = Time.time + duration;
+            lastGroundedTime = -999f;
+            isJumpRising = false;
+            pendingJumpCut = false;
+            if (Mathf.Abs(velocity.x) > 0.1f) FacingDirection = velocity.x > 0f ? 1 : -1;
+            if (rb != null)
+            {
+                rb.gravityScale = 0f;
+                rb.linearVelocity = velocity;
+            }
+        }
+
+        public void EndLaunch()
+        {
+            launchUntil = -999f;
+        }
+
+        /// <summary>Al cruzar un portal en pleno lanzamiento, el vuelo sigue en la dirección de salida.</summary>
+        public void OnTeleported(Vector2 newVelocity)
+        {
+            if (Time.time >= launchUntil || newVelocity.sqrMagnitude < 0.0001f) return;
+            launchVelocity = newVelocity.normalized * launchVelocity.magnitude;
+            if (rb != null) rb.linearVelocity = launchVelocity;
+        }
+
         /// <summary>Reinicia timers y estado (respawn).</summary>
         public void ResetState()
         {
+            IsCaptured = false;
+            launchUntil = -999f;
+            platformVelocityTime = -999f;
+            momentumUntil = -999f;
+            gravityMultiplier = 1f;
+            fallSpeedCap = 0f;
+            slickSurface = 0;
+            updraft = false;
             lastGroundedTime = -999f;
             lastJumpPressedTime = -999f;
             lastWallTime = -999f;

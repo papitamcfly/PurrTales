@@ -1,0 +1,44 @@
+{
+ "archivo": "N2_Campanilla_Fugaz.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 12,
+ "columnas": 12,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  90,
+  90,
+  90,
+  90,
+  90,
+  90,
+  90,
+  90,
+  50,
+  50,
+  50,
+  50
+ ],
+ "etiquetas": {
+  "flota": [
+   0,
+   7
+  ],
+  "recogida": [
+   8,
+   11
+  ]
+ },
+ "bucle": true,
+ "notas": "Campanilla fugaz: se mece; al tocarla, destello (arranca el tiempo)."
+}

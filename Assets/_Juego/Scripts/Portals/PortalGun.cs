@@ -2,6 +2,13 @@ using UnityEngine;
 
 namespace PurrTales
 {
+    /// <summary>Superficie que desvía el rayo de la pistola (espejos arcanos de la Torre).</summary>
+    public interface IPortalBeamReflector
+    {
+        /// <summary>Dirección de salida del rayo y punto desde donde sigue.</summary>
+        bool Reflect(Vector2 inDirection, out Vector2 outDirection, out Vector2 pivot);
+    }
+
     /// <summary>
     /// Pistola de portales: Clic izquierdo = Portal Azul, Clic derecho = Portal Naranja.
     /// Lanza un Raycast2D hacia el cursor (o stick derecho); el portal solo se abre si el primer
@@ -23,6 +30,8 @@ namespace PurrTales
         [Tooltip("Capas que detienen el disparo (Ground, Wall, PortalSurface, Hazard).")]
         public LayerMask raycastMask;
         public float maxDistance = 40f;
+        [Tooltip("Rebotes máximos del rayo en espejos arcanos.")]
+        public int maxMirrorBounces = 4;
 
         [Header("Mira")]
         public LineRenderer aimLine;
@@ -42,6 +51,7 @@ namespace PurrTales
 
         float flashUntil;
         Color flashColor;
+        readonly System.Collections.Generic.List<Vector3> beam = new System.Collections.Generic.List<Vector3>(8);
 
         void Reset()
         {
@@ -72,7 +82,7 @@ namespace PurrTales
 
             Vector2 origin = GetOrigin();
             Vector2 dir = input.GetAimDirection(origin, aimCamera);
-            RaycastHit2D hit = Physics2D.Raycast(origin, dir, maxDistance, raycastMask);
+            RaycastHit2D hit = CastBeam(origin, dir);
             LastAimHit = hit;
             AimIsValid = hit.collider != null && portalManager != null && portalManager.IsPortalSurface(hit.collider);
 
@@ -80,6 +90,37 @@ namespace PurrTales
             if (input.FireOrangePressed) Fire(PortalColor.Orange, hit);
 
             UpdateAimLine(origin, dir, hit);
+        }
+
+        /// <summary>Raycast con rebotes en espejos; deja la trayectoria en <see cref="beam"/>.</summary>
+        RaycastHit2D CastBeam(Vector2 origin, Vector2 dir)
+        {
+            beam.Clear();
+            beam.Add(origin);
+            float left = maxDistance;
+            Vector2 o = origin, d = dir;
+            for (int bounce = 0; bounce <= maxMirrorBounces; bounce++)
+            {
+                RaycastHit2D h = Physics2D.Raycast(o, d, left, raycastMask);
+                if (h.collider == null)
+                {
+                    beam.Add(o + d * left);
+                    return h;
+                }
+                IPortalBeamReflector mirror = h.collider.GetComponent<IPortalBeamReflector>();
+                Vector2 outDir, pivot;
+                if (mirror == null || bounce == maxMirrorBounces || !mirror.Reflect(d, out outDir, out pivot))
+                {
+                    beam.Add(h.point);
+                    return h;
+                }
+                beam.Add(pivot);
+                left -= h.distance;
+                d = outDir;
+                o = pivot + d * 0.51f;
+                if (left <= 0f) return new RaycastHit2D();
+            }
+            return new RaycastHit2D();
         }
 
         Vector2 GetOrigin()
@@ -110,10 +151,15 @@ namespace PurrTales
         {
             if (aimLine == null) return;
             aimLine.enabled = true;
-            Vector2 end = hit.collider != null ? hit.point : origin + dir * maxDistance;
-            aimLine.positionCount = 2;
-            aimLine.SetPosition(0, new Vector3(origin.x, origin.y, 0f));
-            aimLine.SetPosition(1, new Vector3(end.x, end.y, 0f));
+            if (beam.Count < 2)
+            {
+                Vector2 end = hit.collider != null ? hit.point : origin + dir * maxDistance;
+                beam.Clear();
+                beam.Add(origin);
+                beam.Add(end);
+            }
+            aimLine.positionCount = beam.Count;
+            for (int i = 0; i < beam.Count; i++) aimLine.SetPosition(i, new Vector3(beam[i].x, beam[i].y, 0f));
 
             Color c = Time.time < flashUntil ? flashColor : (AimIsValid ? validAimColor : invalidAimColor);
             Color endColor = c;

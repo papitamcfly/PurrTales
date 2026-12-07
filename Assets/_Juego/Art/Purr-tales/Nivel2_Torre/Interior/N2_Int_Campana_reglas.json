@@ -1,0 +1,36 @@
+{
+ "archivo": "N2_Int_Campana.png",
+ "cuadro": [
+  48,
+  48
+ ],
+ "cuadros": 8,
+ "columnas": 8,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  1.0
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150
+ ],
+ "etiquetas": {
+  "todo": [
+   0,
+   7
+  ]
+ },
+ "bucle": true,
+ "notas": "Campana colgada: oscila ±12° con el reloj de la torre (8 cuadros = 2 campanadas de 1.2 s)."
+}

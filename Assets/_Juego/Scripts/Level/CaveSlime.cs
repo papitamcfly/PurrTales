@@ -27,7 +27,7 @@ namespace PurrTales
         public float frameDuration = 0.16f;
         public float bounceSpeed = 11f;
         [Tooltip("Margen para considerar que el jugador viene desde arriba.")]
-        public float topTolerance = 0.3f;
+        public float topTolerance = 0.35f;
 
         [Header("Patrón")]
         public SlimePattern pattern = SlimePattern.Idle;
@@ -328,8 +328,7 @@ namespace PurrTales
                 return;
             }
 
-            bool fromAbove = body.linearVelocity.y <= 0.5f && other.bounds.min.y >= col.bounds.max.y - topTolerance;
-            if (fromAbove)
+            if (IsStomp(body, other))
             {
                 Squash();
                 body.linearVelocity = new Vector2(body.linearVelocity.x, bounceSpeed);
@@ -342,6 +341,25 @@ namespace PurrTales
             {
                 player.Die();
             }
+        }
+
+        /// <summary>
+        /// ¿El gato cae encima? Antes solo se comparaba la posición de este cuadro, y a la velocidad de caída
+        /// (hasta 24 u/s = 0.48 u por paso de física) los pies ya estaban hundidos más que la tolerancia: el pisotón
+        /// contaba como golpe de lado y mataba. Ahora se usa también dónde estaban los pies el paso anterior.
+        /// </summary>
+        bool IsStomp(Rigidbody2D body, Collider2D other)
+        {
+            float vy = body.linearVelocity.y;
+            float myVy = (pattern == SlimePattern.Hopper && hop == HopPhase.Air) ? hopVel.y : 0f;
+            if (vy - myVy > 1.5f) return false;                                   // subiendo contra la baba: es de lado/abajo
+            float top = col.bounds.max.y;
+            float feet = other.bounds.min.y;
+            float prevFeet = feet - (vy - myVy) * Time.fixedDeltaTime;           // pies un paso antes
+            if (feet >= top - topTolerance) return true;
+            if (prevFeet >= top - topTolerance - 0.05f) return true;
+            // el centro del gato por encima de la cima y cayendo: también es pisotón (esquinas)
+            return vy <= 0f && other.bounds.center.y >= top && Mathf.Abs(other.bounds.center.x - col.bounds.center.x) <= col.bounds.extents.x + other.bounds.extents.x - 0.05f;
         }
 
         void Squash()

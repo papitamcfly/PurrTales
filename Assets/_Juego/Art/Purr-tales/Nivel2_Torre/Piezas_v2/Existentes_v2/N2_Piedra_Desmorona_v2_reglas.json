@@ -1,0 +1,53 @@
+{
+ "archivo": "N2_Piedra_Desmorona_v2.png",
+ "cuadro": [
+  16,
+  16
+ ],
+ "cuadros": 13,
+ "columnas": 13,
+ "filas": 1,
+ "pixeles_por_unidad": 16,
+ "pivote": [
+  0.5,
+  0.5
+ ],
+ "filtro": "Point",
+ "compresion": "ninguna",
+ "orden": "de izquierda a derecha y de arriba a abajo (como el Grid Slicer de Unity)",
+ "duracion_ms": [
+  400,
+  120,
+  120,
+  120,
+  130,
+  130,
+  80,
+  80,
+  90,
+  100,
+  120,
+  150,
+  150
+ ],
+ "etiquetas": {
+  "quieta": [
+   0,
+   1
+  ],
+  "tiembla": [
+   2,
+   5
+  ],
+  "se_rompe": [
+   6,
+   10
+  ],
+  "regreso_aviso": [
+   11,
+   12
+  ]
+ },
+ "bucle": false,
+ "notas": "Piedra que se desmorona v2: quieta, tiembla 0.5 s con polvo, se rompe en 5 cuadros y aviso de regreso 0.3 s."
+}
