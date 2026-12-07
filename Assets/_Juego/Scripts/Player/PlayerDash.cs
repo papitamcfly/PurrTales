@@ -204,6 +204,7 @@ namespace PurrTales
 
         void StartDash(Vector2 direction)
         {
+            GameAudio.Play("dash");
             Charges--;
             IsDashing = true;
             redirectedThisDash = false;
@@ -324,6 +325,7 @@ namespace PurrTales
         public void ExecuteWavedash(bool isFromAir)
         {
             if (!IsDashing) return;
+            GameAudio.Play("wavedash");
 
             IsDashing = false;
             redirectedThisDash = false;
@@ -408,6 +410,7 @@ namespace PurrTales
             if (away == 0) away = movement != null ? -movement.FacingDirection : -1;
 
             bool isUpwardDash = DashDirection.y > 0.1f;
+            GameAudio.Play(isUpwardDash ? "wall_bounce" : "wavedash");
             float jumpVel = movement != null ? movement.JumpVelocity : 14f;
             float vx;
             float vy;
@@ -507,6 +510,9 @@ namespace PurrTales
             bool wasDepleted = Charges <= 0;
             Charges = maxCharges;
             RefreshTint();
+
+            // La recarga al tocar el piso es silenciosa (ya suena el aterrizaje); en el aire sí suena.
+            if (playVfx && wasDepleted && (movement == null || !movement.IsGrounded)) GameAudio.Play("dash_recharge");
 
             if (playVfx && wasDepleted && dashRechargeVfxPrefab != null)
             {

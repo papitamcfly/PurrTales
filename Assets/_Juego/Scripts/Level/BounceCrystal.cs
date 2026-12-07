@@ -118,6 +118,7 @@ namespace PurrTales
             }
             HazardUtil.Shake(0.05f, 0.08f);
             if (onBounce != null) onBounce.Invoke();
+            GameAudio.PlayAt("crystal_bounce", transform.position);
         }
 
         public void ResetForRespawn()

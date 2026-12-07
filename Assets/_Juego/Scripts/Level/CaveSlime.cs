@@ -272,6 +272,7 @@ namespace PurrTales
             Material mat = spriteRenderer != null ? spriteRenderer.sharedMaterial : null;
             int order = spriteRenderer != null ? spriteRenderer.sortingOrder + 1 : 12;
             SlimeProjectile.Spawn(from, new Vector2(vx, vy), projectileFrames, mat, order, projectileGravity);
+            GameAudio.PlayAt("slime_spit", from);
             HazardUtil.Shake(0.015f, 0.06f);
         }
 
@@ -367,6 +368,7 @@ namespace PurrTales
             alive = false;
             col.enabled = false;
             squashTime = Time.time;
+            GameAudio.PlayAt("slime_squash", transform.position);
         }
 
         public void ResetForRespawn()

@@ -136,11 +136,13 @@ namespace PurrTales
             bool placed = AimIsValid && portalManager.TryPlacePortal(color, hit);
             if (placed)
             {
+                GameAudio.Play(color == PortalColor.Blue ? "portal_blue" : "portal_orange");
                 flashColor = color == PortalColor.Blue ? blueColor : orangeColor;
                 flashUntil = Time.time + shotFlashTime;
             }
             else
             {
+                GameAudio.Play("portal_fail");
                 flashColor = invalidAimColor;
                 flashColor.a = 0.8f;
                 flashUntil = Time.time + shotFlashTime * 0.5f;

@@ -215,6 +215,7 @@ namespace PurrTales
             value = Mathf.Round(Mathf.Clamp01(value) * 10f) / 10f;
             GameProgress.MasterVolume = value;
             AudioListener.volume = value;
+            GameAudio.Play("ui_tick");
             RefreshOptionLabels();
         }
 

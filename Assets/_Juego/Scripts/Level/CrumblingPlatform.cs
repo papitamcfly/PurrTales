@@ -88,11 +88,13 @@ namespace PurrTales
             {
                 case CrumbleState.Cracking:
                     if (onCrack != null) onCrack.Invoke();
+                    GameAudio.PlayAt("crumble_crack", transform.position);
                     HazardUtil.Shake(0.02f, 0.1f);
                     break;
                 case CrumbleState.Breaking:
                     col.enabled = false;
                     if (onBreak != null) onBreak.Invoke();
+                    GameAudio.PlayAt("crumble_break", transform.position);
                     HazardUtil.Shake(0.04f, 0.1f);
                     break;
                 case CrumbleState.Gone:
@@ -133,7 +135,11 @@ namespace PurrTales
                     break;
                 }
                 case CrumbleState.Gone:
-                    if (stateTime >= respawnTime - breakTime && !PlayerInTheWay()) Restore();
+                    if (stateTime >= respawnTime - breakTime && !PlayerInTheWay())
+                    {
+                        Restore();
+                        GameAudio.PlayAt("crumble_restore", transform.position, 0.7f);
+                    }
                     break;
             }
         }

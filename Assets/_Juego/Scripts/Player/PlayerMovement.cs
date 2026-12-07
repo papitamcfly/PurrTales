@@ -405,6 +405,7 @@ namespace PurrTales
 
         void DoJump(ref Vector2 v)
         {
+            GameAudio.Play("jump");
             v.y = JumpVelocity;
             // Impulso heredado de la plataforma (riel, engrane, contrapeso, bloque de eco).
             if (Time.time - platformVelocityTime <= liftGrace)
@@ -419,6 +420,7 @@ namespace PurrTales
 
         void DoWallJump(ref Vector2 v)
         {
+            GameAudio.Play("wall_jump");
             int away = -lastWallSide;
             v.x = away * wallJumpHorizontalSpeed;
             v.y = wallJumpVerticalSpeed;

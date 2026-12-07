@@ -141,7 +141,11 @@ namespace PurrTales
             }
 
             if (MenuInput.Submit) EnterCurrent();
-            else if (MenuInput.Back) SceneFlow.ReturnToMainMenu();
+            else if (MenuInput.Back)
+            {
+                GameAudio.Play("ui_back");
+                SceneFlow.ReturnToMainMenu();
+            }
         }
 
         // ------------------------------------------------------------ Estado
@@ -271,6 +275,7 @@ namespace PurrTales
             if (!IsNodeUnlocked(index))
             {
                 pendingNodes.Clear();
+                GameAudio.Play("map_locked");
                 return;
             }
 
@@ -301,6 +306,8 @@ namespace PurrTales
             return null;
         }
 
+        float mapStepTimer;
+
         void StepAlongRoute()
         {
             if (cat == null || routeIndex >= route.Count)
@@ -320,6 +327,12 @@ namespace PurrTales
             else SetCatAnim(CatAnim.Lado, seg.x < 0f);
 
             float step = catSpeedPx / pixelsPerUnit * Time.deltaTime;
+            mapStepTimer -= Time.deltaTime;
+            if (mapStepTimer <= 0f)
+            {
+                mapStepTimer = 0.24f;
+                GameAudio.Play("map_step", 0.6f);
+            }
             if (delta.magnitude <= step)
             {
                 cat.transform.position = targetWorld;
@@ -353,6 +366,7 @@ namespace PurrTales
         {
             int level = nodes[currentNode].levelNumber;
             if (level <= 0 || !GameProgress.IsUnlocked(level)) return;
+            if (!SceneFlow.IsTransitioning) GameAudio.Play("map_enter");
             SceneFlow.EnterLevel(level);
         }
 

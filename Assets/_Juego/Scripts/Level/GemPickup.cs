@@ -57,6 +57,7 @@ namespace PurrTales
             taken = true;
             takenAt = Time.time;
             LevelSession.CollectGem(gemId);
+            GameAudio.Play("gem");
             if (LevelDirector.Instance != null && LevelDirector.Instance.hud != null)
                 LevelDirector.Instance.hud.PulseGems();
         }

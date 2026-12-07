@@ -69,6 +69,8 @@ namespace PurrTales
             state = next;
             stateTime = 0f;
             if (next == WormState.Rumble && onRumble != null) onRumble.Invoke();
+            if (next == WormState.Rumble) GameAudio.PlayAt("worm_rumble", transform.position);
+            if (next == WormState.Emerge) GameAudio.PlayAt("worm_bite", transform.position);
             else if (next == WormState.Emerge)
             {
                 HazardUtil.Shake(0.07f, 0.12f);

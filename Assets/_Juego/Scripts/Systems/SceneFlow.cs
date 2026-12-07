@@ -145,6 +145,7 @@ namespace PurrTales
             busy = true;
             overlay.enabled = true;
             overlay.color = Color.white;
+            GameAudio.Play("transition");
 
             bool hasPaw = settings != null && settings.closeFrames != null && settings.closeFrames.Length > 0;
 

@@ -72,7 +72,11 @@ namespace PurrTales
             }
 
             if (MenuInput.Submit) Submit();
-            else if (MenuInput.Back && BackRequested != null) BackRequested();
+            else if (MenuInput.Back && BackRequested != null)
+            {
+                GameAudio.Play("ui_back");
+                BackRequested();
+            }
         }
 
         void Move(int delta)
@@ -94,6 +98,7 @@ namespace PurrTales
             if (Count == 0) return;
             index = Mathf.Clamp(index, 0, Count - 1);
             if (!force && index == Selected) return;
+            if (!force) GameAudio.Play("ui_move");
             Selected = index;
             for (int i = 0; i < Count; i++)
             {
@@ -114,6 +119,7 @@ namespace PurrTales
         void Submit()
         {
             if (items[Selected] == null || !items[Selected].interactable) return;
+            GameAudio.Play("ui_confirm");
             StartCoroutine(SubmitRoutine(Selected));
         }
 

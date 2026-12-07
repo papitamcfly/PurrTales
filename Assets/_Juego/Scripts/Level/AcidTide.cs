@@ -168,8 +168,8 @@ namespace PurrTales
             state = next;
             switch (next)
             {
-                case TideState.Warning: if (onWarning != null) onWarning.Invoke(); break;
-                case TideState.Rising: if (onRise != null) onRise.Invoke(); break;
+                case TideState.Warning: if (onWarning != null) onWarning.Invoke(); GameAudio.Play("tide_warn"); break;
+                case TideState.Rising: if (onRise != null) onRise.Invoke(); GameAudio.Play("tide_rise"); break;
                 case TideState.Holding: if (onHold != null) onHold.Invoke(); break;
                 case TideState.Falling: if (onFall != null) onFall.Invoke(); break;
             }

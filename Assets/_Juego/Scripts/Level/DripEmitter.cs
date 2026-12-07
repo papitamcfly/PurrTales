@@ -47,7 +47,11 @@ namespace PurrTales
                 case Phase.Falling:
                     vy += gravity * Time.deltaTime;
                     y += vy * Time.deltaTime;
-                    if (y >= fallDistance) { phase = Phase.Splash; t0 = Time.time; SetY(fallDistance); }
+                    if (y >= fallDistance)
+                    {
+                        phase = Phase.Splash; t0 = Time.time; SetY(fallDistance);
+                        GameAudio.PlayAt("drip", dropRenderer.transform.position, 0.5f);
+                    }
                     else SetY(y);
                     break;
                 case Phase.Splash:

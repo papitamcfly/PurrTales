@@ -88,6 +88,8 @@ namespace PurrTales
             if (next == GeyserState.Warning && onWarning != null) onWarning.Invoke();
             else if (next == GeyserState.Erupting && onErupt != null) onErupt.Invoke();
             else if (next == GeyserState.Idle && onRest != null) onRest.Invoke();
+            if (next == GeyserState.Warning) GameAudio.PlayAt("geyser_warn", transform.position, 0.7f);
+            else if (next == GeyserState.Erupting) GameAudio.PlayAt("geyser_erupt", transform.position, 0.8f);
         }
 
         void UpdateCycle()
