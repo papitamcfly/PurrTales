@@ -2,18 +2,20 @@ using System;
 using System.Collections;
 using System.Reflection;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace PurrTales
 {
     /// <summary>
-    /// Música y efectos del Jefe Final (El Villano, Nivel 3). Solo observa la pelea, no cambia nada de ella:
-    ///  - Al entrar a la sala del jefe: se apaga la música del nivel, suena la entrada (boss_appear) y arranca "jefe".
-    ///  - Cada golpe: boss_hit y, al teletransportarse, boss_teleport.
+    /// Música y efectos del Jefe Final (El Villano, Nivel 3) y del final del juego. Solo observa, no cambia nada de
+    /// la pelea: lee el estado del VillainBoss y del EndingSequence.
+    ///  - Cuando empieza la pelea: se apaga la música del nivel, suena la entrada (boss_appear) y arranca "jefe".
+    ///  - Hechizo devuelto que le pega al escudo: crystal_break. Golpe con dash: boss_hit. Teletransporte:
+    ///    boss_teleport. Transformación a la Forma Verdadera: boss_appear otra vez.
     ///  - Al derrotarlo: silencio, boss_defeat, la barrera se disuelve, fanfarria (boss_victory) y música "rescate".
-    ///  - Si el gato sale de la sala (reaparece afuera), vuelve la música del nivel; al regresar se repite la entrada.
-    /// Busca la clase VillainBoss por nombre y lee sus propiedades públicas (HP, IsDefeated), así no depende de que
-    /// el Nivel 3 exista en la rama: si no está, este componente no se crea.
+    ///  - Final con la Hechicera: brillo al lanzar el hechizo, destello al transformarse y música de créditos con la
+    ///    tarjeta de FIN.
+    /// Si el gato muere la pelea se repite desde la fase en curso y la música del jefe sigue.
+    /// Las clases se buscan por nombre: si la escena no tiene jefe, este componente no se crea.
     /// </summary>
     public class BossAudio : MonoBehaviour
     {
@@ -21,15 +23,20 @@ namespace PurrTales
         const float VictoryDelay = 1.9f;    // tras la explosión
         const float RescueDelay = 5.6f;     // tras la fanfarria
 
+        const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         static readonly Type BossType = typeof(GameAudio).Assembly.GetType("PurrTales.VillainBoss");
+        static readonly Type EndingType = typeof(GameAudio).Assembly.GetType("PurrTales.EndingSequence");
 
         Component boss;
-        PropertyInfo hpProp, defeatedProp;
-        FieldInfo damageField, arenaField;
-        LevelGoal[] goals;
-        int lastHp = -1;
-        bool engaged, defeated, finished;
+        FieldInfo stateField, shieldField;
+        string lastState = "Dormant";
+        int lastShield = -1;
+        bool engaged, defeated;
         Coroutine sequence;
+
+        Component ending;
+        FieldInfo endStarted, endTime;
+        float lastEndTime;
 
         /// <summary>Lo llama GameAudio al cargar una escena: crea el BossAudio si la escena tiene jefe.</summary>
         public static void AttachIfNeeded()
@@ -43,101 +50,80 @@ namespace PurrTales
         void Bind(Component b)
         {
             boss = b;
-            hpProp = BossType.GetProperty("HP");
-            defeatedProp = BossType.GetProperty("IsDefeated");
-            damageField = BossType.GetField("damageDuration");
-            arenaField = BossType.GetField("arenaBounds");
-            if (hpProp == null || defeatedProp == null)
+            stateField = BossType.GetField("state", Private);
+            shieldField = BossType.GetField("shieldLeft", Private);
+            if (stateField == null)
             {
-                Debug.LogWarning("BossAudio: VillainBoss ya no tiene HP / IsDefeated; la música del jefe queda desactivada.");
-                enabled = false;
+                Debug.LogWarning("BossAudio: VillainBoss ya no tiene el campo 'state'; la música del jefe queda desactivada.");
+                boss = null;
             }
-        }
 
-        void OnEnable()
-        {
-            goals = FindObjectsByType<LevelGoal>(FindObjectsSortMode.None);
-            for (int i = 0; i < goals.Length; i++) goals[i].GoalReached += OnGoal;
-        }
-
-        void OnDisable()
-        {
-            if (goals == null) return;
-            for (int i = 0; i < goals.Length; i++) if (goals[i] != null) goals[i].GoalReached -= OnGoal;
-        }
-
-        void OnGoal(LevelGoal g)
-        {
-            // La meta tiene su propio sonido (LevelAudio): aquí solo se cancela lo pendiente.
-            finished = true;
-            Cancel();
+            if (EndingType != null)
+            {
+                ending = FindFirstObjectByType(EndingType) as Component;
+                endStarted = EndingType.GetField("started", Private);
+                endTime = EndingType.GetField("t", Private);
+                if (endStarted == null || endTime == null) ending = null;
+            }
         }
 
         void Update()
         {
-            if (boss == null || finished) return;
-            int hp = (int)hpProp.GetValue(boss);
-            bool isDefeated = (bool)defeatedProp.GetValue(boss);
+            if (boss != null) WatchBoss();
+            if (ending != null) WatchEnding();
+        }
+
+        void WatchBoss()
+        {
+            string state = stateField.GetValue(boss).ToString();
+            int shield = shieldField != null ? (int)shieldField.GetValue(boss) : -1;
             Vector3 pos = boss.transform.position;
 
-            if (isDefeated)
-            {
-                if (!defeated)
-                {
-                    defeated = true;
-                    Cancel();
-                    sequence = StartCoroutine(Victory(pos));
-                }
-                lastHp = hp;
-                return;
-            }
-            if (defeated)      // el combate se reinició (por ejemplo al reaparecer): se vuelve a escuchar desde cero
-            {
-                defeated = false;
-                engaged = false;
-                Cancel();
-            }
-
-            bool inRoom = InBossRoom(pos);
-            if (inRoom && !engaged)
+            // La pelea empezó: el jefe dejó de esperar (normalmente pasa por "Intro", que puede durar un solo cuadro).
+            if (!engaged && state != "Dormant" && state != "Defeated")
             {
                 engaged = true;
                 Cancel();
                 sequence = StartCoroutine(Intro());
             }
-            else if (!inRoom && engaged)
+
+            if (state != lastState)
             {
-                engaged = false;
-                Cancel();
-                GameAudio.PlayMusic(LevelMusic(), 0.8f);
+                switch (state)
+                {
+                    case "Teleport": GameAudio.PlayAt("boss_teleport", pos); break;
+                    case "Hurt": GameAudio.PlayAt("boss_hit", pos); break;
+                    case "Transform": GameAudio.PlayAt("boss_appear", pos); break;
+                    case "Defeated":
+                        if (!defeated)
+                        {
+                            defeated = true;
+                            Cancel();
+                            sequence = StartCoroutine(Victory(pos));
+                        }
+                        break;
+                }
+                // Si el jefe reaparece (por ejemplo al recargar), vuelve a sonar desde cero.
+                if (state == "Dormant" && lastState == "Defeated") { defeated = false; engaged = false; }
+                lastState = state;
             }
 
-            if (lastHp >= 0 && hp < lastHp && engaged)
-            {
-                GameAudio.PlayAt("boss_hit", pos);
-                float wait = damageField != null ? (float)damageField.GetValue(boss) : 0.26f;
-                StartCoroutine(After(wait, "boss_teleport"));
-            }
-            lastHp = hp;
+            if (lastShield >= 0 && shield >= 0 && shield < lastShield) GameAudio.PlayAt("crystal_break", pos);
+            lastShield = shield;
         }
 
-        bool InBossRoom(Vector3 bossPos)
+        void WatchEnding()
         {
-            LevelDirector d = LevelDirector.Instance;
-            RoomZone bossRoom = d != null ? d.RoomAt(bossPos) : null;
-            if (bossRoom != null) return d.CurrentRoom == bossRoom;
-            // Respaldo: la arena que define el propio jefe.
-            Vector2 p;
-            if (arenaField == null || !HazardUtil.TryPlayerPosition(out p)) return false;
-            Rect arena = (Rect)arenaField.GetValue(boss);
-            return arena.width > 0f && arena.Contains(p);
+            if (!(bool)endStarted.GetValue(ending)) { lastEndTime = 0f; return; }
+            float t = (float)endTime.GetValue(ending);
+            if (Passed(t, 0.05f)) { Cancel(); GameAudio.PlayMusic("rescate", 1f); }
+            if (Passed(t, 3.0f)) GameAudio.Play("crystal_sparkle");    // la Hechicera lanza su hechizo
+            if (Passed(t, 5.6f)) GameAudio.Play("gate_dissolve");      // destello: el gato se vuelve hechicero
+            if (Passed(t, 8.0f)) GameAudio.PlayMusic("creditos", 1.5f); // tarjeta de FIN con los créditos
+            lastEndTime = t;
         }
 
-        static string LevelMusic()
-        {
-            int level = LevelCatalog.LevelForScene(SceneManager.GetActiveScene().name);
-            return level > 0 ? "nivel" + level : null;
-        }
+        bool Passed(float t, float at) { return lastEndTime < at && t >= at; }
 
         void Cancel()
         {
@@ -165,12 +151,6 @@ namespace PurrTales
             yield return new WaitForSeconds(RescueDelay);
             GameAudio.PlayMusic("rescate", 1.5f);
             sequence = null;
-        }
-
-        static IEnumerator After(float seconds, string id)
-        {
-            yield return new WaitForSeconds(seconds);
-            GameAudio.Play(id);
         }
     }
 }
