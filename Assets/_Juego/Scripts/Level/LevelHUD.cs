@@ -167,17 +167,32 @@ namespace PurrTales
             // ---- Nivel completado
             if (completed)
             {
+                bool finalVictory = (goal != null && goal.levelNumber == 3) ||
+                                    (LevelDirector.Instance != null && LevelDirector.Instance.levelNumber == 3);
                 float a = Mathf.Clamp01((now - completedAt) / 0.4f);
-                Rect panel = new Rect(Screen.width * 0.5f - 120 * s, Screen.height * 0.5f - 46 * s, 240 * s, 92 * s);
+                float pw = (finalVictory ? 286f : 240f) * s;
+                float ph = (finalVictory ? 112f : 92f) * s;
+                Rect panel = new Rect(Screen.width * 0.5f - pw * 0.5f, Screen.height * 0.5f - ph * 0.5f, pw, ph);
                 Color old = GUI.color;
-                GUI.color = WithA(Shadow, 0.85f * a);
+                GUI.color = WithA(Shadow, 0.88f * a);
                 GUI.DrawTexture(panel, Texture2D.whiteTexture);
                 GUI.color = old;
                 float cy = panel.y + 10 * s;
-                DrawText("¡NIVEL COMPLETADO!", Screen.width * 0.5f, cy, s * 2f, WithA(Gold, a), PixelTextAlign.Center);
-                DrawText("GEMAS " + completedGems + "/" + LevelSession.TotalGems, Screen.width * 0.5f, cy + 30 * s, s, WithA(Pink, a), PixelTextAlign.Center);
-                DrawText("TIEMPO " + GameProgress.FormatTime(completedTime), Screen.width * 0.5f, cy + 44 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
-                DrawText("MUERTES " + completedDeaths, Screen.width * 0.5f, cy + 58 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
+                if (finalVictory)
+                {
+                    DrawText("¡HECHICERA RESCATADA!", Screen.width * 0.5f, cy, s * 2f, WithA(Gold, a), PixelTextAlign.Center);
+                    DrawText("¡HAS COMPLETADO PURR-TALES!", Screen.width * 0.5f, cy + 26 * s, s, WithA(Pink, a), PixelTextAlign.Center);
+                    DrawText("GEMAS " + completedGems + "/" + LevelSession.TotalGems, Screen.width * 0.5f, cy + 46 * s, s, WithA(Pink, a), PixelTextAlign.Center);
+                    DrawText("TIEMPO " + GameProgress.FormatTime(completedTime), Screen.width * 0.5f, cy + 62 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
+                    DrawText("MUERTES " + completedDeaths, Screen.width * 0.5f, cy + 78 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
+                }
+                else
+                {
+                    DrawText("¡NIVEL COMPLETADO!", Screen.width * 0.5f, cy, s * 2f, WithA(Gold, a), PixelTextAlign.Center);
+                    DrawText("GEMAS " + completedGems + "/" + LevelSession.TotalGems, Screen.width * 0.5f, cy + 30 * s, s, WithA(Pink, a), PixelTextAlign.Center);
+                    DrawText("TIEMPO " + GameProgress.FormatTime(completedTime), Screen.width * 0.5f, cy + 44 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
+                    DrawText("MUERTES " + completedDeaths, Screen.width * 0.5f, cy + 58 * s, s, WithA(Lavender, a), PixelTextAlign.Center);
+                }
             }
         }
 
