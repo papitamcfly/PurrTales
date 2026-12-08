@@ -151,6 +151,36 @@ namespace PurrTales.EditorTools
             }
         }
 
+        /// <summary>Regenera solo MenuPrincipal.unity (el mapa no se toca). Lo usa la integración v2 del menú.</summary>
+        public static bool BuildMainMenuOnly()
+        {
+            try
+            {
+                EditorUtility.DisplayProgressBar("Purr-tales", "Construyendo menú principal...", 0.5f);
+                foreach (string p in AllTextures)
+                {
+                    if (!File.Exists(p)) throw new FileNotFoundException("Falta la textura " + p);
+                }
+                PurrTalesArtSetup.ConfigureTextures(AllTextures);
+                Shared s = LoadShared();
+                BuildMenuScene(s);
+                UpdateBuildSettings();
+                AssetDatabase.SaveAssets();
+                EditorSceneManager.OpenScene(MenuScenePath);
+                Debug.Log("[PurrTales] Menú principal regenerado (7 botones y 5 opciones).");
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[PurrTales] No se pudo regenerar el menú principal: " + e);
+                return false;
+            }
+            finally
+            {
+                EditorUtility.ClearProgressBar();
+            }
+        }
+
         static void EnsureFolder(string parent, string name)
         {
             if (!AssetDatabase.IsValidFolder(parent + "/" + name)) AssetDatabase.CreateFolder(parent, name);
@@ -270,12 +300,14 @@ namespace PurrTales.EditorTools
             // ---- Menú principal (layout igual al arte de referencia 13_Menu) ----
             var mainRoot = new GameObject("Menu_Principal");
             PixelMenu main = mainRoot.AddComponent<PixelMenu>();
-            string[] labels = { MainMenuController.LabelContinue, MainMenuController.LabelNew, "OPCIONES", "CRÉDITOS", "SALIR" };
+            // 7 botones: CONTINUAR, NUEVA PARTIDA, MAPA DE NIVELES, OPCIONES, CONTROLES, CRÉDITOS, SALIR
+            string[] labels = MainMenuController.MainLabels;
+            float top = MainMenuController.ButtonTopPx, step = MainMenuController.ButtonStepPx, bh = MainMenuController.ButtonHeightPx;
             var items = new MenuButtonView[labels.Length];
             for (int i = 0; i < labels.Length; i++)
-                items[i] = CreateButton(mainRoot.transform, "Boton_" + labels[i], labels[i], new Rect(192, 66 + 22 * i, 104, 20), MenuRes, 10, s);
+                items[i] = CreateButton(mainRoot.transform, "Boton_" + labels[i], labels[i], new Rect(192, top + step * i, 104, bh), MenuRes, 10, s);
             main.items = items;
-            main.cursor = CreateCursor(mainRoot.transform, MenuRes, 181, 76, s);
+            main.cursor = CreateCursor(mainRoot.transform, MenuRes, 181, top + bh * 0.5f, s);
             main.pointerCamera = cam;
 
             // ---- Opciones ----
@@ -283,15 +315,18 @@ namespace PurrTales.EditorTools
             NewSliced(optRoot.transform, "Panel", s.panels[0], new Rect(176, 58, 192, 124), MenuRes, 8, s);
             NewText(optRoot.transform, "Titulo", "OPCIONES", 272, 64, PixelTextAlign.Center, Gold, 12, MenuRes, s);
             PixelMenu opt = optRoot.AddComponent<PixelMenu>();
+            // PANTALLA, GENERAL, MÚSICA, EFECTOS y VOLVER: botones de 16 px cada 17 px (igual que en Play)
             opt.items = new[]
             {
-                CreateButton(optRoot.transform, "Boton_Pantalla", "PANTALLA: COMPLETA", new Rect(192, 80, 160, 20), MenuRes, 10, s),
-                CreateButton(optRoot.transform, "Boton_Volumen", "VOLUMEN: 100%", new Rect(192, 104, 160, 20), MenuRes, 10, s),
-                CreateButton(optRoot.transform, "Boton_Volver", "VOLVER", new Rect(192, 128, 160, 20), MenuRes, 10, s),
+                CreateButton(optRoot.transform, "Boton_Pantalla", "PANTALLA: COMPLETA", new Rect(192, 80, 160, 16), MenuRes, 10, s),
+                CreateButton(optRoot.transform, "Boton_Volumen", "GENERAL: 100%", new Rect(192, 97, 160, 16), MenuRes, 10, s),
+                CreateButton(optRoot.transform, "Boton_Musica", "MÚSICA: 100%", new Rect(192, 114, 160, 16), MenuRes, 10, s),
+                CreateButton(optRoot.transform, "Boton_Efectos", "EFECTOS: 100%", new Rect(192, 131, 160, 16), MenuRes, 10, s),
+                CreateButton(optRoot.transform, "Boton_Volver", "VOLVER", new Rect(192, 148, 160, 16), MenuRes, 10, s),
             };
-            opt.cursor = CreateCursor(optRoot.transform, MenuRes, 181, 90, s);
+            opt.cursor = CreateCursor(optRoot.transform, MenuRes, 181, 88, s);
             opt.pointerCamera = cam;
-            NewText(optRoot.transform, "Ayuda", "A/D: AJUSTAR  -  ESC: VOLVER", 272, 162, PixelTextAlign.Center, Dim, 12, MenuRes, s);
+            NewText(optRoot.transform, "Ayuda", "A/D: AJUSTAR  -  ESC: VOLVER", 272, 168, PixelTextAlign.Center, Dim, 12, MenuRes, s);
             optRoot.SetActive(false);
 
             // ---- Créditos ----

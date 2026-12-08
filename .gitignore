@@ -112,3 +112,10 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Python (herramientas de verificación de niveles)
+__pycache__/
+*.pyc
+
+# Volcados de Mono al cerrar Unity
+mono_crash*.blob

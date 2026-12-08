@@ -20,10 +20,21 @@ namespace PurrTales
             return PlayerPrefs.GetInt(Key(level, "Completado"), 0) == 1;
         }
 
-        /// <summary>El nivel 1 siempre está disponible; los demás se desbloquean al completar el anterior.</summary>
+        /// <summary>El nivel 1 siempre está disponible; los demás se desbloquean al completar el anterior
+        /// (o todos con el MODO DEMO).</summary>
         public static bool IsUnlocked(int level)
         {
-            return level <= 1 || IsCompleted(level - 1);
+            return level <= 1 || DemoMode || IsCompleted(level - 1);
+        }
+
+        /// <summary>
+        /// MODO DEMO para presentar el juego: desbloquea los 3 niveles en el mapa y deja "IR A SALA" en la pausa
+        /// también en el .exe final. Se prende y apaga con F9 en el menú principal (o mantener Select + Start en el control).
+        /// </summary>
+        public static bool DemoMode
+        {
+            get { return PlayerPrefs.GetInt(Prefix + "Demo", 0) == 1; }
+            set { PlayerPrefs.SetInt(Prefix + "Demo", value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
         /// <summary>Mejor cantidad de gemas (0 si nunca se completó).</summary>
@@ -153,6 +164,7 @@ namespace PurrTales
             PlayerPrefs.DeleteKey(Prefix + "Partida.Nivel");
             PlayerPrefs.DeleteKey(Prefix + "Partida.Sala");
             PlayerPrefs.DeleteKey(Prefix + "Partida.Final");
+            PlayerPrefs.DeleteKey(Prefix + "Demo");
             pendingLevel = 0;
             pendingRoom = null;
             PlayerPrefs.Save();

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -7,9 +8,10 @@ namespace PurrTales
     /// <summary>
     /// Menú de pausa de los niveles (lo agrega LevelHUD solo). Esc o Start lo abre y lo cierra.
     /// Congela el tiempo y el control del gato. Opciones: continuar, reintentar sala, reiniciar nivel,
+    /// MÚSICA y EFECTOS (izquierda/derecha ajustan el volumen al momento), CONTROLES (pantalla con teclado y control),
     /// volver al mapa y menú principal. Se navega con flechas/WASD, cruceta o stick, y con el mouse.
-    /// En el editor y en builds de desarrollo hay además "IR A SALA": ← / → eligen la sala y Enter salta a su entrada
-    /// (sin contar muerte), para probar desde más adelante sin empezar desde la sala 1.
+    /// En el editor, en builds de desarrollo y con el MODO DEMO activo hay además "IR A SALA": izquierda/derecha eligen
+    /// la sala y Enter salta a su entrada (sin contar muerte), para probar desde más adelante.
     /// </summary>
     [DisallowMultipleComponent]
     public class PauseMenu : MonoBehaviour
@@ -18,38 +20,70 @@ namespace PurrTales
         /// <summary>Hay un menú de pausa en la escena (Esc ya no regresa directo al mapa).</summary>
         public static bool Exists { get; private set; }
 
-        static readonly string[] BaseItems = { "CONTINUAR", "REINTENTAR SALA", "REINICIAR NIVEL", "VOLVER AL MAPA", "MENÚ PRINCIPAL" };
-        const int WarpItem = 5;
+        enum Item { Continue, Retry, Restart, Music, Sfx, Controls, Map, MainMenu, Warp }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        const bool RoomSelect = true;
+        const bool DevBuild = true;
 #else
-        const bool RoomSelect = false;
+        const bool DevBuild = false;
 #endif
-        static readonly Color Gold = new Color(1f, 0.945f, 0.659f, 1f);
-        static readonly Color Lavender = new Color(0.863f, 0.839f, 0.91f, 1f);
-        static readonly Color Dim = new Color(0.643f, 0.608f, 0.71f, 1f);
-        static readonly Color Shade = new Color(0.067f, 0.02f, 0.137f, 1f);
-        static readonly Color Arcane = new Color(0.72f, 0.5f, 1f, 1f);
+        const float VolumeStep = 0.1f;
 
         LevelHUD hud;
         int selected;
         float pausedAt;
         bool stickHeld, stickHeldX;
         int warpIndex = -1;
-
-        int ItemCount { get { return BaseItems.Length + (CanWarp ? 1 : 0); } }
+        bool showControls;
+        float controlsAt;
+        readonly List<Item> items = new List<Item>();
 
         static bool CanWarp
         {
-            get { return RoomSelect && LevelDirector.Instance != null && LevelDirector.Instance.rooms != null && LevelDirector.Instance.rooms.Length > 0; }
+            get
+            {
+                return (DevBuild || GameProgress.DemoMode) && LevelDirector.Instance != null
+                       && LevelDirector.Instance.rooms != null && LevelDirector.Instance.rooms.Length > 0;
+            }
         }
 
-        string ItemText(int i)
+        void BuildItems()
         {
-            if (i < BaseItems.Length) return BaseItems[i];
-            RoomZone r = WarpRoom();
-            return "IR A SALA: < " + (r != null ? r.roomId : "?") + " >";
+            items.Clear();
+            items.Add(Item.Continue);
+            items.Add(Item.Retry);
+            items.Add(Item.Restart);
+            items.Add(Item.Music);
+            items.Add(Item.Sfx);
+            items.Add(Item.Controls);
+            items.Add(Item.Map);
+            items.Add(Item.MainMenu);
+            if (CanWarp) items.Add(Item.Warp);
         }
+
+        static bool Adjustable(Item it) { return it == Item.Music || it == Item.Sfx || it == Item.Warp; }
+
+        string ItemText(Item it)
+        {
+            switch (it)
+            {
+                case Item.Continue: return "CONTINUAR";
+                case Item.Retry: return "REINTENTAR SALA";
+                case Item.Restart: return "REINICIAR NIVEL";
+                case Item.Music: return "MÚSICA:  - " + Pct(GameProgress.MusicVolume) + " +";
+                case Item.Sfx: return "EFECTOS:  - " + Pct(GameProgress.SfxVolume) + " +";
+                case Item.Controls: return "CONTROLES";
+                case Item.Map: return "VOLVER AL MAPA";
+                case Item.MainMenu: return "MENÚ PRINCIPAL";
+                default:
+                {
+                    RoomZone r = WarpRoom();
+                    return "IR A SALA:  - " + (r != null ? r.roomId : "?") + " +";
+                }
+            }
+        }
+
+        static string Pct(float v) { return Mathf.RoundToInt(v * 100f) + "%"; }
 
         RoomZone WarpRoom()
         {
@@ -75,6 +109,16 @@ namespace PurrTales
             }
         }
 
+        void Adjust(Item it, int d)
+        {
+            if (it == Item.Warp) { StepWarp(d); GameAudio.Play("ui_move"); return; }
+            if (it == Item.Music) GameProgress.MusicVolume = Mathf.Round((GameProgress.MusicVolume + d * VolumeStep) * 10f) / 10f;
+            else if (it == Item.Sfx) GameProgress.SfxVolume = Mathf.Round((GameProgress.SfxVolume + d * VolumeStep) * 10f) / 10f;
+            PlayerPrefs.Save();
+            GameAudio.ApplyVolumeSettings();
+            GameAudio.Play("ui_move");
+        }
+
         void Awake()
         {
             hud = GetComponent<LevelHUD>();
@@ -96,6 +140,9 @@ namespace PurrTales
             Keyboard kb = Keyboard.current;
             Gamepad gp = Gamepad.current;
             bool toggle = (kb != null && kb.escapeKey.wasPressedThisFrame) || (gp != null && gp.startButton.wasPressedThisFrame);
+            bool back = gp != null && gp.buttonEast.wasPressedThisFrame;
+            bool confirm = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) ||
+                           (gp != null && gp.buttonSouth.wasPressedThisFrame);
 
             if (!Paused)
             {
@@ -106,7 +153,18 @@ namespace PurrTales
             // El hit-stop u otra corrutina no deben reanudar el mundo detrás del menú.
             Time.timeScale = 0f;
 
-            if (toggle || (gp != null && gp.buttonEast.wasPressedThisFrame))
+            if (showControls)
+            {
+                // Cualquier botón de aceptar o de regresar cierra la pantalla de controles y vuelve a la pausa.
+                if ((toggle || back || confirm) && Time.unscaledTime - controlsAt > 0.15f)
+                {
+                    showControls = false;
+                    GameAudio.Play("ui_move");
+                }
+                return;
+            }
+
+            if (toggle || back)
             {
                 Resume();
                 return;
@@ -132,11 +190,12 @@ namespace PurrTales
             }
             if (dir != 0)
             {
-                selected = (selected + dir + ItemCount) % ItemCount;
+                selected = (selected + dir + items.Count) % items.Count;
                 GameAudio.Play("ui_move");
             }
 
-            if (selected == WarpItem && CanWarp)
+            Item cur = items[Mathf.Clamp(selected, 0, items.Count - 1)];
+            if (Adjustable(cur))
             {
                 int dx = 0;
                 if (kb != null)
@@ -156,25 +215,25 @@ namespace PurrTales
                     }
                     else if (Mathf.Abs(x) < 0.3f) stickHeldX = false;
                 }
-                if (dx != 0) { StepWarp(dx); GameAudio.Play("ui_move"); }
+                if (dx != 0) Adjust(cur, dx);
             }
 
-            bool confirm = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) ||
-                           (gp != null && gp.buttonSouth.wasPressedThisFrame);
             if (confirm && Time.unscaledTime - pausedAt > 0.1f)
             {
-                if (selected != 0) GameAudio.Play("ui_confirm");
-                Choose(selected);
+                if (cur != Item.Continue) GameAudio.Play("ui_confirm");
+                Choose(cur);
             }
         }
 
         void Pause()
         {
+            BuildItems();
             Paused = true;
             pausedAt = Time.unscaledTime;
             GameAudio.Play("pause_open");
             selected = 0;
             warpIndex = -1;
+            showControls = false;
             Time.timeScale = 0f;
             PlayerDeathHandler p = hud != null ? hud.player : null;
             if (p != null && p.input != null) p.input.InputLocked = true;
@@ -184,38 +243,52 @@ namespace PurrTales
         {
             if (Paused && isActiveAndEnabled) GameAudio.Play("pause_close");
             Paused = false;
+            showControls = false;
             Time.timeScale = 1f;
             PlayerDeathHandler p = hud != null ? hud.player : null;
             if (p != null && p.input != null && !p.IsDead) p.input.InputLocked = false;
         }
 
-        void Choose(int i)
+        void Choose(Item it)
         {
-            switch (i)
+            switch (it)
             {
-                case 0:
+                case Item.Continue:
                     Resume();
                     break;
-                case 1:
+                case Item.Retry:
                 {
                     Resume();
                     PlayerDeathHandler p = hud != null ? hud.player : null;
                     if (p != null && !p.IsDead) p.Die();
                     break;
                 }
-                case 2:
+                case Item.Restart:
                     Resume();
                     SceneFlow.LoadScene(SceneManager.GetActiveScene().name);
                     break;
-                case 3:
+                case Item.Music:
+                case Item.Sfx:
+                {
+                    // Enter sube un paso; de 100% da la vuelta a 0%
+                    float v = it == Item.Music ? GameProgress.MusicVolume : GameProgress.SfxVolume;
+                    if (v >= 0.999f) Adjust(it, -10);
+                    else Adjust(it, 1);
+                    break;
+                }
+                case Item.Controls:
+                    showControls = true;
+                    controlsAt = Time.unscaledTime;
+                    break;
+                case Item.Map:
                     Resume();
                     SceneFlow.ReturnToMap();
                     break;
-                case 4:
+                case Item.MainMenu:
                     Resume();
                     SceneFlow.ReturnToMainMenu();
                     break;
-                case WarpItem:
+                case Item.Warp:
                 {
                     RoomZone r = WarpRoom();
                     Resume();
@@ -227,39 +300,38 @@ namespace PurrTales
 
         void OnGUI()
         {
-            if (!Paused || hud == null) return;
+            if (!Paused || hud == null || hud.font == null) return;
             GUI.depth = -100;
-            float s = Mathf.Max(1f, Mathf.Round(Screen.height / 270f));
-            Color old = GUI.color;
+            float s = PixelGUI.Scale(270f);
 
-            GUI.color = new Color(Shade.r, Shade.g, Shade.b, 0.72f);
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
-            int count = ItemCount;
+            if (showControls)
+            {
+                PixelGUI.DrawControls(hud.font, s, 1f, "ESC / ENTER / B: VOLVER");
+                return;
+            }
+
+            PixelGUI.Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(PixelGUI.Shade.r, PixelGUI.Shade.g, PixelGUI.Shade.b, 0.72f));
+            int count = items.Count;
             float w = 170 * s, h = (46 + count * 18) * s;
             Rect panel = new Rect(Screen.width * 0.5f - w * 0.5f, Screen.height * 0.5f - h * 0.5f, w, h);
-            GUI.color = new Color(Shade.r, Shade.g, Shade.b, 0.95f);
-            GUI.DrawTexture(panel, Texture2D.whiteTexture);
-            GUI.color = new Color(Arcane.r, Arcane.g, Arcane.b, 0.8f);
-            GUI.DrawTexture(new Rect(panel.x, panel.y, panel.width, s), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(panel.x, panel.yMax - s, panel.width, s), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(panel.x, panel.y, s, panel.height), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(panel.xMax - s, panel.y, s, panel.height), Texture2D.whiteTexture);
-            GUI.color = old;
+            PixelGUI.Panel(panel, s, new Color(PixelGUI.Arcane.r, PixelGUI.Arcane.g, PixelGUI.Arcane.b, 0.8f));
 
             float cx = Screen.width * 0.5f;
-            hud.DrawText("PAUSA", cx, panel.y + 8 * s, s * 2f, Gold, PixelTextAlign.Center);
+            hud.DrawText("PAUSA", cx, panel.y + 8 * s, s * 2f, PixelGUI.Gold, PixelTextAlign.Center);
 
             Event e = Event.current;
             for (int i = 0; i < count; i++)
             {
+                Item it = items[i];
                 float y = panel.y + (34 + i * 18) * s;
                 Rect r = new Rect(panel.x + 8 * s, y - 3 * s, panel.width - 16 * s, 15 * s);
                 bool hover = r.Contains(e.mousePosition);
-                if (i == WarpItem && hover && e.type == EventType.MouseDown && (e.button == 1 || e.mousePosition.x < r.x + r.width * 0.25f || e.mousePosition.x > r.xMax - r.width * 0.25f))
+                if (Adjustable(it) && hover && e.type == EventType.MouseDown &&
+                    (e.button == 1 || e.mousePosition.x < r.x + r.width * 0.25f || e.mousePosition.x > r.xMax - r.width * 0.25f))
                 {
-                    // clic en las orillas (o clic derecho) cambia de sala; en el centro salta
+                    // clic en las orillas (o clic derecho) baja/sube; en el centro de IR A SALA salta
                     selected = i;
-                    StepWarp(e.button == 1 || e.mousePosition.x < r.center.x ? -1 : 1);
+                    Adjust(it, e.button == 1 || e.mousePosition.x < r.center.x ? -1 : 1);
                     e.Use();
                     continue;
                 }
@@ -268,20 +340,18 @@ namespace PurrTales
                 {
                     selected = i;
                     e.Use();
-                    Choose(i);
+                    Choose(it);
                     return;
                 }
                 bool sel = i == selected;
-                if (sel)
-                {
-                    GUI.color = new Color(Arcane.r, Arcane.g, Arcane.b, 0.35f);
-                    GUI.DrawTexture(r, Texture2D.whiteTexture);
-                    GUI.color = old;
-                }
-                string label = ItemText(i);
-                hud.DrawText(i == WarpItem ? label : (sel ? "> " : "") + label + (sel ? " <" : ""), cx, y, s, sel ? Gold : Lavender, PixelTextAlign.Center);
+                if (sel) PixelGUI.Fill(r, new Color(PixelGUI.Arcane.r, PixelGUI.Arcane.g, PixelGUI.Arcane.b, 0.35f));
+                hud.DrawText(ItemText(it), cx, y, s, sel ? PixelGUI.Gold : PixelGUI.Lavender, PixelTextAlign.Center);
             }
-            hud.DrawText(selected == WarpItem && CanWarp ? "IZQ / DER: ELEGIR SALA - ENTER: IR" : "ESC / START: CONTINUAR", cx, panel.yMax + 6 * s, s, Dim, PixelTextAlign.Center);
+
+            Item cur = items[Mathf.Clamp(selected, 0, count - 1)];
+            string help = cur == Item.Warp ? "IZQ / DER: ELEGIR SALA - ENTER: IR"
+                        : (cur == Item.Music || cur == Item.Sfx ? "IZQ / DER: AJUSTAR VOLUMEN" : "ESC / START: CONTINUAR");
+            hud.DrawText(help, cx, panel.yMax + 6 * s, s, PixelGUI.Dim, PixelTextAlign.Center);
         }
     }
 }
