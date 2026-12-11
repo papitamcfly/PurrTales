@@ -12,7 +12,7 @@ namespace PurrTales
     /// Mapeo:
     ///   Move        -> Player/Move    (WASD, flechas, stick izq.)
     ///   Saltar      -> Player/Jump    (Espacio, botón Sur)
-    ///   Dash        -> Player/Sprint  (Shift izq. + Shift der. + RB)
+    ///   Dash        -> Player/Sprint  (Shift izq. + Shift der. + RB + X/Oeste)
     ///   Portal azul -> Player/Attack  (Clic izq. + LT)
     ///   Portal nar. -> UI/RightClick  (Clic der. + RT)
     ///   Apuntar     -> UI/Point       (posición del mouse) o stick derecho
@@ -109,9 +109,12 @@ namespace PurrTales
             EnsureBinding(dash, "<Keyboard>/leftShift");
             EnsureBinding(dash, "<Keyboard>/rightShift");
             EnsureBinding(dash, "<Gamepad>/rightShoulder");
+            EnsureBinding(dash, "<Gamepad>/buttonWest");
 
             fireBlue = FindInAsset(fireBlueAction);
             if (fireBlue == null) fireBlue = CreateButton("FireBlue", "<Mouse>/leftButton");
+            // Player/Attack trae <Gamepad>/buttonWest por defecto; se quita para no disparar portal al hacer Dash con X.
+            RemoveBinding(fireBlue, "<Gamepad>/buttonWest");
             EnsureBinding(fireBlue, "<Gamepad>/leftTrigger");
 
             fireOrange = FindInAsset(fireOrangeAction);
@@ -171,6 +174,18 @@ namespace PurrTales
             bool wasEnabled = action.enabled;
             if (wasEnabled) action.Disable();
             action.AddBinding(path);
+            if (wasEnabled) action.Enable();
+        }
+
+        static void RemoveBinding(InputAction action, string path)
+        {
+            if (action == null) return;
+            bool wasEnabled = action.enabled;
+            if (wasEnabled) action.Disable();
+            for (int i = action.bindings.Count - 1; i >= 0; i--)
+            {
+                if (action.bindings[i].path == path) action.ChangeBinding(i).Erase();
+            }
             if (wasEnabled) action.Enable();
         }
 

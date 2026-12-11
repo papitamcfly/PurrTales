@@ -80,8 +80,8 @@ namespace PurrTales
         {
             { "MOVERSE",           "A / D  O  FLECHAS",     "STICK IZQ. / CRUCETA" },
             { "SALTAR",            "ESPACIO (MANTENER)",    "A" },
-            { "DASH (8 DIREC.)",   "SHIFT + DIRECCIÓN",     "RB + DIRECCIÓN" },
-            { "WAVEDASH",          "DASH DIAG. ABAJO+SALTO", "RB DIAG. ABAJO + A" },
+            { "DASH (8 DIREC.)",   "SHIFT + DIRECCIÓN",     "RB / X + DIRECCIÓN" },
+            { "WAVEDASH",          "DASH DIAG. ABAJO+SALTO", "RB/X DIAG. ABAJO + A" },
             { "PORTAL AZUL",       "CLIC IZQUIERDO",        "LT" },
             { "PORTAL NARANJA",    "CLIC DERECHO",          "RT" },
             { "APUNTAR",           "MOUSE",                 "STICK DERECHO" },
